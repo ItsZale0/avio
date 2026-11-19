@@ -1,0 +1,23 @@
+package defpackage;
+
+import java.math.BigInteger;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class c4h {
+    public static final c4h d;
+    public final BigInteger a;
+    public final BigInteger b;
+    public final BigInteger c;
+
+    static {
+        BigInteger bigInteger = BigInteger.ONE;
+        d = new c4h(bigInteger, bigInteger, BigInteger.ZERO);
+    }
+
+    public c4h(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
+        this.a = bigInteger;
+        this.b = bigInteger2;
+        this.c = bigInteger3;
+    }
+}

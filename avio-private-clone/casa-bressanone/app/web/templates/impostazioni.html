@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Impostazioni</h1>
+    <p class="lede">
+      Il profilo alimenta gli indicatori di reddito e il modulo sussidi. La configurazione
+      tecnica resta in <code>config.yaml</code> e <code>.env</code>.
+    </p>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Profilo</h2>
+        <p class="small muted">Nessun dato viene inviato all'esterno.</p>
+      </div>
+    </div>
+
+    <form method="post" action="/impostazioni" class="stack">
+      <div class="form-grid">
+        <label class="field">
+          <span class="label">Età</span>
+          <input type="number" name="age" min="16" max="99" value="{{ profile.age or '' }}">
+        </label>
+        <label class="field">
+          <span class="label">Età partner</span>
+          <input type="number" name="partner_age" min="16" max="99" value="{{ profile.partner_age or '' }}">
+        </label>
+        <label class="field">
+          <span class="label">Persone nel nucleo</span>
+          <input type="number" name="household_size" min="1" max="12" value="{{ profile.household_size or 2 }}">
+        </label>
+        <label class="field">
+          <span class="label">Figli</span>
+          <input type="number" name="children_count" min="0" max="12" value="{{ profile.children or 0 }}">
+        </label>
+        <label class="field">
+          <span class="label">Residenza in Alto Adige (anni)</span>
+          <input type="number" name="residency_years" min="0" max="80" step="0.5" value="{{ profile.residency_years or 0 }}">
+        </label>
+        <label class="field">
+          <span class="label">Lavoro in Alto Adige (anni)</span>
+          <input type="number" name="work_years_aa" min="0" max="80" step="0.5" value="{{ profile.work_years_aa or 0 }}">
+        </label>
+        <label class="field full">
+          <span class="label">Situazione lavorativa</span>
+          <select name="employment_status">
+            {% for value, label in employment_options %}
+            <option value="{{ value }}" {{ 'selected' if profile.employment_status == value else '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">
+          <span class="label">Reddito netto mensile</span>
+          <input type="number" name="net_income_monthly" min="0" step="10" value="{{ profile.net_income_monthly or '' }}">
+          <span class="hint">Tutto il nucleo</span>
+        </label>
+        <label class="field">
+          <span class="label">Reddito annuo complessivo</span>
+          <input type="number" name="annual_income" min="0" step="100" value="{{ profile.annual_income or '' }}">
+        </label>
+        <label class="field">
+          <span class="label">ISEE</span>
+          <input type="number" name="isee" min="0" step="100" value="{{ profile.isee or '' }}">
+        </label>
+        <label class="field">
+          <span class="label">DURP</span>
+          <input type="number" name="durp" min="0" step="100" value="{{ profile.durp or '' }}">
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="is_couple" {{ 'checked' if profile.is_couple else '' }}>
+        <span>Cerco casa in coppia</span>
+      </label>
+
+      <div class="field">
+        <span class="label">Cosa stai cercando</span>
+        <label class="check"><input type="radio" name="intended_use" value="affitto" {{ 'checked' if profile.intended_use != 'acquisto' and profile.intended_use != 'entrambi' else '' }}> Affitto</label>
+        <label class="check"><input type="radio" name="intended_use" value="acquisto" {{ 'checked' if profile.intended_use == 'acquisto' else '' }}> Acquisto</label>
+        <label class="check"><input type="radio" name="intended_use" value="entrambi" {{ 'checked' if profile.intended_use == 'entrambi' else '' }}> Entrambi</label>
+      </div>
+
+      <label class="field">
+        <span class="label">Note</span>
+        <textarea name="notes">{{ profile.notes or '' }}</textarea>
+      </label>
+
+      <button class="btn" type="submit">Salva profilo</button>
+    </form>
+  </section>
+
+  <aside>
+    <h2 class="side-heading">Sistema</h2>
+    <section class="panel">
+      <h3>Dove sono i dati</h3>
+      <dl class="rule-facts" style="grid-template-columns:1fr">
+        <div><dt>Cartella dati</dt><dd><code>{{ settings.data_dir }}</code></dd></div>
+        <div><dt>Database</dt><dd><code>{{ settings.database_url }}</code></dd></div>
+        <div><dt>Regole sussidi</dt><dd><code>{{ settings.rules_path }}</code></dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h3>Fonti</h3>
+      <ul class="file-list">
+        {% for key, enabled in sources.items() %}
+        <li>
+          <span>{{ source_label(key) }}</span>
+          <span class="status {{ 'status-ok' if enabled else 'status-muted' }}">{{ 'abilitata' if enabled else 'disabilitata' }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="tiny muted" style="margin:.6rem 0 0">
+        Modifica <code>config.yaml</code> per attivare o disattivare una fonte.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h3>Aggiornamenti automatici</h3>
+      {% if scheduler.get('enabled', True) %}
+      <p class="small">
+        Attivi: refresh ogni {{ scheduler.get('refresh_hours', 6) }} ore,
+        monitoraggio ogni {{ scheduler.get('monitor_hours', 24) }} ore.
+      </p>
+      {% else %}
+      <p class="small muted">Scheduler disattivato in <code>config.yaml</code>.</p>
+      {% endif %}
+      <p class="tiny muted" style="margin:0">
+        Le notifiche Telegram/email si configurano in <code>.env</code> e
+        <code>config.yaml</code>; senza credenziali restano spente.
+      </p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,203 @@
+# Regole sussidi e agevolazioni — file versionato.
+# Le regole NON vengono aggiornate automaticamente dal monitoraggio delle pagine.
+# Ogni modifica manuale deve aggiornare `ultima_verifica`.
+versione: 3
+aggiornato_il: "2026-10-26"
+disclaimer: >-
+  Questa valutazione è indicativa e non costituisce consulenza legale, fiscale
+  o amministrativa. La decisione finale spetta sempre all'ente competente.
+  Verifica requisiti, soglie e scadenze sui canali ufficiali o con un CAF.
+
+esclusioni:
+  - id: trentino
+    nome: Misure della Provincia autonoma di Trento
+    motivo: >-
+      Escluse esplicitamente: riguardano un'altra provincia. Questa app considera
+      solo misure della Provincia autonoma di Bolzano e del Comune di Bressanone.
+
+regole:
+  - id: ipes-abitare-giovane
+    nome: "IPES – Abitare Giovane"
+    ente: "IPES – Istituto per l'edilizia sociale della Provincia di Bolzano"
+    ambito: affitto
+    eta_min: 18
+    eta_max: 35
+    coppia_eta_max: 35
+    residenza_aa_anni_min:
+    lavoro_aa_anni_min:
+    residenza_o_lavoro_aa_anni_min:
+    indicatore:
+    soglia:
+    comuni: [Bressanone]
+    stato: pilota
+    nota_stato: >-
+      Progetto pilota per giovani e giovani famiglie. I bandi sono emanati per
+      singoli comuni e non sono continui: verificare l'apertura del bando di Bressanone.
+    scadenza:
+    finestra: "Bandi comunali specifici, non continuativi"
+    url_ufficiale: "https://www.ipes.bz.it/it/abitare-giovane"
+    ultima_verifica: "2026-10-24"
+    note: >-
+      Rivolto a giovani fino a 35 anni; per le giovani famiglie entrambi i partner
+      devono avere al massimo 35 anni. Non è un contributo automatico: occorre
+      partecipare al bando del comune.
+    verifica_obbligatoria:
+      - "Controllare sul sito IPES l'apertura del bando per il Comune di Bressanone."
+      - "Confermare con IPES i requisiti di reddito/DURP e la documentazione del bando."
+
+  - id: ipes-lista-alloggi-sociali
+    nome: "IPES – lista d'attesa alloggi sociali"
+    ente: "IPES – Istituto per l'edilizia sociale della Provincia di Bolzano"
+    ambito: affitto
+    eta_min: 18
+    eta_max:
+    residenza_aa_anni_min:
+    lavoro_aa_anni_min:
+    residenza_o_lavoro_aa_anni_min: 5
+    indicatore: DURP
+    soglia:
+    comuni: [Bressanone]
+    stato: attivo
+    nota_stato:
+    scadenza:
+    finestra: "Domanda sempre aperta; graduatorie comunali e sovracomunali"
+    url_ufficiale: "https://www.ipes.bz.it/it/domanda-assegnazione-alloggi"
+    ultima_verifica: "2026-10-24"
+    note: >-
+      Bressanone è tra i comuni con più domande; i tempi di assegnazione possono
+      essere lunghi. La situazione economica è valutata con DURP. La domanda può
+      essere presentata tutto l'anno e ha validità triennale.
+    verifica_obbligatoria:
+      - "Confermare con IPES il requisito di 5 anni di residenza o lavoro e le soglie DURP vigenti."
+      - "Chiedere a IPES la posizione della graduatoria di Bressanone."
+
+  - id: sussidio-affitto-provinciale
+    nome: "Sussidio casa provinciale per l'affitto"
+    ente: "Provincia autonoma di Bolzano – Distretti sociali"
+    ambito: affitto
+    eta_min: 18
+    eta_max:
+    residenza_aa_anni_min:
+    lavoro_aa_anni_min:
+    residenza_o_lavoro_aa_anni_min:
+    indicatore: DURP
+    soglia:
+    comuni: [Bressanone, Varna, Naz-Sciaves, Rodengo, Luson, Vandoies]
+    stato: da_verificare
+    nota_stato: >-
+      La domanda passa dal distretto sociale. Requisiti, soglie e documenti
+      devono essere confermati con il Distretto sociale Bressanone e dintorni.
+    scadenza:
+    finestra: "Domanda tramite il distretto sociale di Bressanone"
+    url_ufficiale: "https://sociale.provincia.bz.it/it/servizi-sociali/durp"
+    ultima_verifica: "2026-10-24"
+    note: >-
+      Contatto utile: Distretto sociale Bressanone e dintorni, Vicolo dei
+      Cappuccini 2, 39042 Bressanone, tel. 0472 270411. Non è un contributo
+      automatico: serve una valutazione del distretto sociale.
+    verifica_obbligatoria:
+      - "Contattare il Distretto sociale di Bressanone per requisiti e soglie DURP attuali."
+      - "Chiedere quali documenti servono e se la misura è compatibile con l'affitto scelto."
+
+  - id: detrazione-affitto-giovani
+    nome: "Detrazione IRPEF per affitto – giovani 20–30 anni"
+    ente: "Agenzia delle Entrate"
+    ambito: affitto
+    eta_min: 20
+    eta_max: 30
+    residenza_aa_anni_min:
+    lavoro_aa_anni_min:
+    residenza_o_lavoro_aa_anni_min:
+    indicatore: reddito_complessivo
+    soglia: 15493.71
+    comuni:
+    stato: da_verificare
+    nota_stato: >-
+      La detrazione del 20% fino a 2.000 € è citata da guide non ufficiali.
+      Confermare con Agenzia delle Entrate, CAF o commercialista la vigenza
+      per l'anno d'imposta e il requisito dei 20–31 anni non compiuti.
+    scadenza:
+    finestra: "Dichiarazione dei redditi / 730 dell'anno di imposta"
+    url_ufficiale: "https://infoprecompilata.agenziaentrate.gov.it/portale/web/guest/semplificata-mod-oneri-immobili"
+    ultima_verifica: "2026-10-24"
+    note: >-
+      La guida indica: età 20–31 anni non compiuti, reddito complessivo non
+      superiore a 15.493,71 €, detrazione del 20% del canone fino a 2.000 €,
+      per i primi quattro anni. Fonte ufficiale e CAF da confermare.
+    verifica_obbligatoria:
+      - "Verificare con Agenzia delle Entrate o CAF la vigenza e le istruzioni 2026."
+      - "La soglia si riferisce al reddito complessivo, non al solo reddito netto mensile."
+
+  - id: contributi-acquisto-provinciali
+    nome: "Contributi provinciali per acquisto, costruzione o recupero prima casa"
+    ente: "Provincia autonoma di Bolzano – Edilizia abitativa"
+    ambito: acquisto
+    eta_min: 18
+    eta_max:
+    residenza_aa_anni_min:
+    lavoro_aa_anni_min:
+    residenza_o_lavoro_aa_anni_min: 5
+    indicatore: reddito_complessivo
+    soglia:
+    comuni: [Bressanone]
+    stato: attivo
+    nota_stato:
+    scadenza:
+    finestra: "Dal 1° febbraio 2026; domanda in forma digitale"
+    url_ufficiale: "https://news.provincia.bz.it/it/news/contributi-per-l-edilizia-abitativa-nuovi-criteri-dal-1-febbraio"
+    ultima_verifica: "2026-10-24"
+    note: >-
+      Riguarda solo acquisto, costruzione o recupero di un alloggio, NON l'affitto.
+      Richiede almeno 5 anni di residenza o lavoro in Alto Adige e il rispetto
+      dei limiti di reddito e patrimonio.
+    verifica_obbligatoria:
+      - "Confermare con l'Ufficio Edilizia abitativa i limiti di reddito, patrimonio e spesa."
+      - "La misura non è utilizzabile per pagare un affitto."
+
+  - id: case-riposo-bressanone
+    nome: "Alloggio per dipendenti Casa di Riposo"
+    ente: "Casa di Riposo Santo Spirito di Bressanone"
+    ambito: affitto
+    stato: da_verificare
+    url_ufficiale: "https://www.vds-suedtirol.it/it/seniorenwohnheime"
+    ultima_verifica: "2026-10-26"
+    note: >-
+      Beneficio non confermato: le case di riposo possono offrire alloggi a dipendenti,
+      ma la disponibilità e le condizioni variano per struttura. Da verificare
+      direttamente con l'ente.
+    verifica_obbligatoria:
+      - "Contattare direttamente la struttura per chiedere se dispone di alloggi per personale e a quali condizioni."
+
+  - id: ospedale-bressanone-alloggio
+    nome: "Alloggio per collaboratori Ospedale di Bressanone"
+    ente: "Azienda Sanitaria della Provincia Autonoma di Bolzano – Ospedale di Bressanone"
+    ambito: affitto
+    stato: da_verificare
+    url_ufficiale: "https://home.asdaa.it/download/Ansuchen.pdf"
+    ultima_verifica: "2026-10-26"
+    note: >-
+      Modulo ufficiale di richiesta alloggio per collaboratori dell'ospedale.
+      L'alloggio è assegnato in base a disponibilità e requisiti; non è un contributo
+      automatico al 50% dell'affitto.
+      Al 26/10/2026 è aperta una graduatoria permanente per fisioterapisti presso
+      SABES Brixen (https://sabes.onboard.org/jobs/p4Mo9qeo) — verifica con
+      anstellungen-assunzioni.bx@sabes.it.
+    verifica_obbligatoria:
+      - "Contattare markus.thaler@sb-brixen.it o martina.corso@sabes.it per informazioni."
+      - "Verificare con l'ASL i requisiti e la disponibilità attuale."
+
+  - id: province-alloggi-temporanei
+    nome: "Alloggi temporanei per personale (Provincia)"
+    ente: "Provincia autonoma di Bolzano"
+    ambito: affitto
+    stato: attivo
+    url_ufficiale: "https://www.ildolomiti.it/cronaca/2025/abitazioni-per-lavoratori-via-libera-a-191-alloggi-temporanei-nelle-zone-produttive-sgravio-per-imprese-e-mercato-immobiliare"
+    ultima_verifica: "2026-10-26"
+    note: >-
+      La Giunta provinciale ha approvato 191 locali destinati all'alloggio temporaneo
+      del personale in servizio nelle zone produttive. I criteri e i parametri sono stati
+      definiti con deliberazione G.P. 25/07/2023, n. 629. Non è un contributo automatico
+      al 50% dell'affitto, ma una sistemazione temporanea agevolata.
+    verifica_obbligatoria:
+      - "Consultare il sito della Provincia per i bandi e i requisiti attuali."
+      - "Verificare eventuali limitazioni geografiche (zone produttive)."

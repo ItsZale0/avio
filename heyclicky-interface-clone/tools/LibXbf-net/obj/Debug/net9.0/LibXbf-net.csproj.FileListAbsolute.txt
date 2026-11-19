@@ -1,0 +1,10 @@
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\bin\Debug\net9.0\LibXbf-net.deps.json
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\bin\Debug\net9.0\LibXbf-net.dll
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\bin\Debug\net9.0\LibXbf-net.pdb
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\LibXbf-net.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\LibXbf-net.csproj.CoreCompileInputs.cache
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\LibXbf-net.sourcelink.json
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\LibXbf-net.dll
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\refint\LibXbf-net.dll
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\LibXbf-net.pdb
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-interface-clone\tools\LibXbf-net\obj\Debug\net9.0\ref\LibXbf-net.dll

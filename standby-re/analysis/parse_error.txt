@@ -1,0 +1,150 @@
+11-19 13:38:35.900  1642 11214 D DeviceHalAidl: [bluetooth] setParameters: parameters: "gamebooster=false"
+11-19 13:38:35.900  9751  9782 I FirebaseCrashlytics: Saved version control info
+11-19 13:38:35.901  1654  1654 D Audio_ParameterParser: parseVendorParameters: scope: MODULE, keys/values: gamebooster=false
+11-19 13:38:35.901  1497  1825 D AHAL_ModuleBluetooth: setVendorParameters: parameter count 1, async: 0
+11-19 13:38:35.901  1497  1825 D AHAL_ModuleBluetooth: setVendorParameters: gamebooster=false
+11-19 13:38:35.901  1642 11214 D AudioFlinger: -mAudioHwDevs(bluetooth)->setParameters(): gamebooster=false
+11-19 13:38:35.901  9751  9780 I i.guardprovider: AssetManager2(0xb400007703d04b78) locale list changing from [] to [it-IT]
+11-19 13:38:35.901  9751  9751 W libc    : Access denied finding property "ro.vendor.perf.scroll_opt"
+11-19 13:38:35.901 13724 13724 D HidDeviceService: handleMessage(): msg.what=8
+11-19 13:38:35.901  2243  2826 I MiuiNetworkPolicy: updateUidState uid = 10192, uidState = 3
+11-19 13:38:35.902  9751  9768 V Configuration: Updating configuration, locales updated from [] to [it_IT,en_GB]
+11-19 13:38:35.902  9751  9768 I i.guardprovider: AssetManager2(0xb400007703cf3558) locale list changing from [] to [it-IT]
+11-19 13:38:35.905  9751  9768 W PackageManager: Failure to parse package archive apkFile= /data/app/vmdl1152097287.tmp/base.apk
+11-19 13:38:35.905  9751  9768 D  GuardProvider: parse apk failed !
+11-19 13:38:35.905  9751  9751 D nativeloader: Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+11-19 13:38:35.905  9751  9751 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-19 13:38:35.905  9751  9751 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-19 13:38:35.905 25461 25461 D AdbInstallActivity:  parsePackage is null , path ´╝Ü/data/app/vmdl1152097287.tmp/base.apk
+11-19 13:38:35.905  9751  9751 I M-ProMotion: M-ProMotion is disabled
+11-19 13:38:35.905  2243  3730 D WindowManager: Collecting in transition 107: Task{3400a0e #5696 type=standard A=1000:com.miui.securitycenter nonResizable} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:35.906  2243  3730 D TaskStubImpl: setToBackByHome false for Task#5693
+11-19 13:38:35.906  2243  3730 I ActivityTaskManager: moveTaskToFront: Task{6877977 #5693 type=standard A=10373:com.google.android.apps.nbu.files} caller trace:com.android.server.wm.TaskDisplayArea.onTaskMoved:461 com.android.server.wm.Task.updateTaskMovement:1762 com.android.server.wm.TaskDisplayArea.positionChildTaskAt:425 com.android.server.wm.TaskDisplayArea.positionChildAt:386 com.android.server.wm.Task.moveToFront:6298 com.android.server.wm.Task.moveToFront:6268 com.android.server.wm.Task.moveToFront:6258 com.android.server.wm.Task.adjustFocusToNextFocusableTask:3496 com.android.server.wm.ActivityRecord.finishIfPossible:4288 com.android.server.wm.ActivityClientController.finishActivity:657 
+11-19 13:38:35.906  2243  3730 D MiuiSoScManager: supportSoScMinimizedMode:true
+11-19 13:38:35.906  2243  3730 D MiuiSoScManager: taskInSoScFullMode:false
+===
+11-19 13:38:35.901  1642 11214 D AudioFlinger: -mAudioHwDevs(bluetooth)->setParameters(): gamebooster=false
+11-19 13:38:35.901  9751  9780 I i.guardprovider: AssetManager2(0xb400007703d04b78) locale list changing from [] to [it-IT]
+11-19 13:38:35.901  9751  9751 W libc    : Access denied finding property "ro.vendor.perf.scroll_opt"
+11-19 13:38:35.901 13724 13724 D HidDeviceService: handleMessage(): msg.what=8
+11-19 13:38:35.901  2243  2826 I MiuiNetworkPolicy: updateUidState uid = 10192, uidState = 3
+11-19 13:38:35.902  9751  9768 V Configuration: Updating configuration, locales updated from [] to [it_IT,en_GB]
+11-19 13:38:35.902  9751  9768 I i.guardprovider: AssetManager2(0xb400007703cf3558) locale list changing from [] to [it-IT]
+11-19 13:38:35.905  9751  9768 W PackageManager: Failure to parse package archive apkFile= /data/app/vmdl1152097287.tmp/base.apk
+11-19 13:38:35.905  9751  9768 D  GuardProvider: parse apk failed !
+11-19 13:38:35.905  9751  9751 D nativeloader: Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+11-19 13:38:35.905  9751  9751 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-19 13:38:35.905  9751  9751 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-19 13:38:35.905 25461 25461 D AdbInstallActivity:  parsePackage is null , path ´╝Ü/data/app/vmdl1152097287.tmp/base.apk
+11-19 13:38:35.905  9751  9751 I M-ProMotion: M-ProMotion is disabled
+11-19 13:38:35.905  2243  3730 D WindowManager: Collecting in transition 107: Task{3400a0e #5696 type=standard A=1000:com.miui.securitycenter nonResizable} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:35.906  2243  3730 D TaskStubImpl: setToBackByHome false for Task#5693
+11-19 13:38:35.906  2243  3730 I ActivityTaskManager: moveTaskToFront: Task{6877977 #5693 type=standard A=10373:com.google.android.apps.nbu.files} caller trace:com.android.server.wm.TaskDisplayArea.onTaskMoved:461 com.android.server.wm.Task.updateTaskMovement:1762 com.android.server.wm.TaskDisplayArea.positionChildTaskAt:425 com.android.server.wm.TaskDisplayArea.positionChildAt:386 com.android.server.wm.Task.moveToFront:6298 com.android.server.wm.Task.moveToFront:6268 com.android.server.wm.Task.moveToFront:6258 com.android.server.wm.Task.adjustFocusToNextFocusableTask:3496 com.android.server.wm.ActivityRecord.finishIfPossible:4288 com.android.server.wm.ActivityClientController.finishActivity:657 
+11-19 13:38:35.906  2243  3730 D MiuiSoScManager: supportSoScMinimizedMode:true
+11-19 13:38:35.906  2243  3730 D MiuiSoScManager: taskInSoScFullMode:false
+11-19 13:38:35.906  2243  3730 D MiuiFreeFormGestureController: deliverResultForFinishActivity resultTo: null resultFrom: ActivityRecord{154944784 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5696 f}} isInVideoOrGameScene: false intent: Intent { act=android.intent.action.VIEW flg=0x18840000 cmp=com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity (has extras) }
+11-19 13:38:35.906  2243  3730 D WindowManager: Collecting in transition 107: ActivityRecord{154944784 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5696 f}} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:35.906  9751  9780 I i.guardprovider: AssetManager2(0xb400007703cfd198) locale list changing from [] to [it-IT]
+11-19 13:38:35.906  2243  2931 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.miui.permcenter.install.AdbInstallActivity, displayId = 0, state = 3, mIsVideocallResumed = false
+11-19 13:38:35.906  2243  3730 W AmsExtImpl: mResumedActivity not in top, reset!
+===
+11-19 13:38:52.926  1504  5561 I hwcomposer: [DISP_DUMP] setEnable(), client(1), dpy(0), enable 1/0, src(0, 0, 108, 2756), dst(108, 2756), fmt 0x3  
+11-19 13:38:52.926  1504  5561 I hwcomposer: [HWC] getDispDumpEnable(), register to client callback with client(1), disp(0)  
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] getDispDumpEnable return 0
+11-19 13:38:52.926  1993  2124 D libcomposer_ext: ClientImplAidl::getDispDump(), dpy 1, dst (108, 2756), dump_point 1, release_fence -1
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::syncPerform(14), client_handle: 1
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::DeviceClientContextAidl::ParseGetDispDump()
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::ParseGetDispDump(), dpy 1, dst (108, 2756), dump_point 1
+11-19 13:38:52.926  1504  5561 I hwcomposer: [HWC] getDispDump(), client(1), dpy 1, (216,0,324,2756), (108, 2756), (1, 0), (-1), (-1), (0xb400007f4c754bb0)  
+11-19 13:38:52.926  1504  5561 I hwcomposer: [DRMDEV] isSupportWbParams(), id_crtc 116, id_connector 34, dump_point 1, src(216, 0, 108, 2756), dst(108, 2756), config 2  
+11-19 13:38:52.926  1504  5561 I hwcomposer: [DISP_DUMP] setDumpBuf(), client(1), dpy(0), src(216, 0, 324, 2756), dst(108, 2756), (1, 0), -1, (-1), (0xb400007f4c754bb0)  
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] getDispDump suceed, curr_count: 4294, cwb_x = 216, mCurWidth = 108, buffer_allocId = 20, timeout 0
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] wait notify
+11-19 13:38:52.927 10452 10470 W PackageManager: Failure to parse package archive apkFile= /data/app/vmdl1305668272.tmp/base.apk
+11-19 13:38:52.927 10452 10470 D  GuardProvider: parse apk failed !
+11-19 13:38:52.927 25461 25461 D AdbInstallActivity:  parsePackage is null , path ´╝Ü/data/app/vmdl1305668272.tmp/base.apk
+11-19 13:38:52.928  2243  6497 D WindowManager: Collecting in transition 108: Task{85b4e95 #5697 type=standard A=1000:com.miui.securitycenter nonResizable} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:52.928  2243  6497 D TaskStubImpl: setToBackByHome false for Task#5693
+11-19 13:38:52.928  2243  6497 I ActivityTaskManager: moveTaskToFront: Task{6877977 #5693 type=standard A=10373:com.google.android.apps.nbu.files} caller trace:com.android.server.wm.TaskDisplayArea.onTaskMoved:461 com.android.server.wm.Task.updateTaskMovement:1762 com.android.server.wm.TaskDisplayArea.positionChildTaskAt:425 com.android.server.wm.TaskDisplayArea.positionChildAt:386 com.android.server.wm.Task.moveToFront:6298 com.android.server.wm.Task.moveToFront:6268 com.android.server.wm.Task.moveToFront:6258 com.android.server.wm.Task.adjustFocusToNextFocusableTask:3496 com.android.server.wm.ActivityRecord.finishIfPossible:4288 com.android.server.wm.ActivityClientController.finishActivity:657 
+11-19 13:38:52.928  2243  6497 D MiuiSoScManager: supportSoScMinimizedMode:true
+11-19 13:38:52.928  2243  6497 D MiuiSoScManager: taskInSoScFullMode:false
+11-19 13:38:52.928  2243  6497 D MiuiFreeFormGestureController: deliverResultForFinishActivity resultTo: null resultFrom: ActivityRecord{154136191 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5697 f}} isInVideoOrGameScene: false intent: Intent { act=android.intent.action.VIEW flg=0x18840000 cmp=com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity (has extras) }
+11-19 13:38:52.928  2243  2278 D AudioSystem: +setParameters(): gamebooster=false 
+11-19 13:38:52.928  2243  6497 D WindowManager: Collecting in transition 108: ActivityRecord{154136191 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5697 f}} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:52.929  2243  2931 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.miui.permcenter.install.AdbInstallActivity, displayId = 0, state = 3, mIsVideocallResumed = false
+===
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] getDispDumpEnable return 0
+11-19 13:38:52.926  1993  2124 D libcomposer_ext: ClientImplAidl::getDispDump(), dpy 1, dst (108, 2756), dump_point 1, release_fence -1
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::syncPerform(14), client_handle: 1
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::DeviceClientContextAidl::ParseGetDispDump()
+11-19 13:38:52.926  1504  5561 D libcomposer_ext: DeviceImplAidl::ParseGetDispDump(), dpy 1, dst (108, 2756), dump_point 1
+11-19 13:38:52.926  1504  5561 I hwcomposer: [HWC] getDispDump(), client(1), dpy 1, (216,0,324,2756), (108, 2756), (1, 0), (-1), (-1), (0xb400007f4c754bb0)  
+11-19 13:38:52.926  1504  5561 I hwcomposer: [DRMDEV] isSupportWbParams(), id_crtc 116, id_connector 34, dump_point 1, src(216, 0, 108, 2756), dst(108, 2756), config 2  
+11-19 13:38:52.926  1504  5561 I hwcomposer: [DISP_DUMP] setDumpBuf(), client(1), dpy(0), src(216, 0, 324, 2756), dst(108, 2756), (1, 0), -1, (-1), (0xb400007f4c754bb0)  
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] getDispDump suceed, curr_count: 4294, cwb_x = 216, mCurWidth = 108, buffer_allocId = 20, timeout 0
+11-19 13:38:52.926  1993  2124 D PQ_DBIServiceV1: [CRTC_116] wait notify
+11-19 13:38:52.927 10452 10470 W PackageManager: Failure to parse package archive apkFile= /data/app/vmdl1305668272.tmp/base.apk
+11-19 13:38:52.927 10452 10470 D  GuardProvider: parse apk failed !
+11-19 13:38:52.927 25461 25461 D AdbInstallActivity:  parsePackage is null , path ´╝Ü/data/app/vmdl1305668272.tmp/base.apk
+11-19 13:38:52.928  2243  6497 D WindowManager: Collecting in transition 108: Task{85b4e95 #5697 type=standard A=1000:com.miui.securitycenter nonResizable} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:52.928  2243  6497 D TaskStubImpl: setToBackByHome false for Task#5693
+11-19 13:38:52.928  2243  6497 I ActivityTaskManager: moveTaskToFront: Task{6877977 #5693 type=standard A=10373:com.google.android.apps.nbu.files} caller trace:com.android.server.wm.TaskDisplayArea.onTaskMoved:461 com.android.server.wm.Task.updateTaskMovement:1762 com.android.server.wm.TaskDisplayArea.positionChildTaskAt:425 com.android.server.wm.TaskDisplayArea.positionChildAt:386 com.android.server.wm.Task.moveToFront:6298 com.android.server.wm.Task.moveToFront:6268 com.android.server.wm.Task.moveToFront:6258 com.android.server.wm.Task.adjustFocusToNextFocusableTask:3496 com.android.server.wm.ActivityRecord.finishIfPossible:4288 com.android.server.wm.ActivityClientController.finishActivity:657 
+11-19 13:38:52.928  2243  6497 D MiuiSoScManager: supportSoScMinimizedMode:true
+11-19 13:38:52.928  2243  6497 D MiuiSoScManager: taskInSoScFullMode:false
+11-19 13:38:52.928  2243  6497 D MiuiFreeFormGestureController: deliverResultForFinishActivity resultTo: null resultFrom: ActivityRecord{154136191 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5697 f}} isInVideoOrGameScene: false intent: Intent { act=android.intent.action.VIEW flg=0x18840000 cmp=com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity (has extras) }
+11-19 13:38:52.928  2243  2278 D AudioSystem: +setParameters(): gamebooster=false 
+11-19 13:38:52.928  2243  6497 D WindowManager: Collecting in transition 108: ActivityRecord{154136191 u0 com.miui.securitycenter/com.miui.permcenter.install.AdbInstallActivity t5697 f}} init visibleRequested:true dc:Display{#0 state=ON size=1268x2756 ROTATION_0}
+11-19 13:38:52.929  2243  2931 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.miui.permcenter.install.AdbInstallActivity, displayId = 0, state = 3, mIsVideocallResumed = false
+11-19 13:38:52.929  2243  6497 W AmsExtImpl: mResumedActivity not in top, reset!
+11-19 13:38:52.929  2243  6497 I PowerHalWrapper: amsBoostNotify pid:25461,activity:com.miui.permcenter.install.AdbInstallActivity, package:com.miui.securitycenter, mProcessCreatePackcom.google.android.packageinstaller 
+===
+11-19 13:39:34.805  1656  1836 D MI-SF   : updateScene: module = 270 (Unknown), value = 0, pkg = input
+11-19 13:39:34.805  8204 10791 V Configuration: Updating configuration, locales updated from [] to [it_IT,en_GB]
+11-19 13:39:34.805  1504  2105 W hwcomposer: [DRMDEV] 0xcccccccc[116] property[FOD_SYNC_INFO] does not do initialize, so ignore adding property  
+11-19 13:39:34.805  2243  2303 I ImeTracker: system_server:fb941e2d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-19 13:39:34.805  2243  2304 D MiuiRefreshRatePolicy: reset
+11-19 13:39:34.806  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:34.806  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:34.806  8204 10791 I aller.x.revived: AssetManager2(0xb400007703d12c78) locale list changing from [] to [it-IT]
+11-19 13:39:34.807  8204  8204 D InsetsController: hide(ime(), fromIme=false)
+11-19 13:39:34.807  8204  8204 I ImeTracker: com.rosan.installer.x.revived:b7fac4d9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-19 13:39:34.807  8204  8204 I HandWritingStubImpl: getCurrentKeyboardType: 1
+11-19 13:39:34.808  8204  8204 I HandWritingStubImpl: getCurrentKeyboardType: 1
+11-19 13:39:34.808  8204 10791 W PackageManager: Failure to parse package archive apkFile= /data/local/tmp/clone.apk
+11-19 13:39:34.809  8204 10789 I aller.x.revived: AssetManager2(0xb400007703d15b58) locale list changing from [] to [it-IT]
+11-19 13:39:34.812  8204 10791 I IconCustomizer: load icon config path M3.56995 50.0001C3.56995 24.3575 24.3574 3.57007 49.9999 3.57007V3.57007C75.6425 3.57007 96.4299 24.3575 96.4299 50.0001V50.0001C96.4299 75.6426 75.6425 96.4301 49.9999 96.4301V96.4301C24.3574 96.4301 3.56995 75.6426 3.56995 50.0001V50.0001Z, valid rect RectF(3.56995, 3.57007, 96.4299, 96.4301), isFullMask false
+11-19 13:39:34.812  8204 10791 W IconCustomizer: getCustomizedIconW 218
+11-19 13:39:34.812  8204 10791 D HWUI    : ImageDecoder_nDecodeBitmap: width = 351, height = 351, encodedFormat = 4
+11-19 13:39:34.814  1504  2105 W hwcomposer: [DRMDEV] 0xcccccccc[116] property[FOD_SYNC_INFO] does not do initialize, so ignore adding property  
+11-19 13:39:34.814  8204 10791 W HWUI    : Image decoding logging dropped!
+11-19 13:39:34.814  8204 10791 D HWUI    : ImageDecoder_nDecodeBitmap: width = 351, height = 351, encodedFormat = 4
+11-19 13:39:34.815  2050  2767 I libsensor-displayalgo: CWB_ALS: Bightness:650.000000, flat_model = 1.000000 
+11-19 13:39:34.815  2050  2767 I libsensor-displayalgo: CWB_ALS: RGB1: 357.863065 354.567316 344.693410
+11-19 13:39:34.815  2050  2767 I libsensor-displayalgo: CWB_ALS: RGB2: 357.863065 354.567316 344.693410
+11-19 13:39:34.815  2050  2767 I libsensor-displayalgo: CWB_ALS: RGB3: 357.863065 354.567316 344.693410
+===
+11-19 13:39:35.017  3094  4230 D RecentsTaskLoader: reloadTasksData [TaskKey{id=5626, stackId=0, baseIntent=Intent { act=android.intent.action.VIEW dat=google://lens/... flg=0x10008000 cmp=com.google.android.googlequicksearchbox/com.google.android.apps.lens.MainActivity }, userId=0, lastActiveTime=1464632, windowingMode=0, isThumbnailBlur=false, isAccessLocked=false, isScreening=false, topActivity=null, mHashCode=168527687}, title=Google Lens, titleDescription=Google Google Lens, bounds=null, isLaunchTarget=false, isStackTask=true, isSystemApp=true, isDockable=false, baseActivity=null, isLocked=false, mNeedHide=false, hasMultipleTasks=false, cti1Key=, cti2Key=, cti1Task=, cti2Task=] 
+11-19 13:39:35.018  2243  2304 D SystemPerformanceHinter: endSession#HighPerfSession-d0-WindowAnimation
+11-19 13:39:35.018  7281  7281 V Configuration: Updating configuration, locales updated from [] to [it_IT,en_GB]
+11-19 13:39:35.018 13724 13724 D HidDeviceService: handleMessage(): msg.what=8
+11-19 13:39:35.018  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:35.018  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:35.019  7281  7281 I ackageinstaller: AssetManager2(0xb400007703cfd198) locale list changing from [] to [it-IT]
+11-19 13:39:35.019  2243  2304 D MiuiRefreshRatePolicy: reset
+11-19 13:39:35.019  2243  2304 I BLASTSyncEngine: SyncGroup 112:  Unfinished container:ActivityRecord{239906492 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t5700}
+11-19 13:39:35.019  2243  2304 I BLASTSyncEngine: isActivitySyncFinished isSyncFinished false ActivityRecord{239906492 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t5700}
+11-19 13:39:35.019  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:35.019  2243  2304 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+11-19 13:39:35.020  7281  7281 W PackageManager: Failure to parse package archive apkFile= /data/app/vmdl961250693.tmp/base.apk
+11-19 13:39:35.020  7281  7281 W PackageInstaller: Parse error when parsing manifest. Discontinuing installation
+11-19 13:39:35.021  7281  7281 D DecorView: updateFreeformOutlineFromActivity, inFreeform=false,inFreeformWindowMode=false
+11-19 13:39:35.021  1504  2105 W hwcomposer: [DRMDEV] 0xcccccccc[116] property[FOD_SYNC_INFO] does not do initialize, so ignore adding property  
+11-19 13:39:35.021  2243  2931 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.android.packageinstaller.InstallStart, displayId = 0, state = 4, mIsVideocallResumed = false
+11-19 13:39:35.021  2243  2931 I CameraActivitySceneMode: decideSceneMode: ActivityStateChange isn't resumend activityName = com.android.packageinstaller.InstallStart, displayId = 0, state = 5, mIsVideocallResumed = false
+11-19 13:39:35.021  7281  7281 D DecorView: updateFreeformOutlineFromActivity, inFreeform=false,inFreeformWindowMode=false
+11-19 13:39:35.022  3094  3094 D BackGestureBreakController: mAppLaunchingButNotResume= false
+11-19 13:39:35.022  3094  3094 D RecentsImpl: mActivityStateObserver com.android.packageinstaller.InstallStart
+11-19 13:39:35.022  3094  3094 D BackGestureBreakController: mAppLaunchingButNotResume= false
+11-19 13:39:35.022  3094  3094 W RecentsImpl: updateGestureWindowVisibleImpl, className=com.android.packageinstaller.InstallStart
+11-19 13:39:35.022  3094  3094 D RecentsImpl: useSysUiFlagsUpdateGestureWindowVisible, unlock
+===

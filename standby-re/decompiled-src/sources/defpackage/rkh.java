@@ -1,0 +1,38 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class rkh extends qhh {
+    private static final rkh zze;
+    private int zza;
+    private int zzb;
+    private tgh zzc;
+    private tgh zzd;
+
+    static {
+        rkh rkhVar = new rkh();
+        zze = rkhVar;
+        qhh.y(rkh.class, rkhVar);
+    }
+
+    public rkh() {
+        rgh rghVar = tgh.b;
+        this.zzc = rghVar;
+        this.zzd = rghVar;
+    }
+
+    @Override // defpackage.qhh
+    public final Object B(int i, qhh qhhVar) {
+        int iE = k36.E(i);
+        if (iE == 2) {
+            return new tih(zze, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002ည\u0001\u0003ည\u0002", new Object[]{"zza", "zzb", "zzc", "zzd"});
+        }
+        if (iE == 3) {
+            return new rkh();
+        }
+        if (iE != 4) {
+            return null;
+        }
+        return new zjh(zze);
+    }
+}

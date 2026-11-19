@@ -1,0 +1,15 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class h87 {
+    public final Class a;
+    public final Class b;
+    public final f47 c;
+
+    public h87(Class cls, Class cls2, f47 f47Var) {
+        this.a = cls;
+        this.b = cls2;
+        this.c = f47Var;
+    }
+}

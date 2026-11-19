@@ -1,0 +1,127 @@
+{
+  "name": "WF05 - Richiesta Feedback/Recensione (Plug & Play, Dry-Run)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF05 Richiesta Feedback\n- Inviare SOLO a contatti con consenso valido\n- DRY_RUN=true di default (nessun invio reale)\n- Sostituisci sorgente demo con appuntamenti completati\n- Collega canale invio dopo verifica consensi e test",
+        "height": 200,
+        "width": 420
+      },
+      "id": "sticky1",
+      "name": "Istruzioni",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-980, -220]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "cronExpression", "expression": "0 10 * * *" }] } },
+      "id": "schedule1",
+      "name": "Schedule (ogni giorno 10:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-920, 100]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "c1", "name": "studio_name", "value": "INSERISCI_NOME_STUDIO", "type": "string" },
+            { "id": "c2", "name": "review_link", "value": "INSERISCI_LINK_RECENSIONE", "type": "string" },
+            { "id": "c3", "name": "DRY_RUN", "value": true, "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config1",
+      "name": "CONFIG - DA PERSONALIZZARE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-680, 100]
+    },
+    {
+      "parameters": {
+        "jsCode": "// SORGENTE DEMO - sostituire con appuntamenti completati\nreturn [\n  { json: { nome_cliente: 'Cliente Demo 1', contatto: 'cliente1@example.com', consenso_feedback: true } },\n  { json: { nome_cliente: 'Cliente Demo 2', contatto: 'cliente2@example.com', consenso_feedback: false } }\n];"
+      },
+      "id": "source1",
+      "name": "SORGENTE COMPLETATI (DEMO - DA SOSTITUIRE)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-420, 100]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            { "id": "f1", "leftValue": "={{ $json.consenso_feedback }}", "rightValue": true, "operator": { "type": "boolean", "operation": "equals" } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "filter1",
+      "name": "Ha consenso?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-160, 100]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "m1", "name": "to", "value": "={{ $json.contatto }}", "type": "string" },
+            { "id": "m2", "name": "subject", "value": "=Feedback - {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}", "type": "string" },
+            { "id": "m3", "name": "body", "value": "=Ciao {{ $json.nome_cliente }},\n\ngrazie per aver scelto {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}. Se ti va, il tuo feedback ci aiuta a migliorare:\n{{ $('CONFIG - DA PERSONALIZZARE').first().json.review_link }}\n\nSe non desideri ricevere ulteriori richieste, rispondi con \"NO FEEDBACK\".\n\nUn caro saluto,\n{{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "compose1",
+      "name": "Componi Richiesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [100, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            { "id": "d1", "leftValue": "={{ $('CONFIG - DA PERSONALIZZARE').first().json.DRY_RUN }}", "rightValue": true, "operator": { "type": "boolean", "operation": "equals" } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ifdry",
+      "name": "Dry Run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [360, 0]
+    },
+    {
+      "parameters": { "jsCode": "return [{ json: { mode: 'DRY_RUN', preview: $input.all().map(i=>i.json) } }];" },
+      "id": "dry1",
+      "name": "Output Dry-Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [620, -100]
+    },
+    { "parameters": {}, "id": "noop1", "name": "INVIO REALE - DA COLLEGARE", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [620, 100] },
+    { "parameters": {}, "id": "noop2", "name": "Escluso (no consenso)", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [100, 220] }
+  ],
+  "connections": {
+    "Schedule (ogni giorno 10:00)": { "main": [[{ "node": "CONFIG - DA PERSONALIZZARE", "type": "main", "index": 0 }]] },
+    "CONFIG - DA PERSONALIZZARE": { "main": [[{ "node": "SORGENTE COMPLETATI (DEMO - DA SOSTITUIRE)", "type": "main", "index": 0 }]] },
+    "SORGENTE COMPLETATI (DEMO - DA SOSTITUIRE)": { "main": [[{ "node": "Ha consenso?", "type": "main", "index": 0 }]] },
+    "Ha consenso?": { "main": [[{ "node": "Componi Richiesta", "type": "main", "index": 0 }], [{ "node": "Escluso (no consenso)", "type": "main", "index": 0 }]] },
+    "Componi Richiesta": { "main": [[{ "node": "Dry Run?", "type": "main", "index": 0 }]] },
+    "Dry Run?": { "main": [[{ "node": "Output Dry-Run", "type": "main", "index": 0 }], [{ "node": "INVIO REALE - DA COLLEGARE", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": false },
+  "active": false,
+  "versionId": "wf05-feedback-v2"
+}

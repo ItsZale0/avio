@@ -1,0 +1,31 @@
+.class public final Lmx1;
+.super Lakc;
+.source "r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lakc;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    new-instance p0, Llx1;
+
+    .line 5
+    .line 6
+    invoke-direct {p0}, Llx1;-><init>()V
+
+    .line 7
+    .line 8
+    .line 9
+    invoke-static {p0}, Lsa5;->f(Ljava/lang/Object;)Lr6b;
+
+    .line 10
+    .line 11
+    .line 12
+    return-void
+.end method

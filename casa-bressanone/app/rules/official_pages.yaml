@@ -1,0 +1,33 @@
+# Pagine ufficiali monitorate. Il monitoraggio calcola un hash e mostra il diff,
+# ma NON modifica app/rules/benefits.yaml.
+pagine:
+  - id: ipes-abitare-giovane
+    nome: "IPES – Abitare Giovane"
+    url: "https://www.ipes.bz.it/it/abitare-giovane"
+  - id: ipes-domanda
+    nome: "IPES – domanda assegnazione alloggi"
+    url: "https://www.ipes.bz.it/it/domanda-assegnazione-alloggi"
+  - id: durp-provincia
+    nome: "Provincia – DURP e servizi sociali"
+    url: "https://sociale.provincia.bz.it/it/servizi-sociali/durp"
+  - id: distretto-bressanone
+    nome: "Distretto sociale Bressanone e dintorni"
+    url: "https://www.ccvalleisarco.it/it/Distretto_sociale_Bressanone_e_dintorni_6"
+  - id: contributi-acquisto
+    nome: "Provincia – contributi edilizia abitativa dal 1 febbraio 2026"
+    url: "https://news.provincia.bz.it/it/news/contributi-per-l-edilizia-abitativa-nuovi-criteri-dal-1-febbraio"
+  - id: comune-abitare
+    nome: "Comune di Bressanone – Abitare a Bressanone"
+    url: "https://www.comune.bressanone.bz.it/Novita/Notizie/Abitare-a-Bressanone"
+  - id: asdaa-alloggi
+    nome: "ASL – Alloggi per il personale sanitario"
+    url: "https://www.asdaa.it/it/news/alloggi-per-il-personale-sanitario"
+  - id: ospedale-bressanone
+    nome: "Ospedale di Bressanone – modulo alloggio collaboratori"
+    url: "https://home.asdaa.it/download/Ansuchen.pdf"
+  - id: province-alloggi-temporanei
+    nome: "Provincia – alloggi temporanei per personale"
+    url: "https://landesregierung.provinz.bz.it/it/news/zone-produttive-191-alloggi-temporanei-per-il-personale-in-servizio"
+  - id: case-riposo-alloggi
+    nome: "Case di riposo – alloggi per dipendenti"
+    url: "https://www.vds-suedtirol.it/it/seniorenwohnheime"

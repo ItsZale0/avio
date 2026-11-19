@@ -1,0 +1,116 @@
+{
+  "name": "WF03 - Report Giornaliero Studio (Plug & Play)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF03 Report Giornaliero\n1. Collega credenziale AI e imposta modello\n2. Compila CONFIG\n3. Sostituisci sorgente dati demo con agenda/gestionale\n4. Collega nodo invio (email/chat) allo staff",
+        "height": 200,
+        "width": 420
+      },
+      "id": "sticky1",
+      "name": "Istruzioni",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-1020, -220]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "cronExpression", "expression": "0 19 * * 1-6" }] } },
+      "id": "schedule1",
+      "name": "Schedule (19:00 Lun-Sab)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-960, 80]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "c1", "name": "studio_name", "value": "INSERISCI_NOME_STUDIO", "type": "string" },
+            { "id": "c2", "name": "timezone", "value": "Europe/Rome", "type": "string" },
+            { "id": "c3", "name": "admin_email", "value": "INSERISCI_EMAIL_RESPONSABILE", "type": "string" },
+            { "id": "c4", "name": "data_report", "value": "={{ $now.setZone('Europe/Rome').toFormat('yyyy-MM-dd') }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config1",
+      "name": "CONFIG - DA PERSONALIZZARE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-720, 80]
+    },
+    {
+      "parameters": {
+        "jsCode": "// SORGENTE DEMO - sostituire con dati reali agenda/gestionale\nreturn [{ json: {\n  data: $json.data_report,\n  appuntamenti_previsti: 12,\n  svolti: 10,\n  annullati: 1,\n  no_show: 1,\n  note: ['2 richieste da ricontattare', 'Verificare disponibilità domani']\n}}];"
+      },
+      "id": "source1",
+      "name": "SORGENTE DATI (DEMO - DA SOSTITUIRE)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-460, 80]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Genera un report operativo giornaliero per {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}.\nUsa solo i dati forniti. Formato:\n- Data\n- Riepilogo numerico (previsti/svolti/annullati/no-show se disponibili)\n- Punti di attenzione\n- Azioni suggerite per domani (amministrative)\nNiente dati clinici. Se un dato manca scrivi \"non disponibile\".\n\nDati: {{ JSON.stringify($json) }}",
+        "options": { "systemMessage": "Sei un assistente operativo. Scrivi report chiari e concisi in italiano." }
+      },
+      "id": "agent1",
+      "name": "AI Genera Report",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [-160, 80]
+    },
+    {
+      "parameters": {
+        "model": "INSERISCI_MODELLO",
+        "options": { "temperature": 0.2 }
+      },
+      "id": "model1",
+      "name": "Modello AI (DA CONFIGURARE)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [-160, 300],
+      "credentials": { "openAiApi": { "id": "__INSERISCI_CREDENTIAL_ID__", "name": "AI Provider - DA CONFIGURARE" } }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "o1", "name": "to", "value": "={{ $('CONFIG - DA PERSONALIZZARE').first().json.admin_email }}", "type": "string" },
+            { "id": "o2", "name": "subject", "value": "=Report giornaliero - {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }} - {{ $('CONFIG - DA PERSONALIZZARE').first().json.data_report }}", "type": "string" },
+            { "id": "o3", "name": "report", "value": "={{ $json.output || $json.text }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "out1",
+      "name": "Output Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [120, 80]
+    },
+    {
+      "parameters": {},
+      "id": "noop1",
+      "name": "INVIO EMAIL/CHAT - DA COLLEGARE",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [380, 80]
+    }
+  ],
+  "connections": {
+    "Schedule (19:00 Lun-Sab)": { "main": [[{ "node": "CONFIG - DA PERSONALIZZARE", "type": "main", "index": 0 }]] },
+    "CONFIG - DA PERSONALIZZARE": { "main": [[{ "node": "SORGENTE DATI (DEMO - DA SOSTITUIRE)", "type": "main", "index": 0 }]] },
+    "SORGENTE DATI (DEMO - DA SOSTITUIRE)": { "main": [[{ "node": "AI Genera Report", "type": "main", "index": 0 }]] },
+    "Modello AI (DA CONFIGURARE)": { "ai_languageModel": [[{ "node": "AI Genera Report", "type": "ai_languageModel", "index": 0 }]] },
+    "AI Genera Report": { "main": [[{ "node": "Output Report", "type": "main", "index": 0 }]] },
+    "Output Report": { "main": [[{ "node": "INVIO EMAIL/CHAT - DA COLLEGARE", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": false },
+  "active": false,
+  "versionId": "wf03-report-v2"
+}

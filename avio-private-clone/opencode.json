@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "blender": {
+        "type": "local",
+        "command": ["C:/Users/zampe/op-blender-mcp/.venv/Scripts/op-blender-mcp.exe"]
+      }
+    }
+  },
+  "providers": {
+    "llamacpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llamacpp",
+      "options": {
+        "baseURL": "http://127.0.0.1:9931/v1"
+      },
+      "models": {
+        "lfm25-a2b": {
+          "name": "model 1 A2b",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "freellmapi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FreeLLMAPI",
+      "options": {
+        "baseURL": "http://127.0.0.1:31415/v1",
+        "apiKey": "{env:FREELLMAPI_API_KEY}"
+      },
+      "models": {
+        "auto": {
+          "name": "Auto (router picks the best available model)",
+          "limit": {
+            "context": 62000,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}

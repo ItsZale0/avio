@@ -1,0 +1,243 @@
+.class public final Liwa;
+.super Ljava/lang/Object;
+.source "r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1"
+
+# interfaces
+.implements Ljava/lang/Comparable;
+
+
+# static fields
+.field public static final b:Liwa;
+
+
+# instance fields
+.field public final a:Lfwb;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+
+    .line 1
+    new-instance v0, Liwa;
+
+    .line 2
+    .line 3
+    new-instance v1, Lfwb;
+
+    .line 4
+    .line 5
+    const-wide/16 v2, 0x0
+
+    .line 6
+    .line 7
+    const/4 v4, 0x0
+
+    .line 8
+    invoke-direct {v1, v2, v3, v4}, Lfwb;-><init>(JI)V
+
+    .line 9
+    .line 10
+    .line 11
+    invoke-direct {v0, v1}, Liwa;-><init>(Lfwb;)V
+
+    .line 12
+    .line 13
+    .line 14
+    sput-object v0, Liwa;->b:Liwa;
+
+    .line 15
+    .line 16
+    return-void
+.end method
+
+.method public constructor <init>(Lfwb;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Liwa;->a:Lfwb;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Liwa;)I
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Liwa;->a:Lfwb;
+
+    .line 2
+    .line 3
+    iget-object p1, p1, Liwa;->a:Lfwb;
+
+    .line 4
+    .line 5
+    invoke-virtual {p0, p1}, Lfwb;->a(Lfwb;)I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result p0
+
+    .line 9
+    return p0
+.end method
+
+.method public final bridge synthetic compareTo(Ljava/lang/Object;)I
+    .locals 0
+
+    .line 1
+    check-cast p1, Liwa;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0, p1}, Liwa;->a(Liwa;)I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result p0
+
+    .line 7
+    return p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 1
+
+    .line 1
+    if-eq p1, p0, :cond_0
+
+    .line 2
+    .line 3
+    instance-of v0, p1, Liwa;
+
+    .line 4
+    .line 5
+    if-eqz v0, :cond_1
+
+    .line 6
+    .line 7
+    check-cast p1, Liwa;
+
+    .line 8
+    .line 9
+    iget-object p0, p0, Liwa;->a:Lfwb;
+
+    .line 10
+    .line 11
+    iget-object p1, p1, Liwa;->a:Lfwb;
+
+    .line 12
+    .line 13
+    invoke-virtual {p0, p1}, Lfwb;->a(Lfwb;)I
+
+    .line 14
+    .line 15
+    .line 16
+    move-result p0
+
+    .line 17
+    if-nez p0, :cond_1
+
+    .line 18
+    .line 19
+    :cond_0
+    const/4 p0, 0x1
+
+    .line 20
+    return p0
+
+    .line 21
+    :cond_1
+    const/4 p0, 0x0
+
+    .line 22
+    return p0
+.end method
+
+.method public final hashCode()I
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Liwa;->a:Lfwb;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0}, Lfwb;->hashCode()I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result p0
+
+    .line 7
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 3
+
+    .line 1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 2
+    .line 3
+    const-string v1, "SnapshotVersion(seconds="
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 6
+    .line 7
+    .line 8
+    iget-object p0, p0, Liwa;->a:Lfwb;
+
+    .line 9
+    .line 10
+    iget-wide v1, p0, Lfwb;->a:J
+
+    .line 11
+    .line 12
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 13
+    .line 14
+    .line 15
+    const-string v1, ", nanos="
+
+    .line 16
+    .line 17
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 18
+    .line 19
+    .line 20
+    iget p0, p0, Lfwb;->b:I
+
+    .line 21
+    .line 22
+    const-string v1, ")"
+
+    .line 23
+    .line 24
+    invoke-static {p0, v1, v0}, Lwn7;->h(ILjava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object p0
+
+    .line 28
+    return-object p0
+.end method

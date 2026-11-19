@@ -1,0 +1,78 @@
+.class public final Liog;
+.super Ljava/lang/Object;
+.source "r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1"
+
+# interfaces
+.implements Lyp7;
+
+
+# static fields
+.field public static final a:Liog;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 1
+    new-instance v0, Liog;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Liog;->a:Liog;
+
+    .line 7
+    .line 8
+    new-instance v0, Lycd;
+
+    .line 9
+    .line 10
+    const/4 v1, 0x1
+
+    .line 11
+    invoke-direct {v0, v1}, Lycd;-><init>(I)V
+
+    .line 12
+    .line 13
+    .line 14
+    const-class v1, Lfld;
+
+    .line 15
+    .line 16
+    invoke-static {v1, v0}, Lc1c;->m(Ljava/lang/Class;Lycd;)Ljava/util/HashMap;
+
+    .line 17
+    .line 18
+    .line 19
+    move-result-object v0
+
+    .line 20
+    invoke-static {v0}, Lc1c;->v(Ljava/util/HashMap;)V
+
+    .line 21
+    .line 22
+    .line 23
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    .line 1
+    invoke-static {p1}, Lk36;->i(Ljava/lang/Object;)Ljava/lang/ClassCastException;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    throw p0
+.end method

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="breadcrumb"><a href="/">Annunci</a> / {{ listing.title }}</p>
+
+<div class="detail-grid">
+  <div>
+    <section class="panel detail-hero">
+      <div class="badges">
+        {% if listing.is_active %}<span class="status status-ok">Attivo</span>{% else %}<span class="status status-muted">Non più attivo</span>{% endif %}
+        {% if listing.is_tourist %}<span class="chip chip-warn">Turistico</span>{% endif %}
+        {% if listing.is_short_term and not listing.is_tourist %}<span class="chip chip-warn">Transitorio/stagionale</span>{% endif %}
+        {% if listing.price_drop_pct %}<span class="chip chip-drop">Prezzo ridotto del {{ listing.price_drop_pct|replace('.', ',') }}%</span>{% endif %}
+        {% if listing.source_count > 1 %}<span class="chip">{{ listing.source_count }} fonti</span>{% endif %}
+      </div>
+
+      <h1 class="detail-title">{{ listing.title }}</h1>
+      <p class="muted" style="margin-bottom:.2rem">
+        {{ listing.address or listing.city }}{% if listing.district %} · {{ listing.district }}{% endif %}
+      </p>
+
+      <p class="detail-price">
+        {{ listing.total_monthly|euro }}<span> /mese totale{% if listing.expenses_included is sameas false and listing.expenses_amount %} (canone {{ listing.price_month|euro }} + spese {{ listing.expenses_amount|euro }}){% endif %}</span>
+      </p>
+
+      <div class="result-chips" style="margin-bottom:.3rem">
+        {% if listing.price_per_m2 %}<span class="chip">{{ listing.price_per_m2|euro(2) }}/m²</span>{% endif %}
+        {% if ratio is not none %}
+        <span class="income-pill income-{{ ratio_status }}">{{ (ratio * 100)|round|int }}% del reddito netto</span>
+        {% else %}
+        <span class="income-pill income-nd">Reddito non impostato</span>
+        {% endif %}
+      </div>
+
+      {% if listing.image_url %}
+      <img class="detail-image" src="{{ listing.image_url|safe_url }}" alt="" referrerpolicy="no-referrer">
+      {% endif %}
+
+      <dl class="fact-grid">
+        <div class="fact"><dt>Locali</dt><dd>{{ listing.rooms or 'n.d.' }}</dd></div>
+        <div class="fact"><dt>Superficie</dt><dd>{% if listing.size_m2 %}{{ listing.size_m2|number }} m²{% else %}n.d.{% endif %}</dd></div>
+        <div class="fact"><dt>Arredamento</dt><dd>{% if listing.furnished is none %}n.d.{% elif listing.furnished %}Arredato{% else %}Non arredato{% endif %}</dd></div>
+        <div class="fact"><dt>Spese</dt><dd>{% if listing.expenses_included is sameas true %}Incluse{% elif listing.expenses_included is sameas false %}Escluse{% else %}n.d.{% endif %}</dd></div>
+        <div class="fact"><dt>Contratto</dt><dd>{{ listing.contract_type|capitalize }}</dd></div>
+        <div class="fact"><dt>Disponibile da</dt><dd>{{ listing.available_from|short_date }}</dd></div>
+        <div class="fact"><dt>Prima vista</dt><dd>{{ listing.first_seen_at|short_date }}</dd></div>
+        <div class="fact"><dt>Ultima vista</dt><dd>{{ listing.last_seen_at|short_date }}</dd></div>
+      </dl>
+
+      {% if listing.description %}
+      <h2 style="font-size:1.1rem; margin-top:1.2rem">Descrizione</h2>
+      <p class="description">{{ listing.description }}</p>
+      {% endif %}
+
+      {% if listing.notes %}
+      <div class="divider"></div>
+      <h3>Le tue note</h3>
+      <p class="description">{{ listing.notes }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Fonti e prezzi</h2>
+          <p class="small muted">Lo stesso annuncio può comparire su più portali.</p>
+        </div>
+      </div>
+
+      <ul class="offer-list">
+        {% for offer in offers %}
+        <li class="offer-item {{ '' if offer.is_active else 'is-inactive' }}">
+          <div>
+            <strong>{{ source_label(offer.source) }}</strong>
+            <div class="tiny muted">{{ offer.first_seen_at|short_date }} · {{ 'attivo' if offer.is_active else 'non più presente' }}</div>
+          </div>
+          <div class="row-between" style="gap:.6rem">
+            <span class="small">{{ offer.price|euro }}</span>
+            <a class="btn btn-sm btn-ghost" href="{{ offer.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Apri</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if history|length > 1 %}
+      <div class="divider"></div>
+      <h3>Storico del canone</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Data</th><th>Fonte</th><th class="num">Canone</th></tr></thead>
+          <tbody>
+            {% for item in history %}
+            <tr>
+              <td>{{ item.observed_at|date_it }}</td>
+              <td>{{ source_label(item.source or '') }}</td>
+              <td class="num">{{ item.price|euro }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside>
+    {% if listing.lat is not none and listing.lon is not none %}
+    <section class="panel">
+      <div id="detail-map" class="detail-map"
+           data-lat="{{ listing.lat }}" data-lon="{{ listing.lon }}"
+           data-title="{{ listing.title }}"></div>
+      <p class="map-caption">Posizione approssimativa · mappa © OpenStreetMap</p>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem">Contatti</h2>
+      {% if listing.contact %}
+      <p class="small">{{ listing.contact }}</p>
+      {% else %}
+      <p class="small muted">Contatto non disponibile: apri l'annuncio originale.</p>
+      {% endif %}
+      {% if listing.primary_url %}
+      <a class="btn" href="{{ listing.primary_url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow" style="width:100%">Apri annuncio originale</a>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem">Nota personale</h2>
+      <form method="post" action="/annunci/{{ listing.id }}/note" class="stack">
+        <label class="field">
+          <span class="label">Promemoria</span>
+          <textarea name="notes" placeholder="Es. chiamare martedì, chiedere spese e deposito…">{{ listing.notes or '' }}</textarea>
+        </label>
+        <button class="btn btn-ghost" type="submit">Salva nota</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <p class="tiny muted" style="margin:0">
+        Prezzo e disponibilità possono cambiare senza preavviso. Verifica sempre con
+        l'inserzionista prima di visitare o firmare.
+      </p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

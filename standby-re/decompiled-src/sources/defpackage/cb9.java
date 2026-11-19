@@ -1,0 +1,90 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class cb9 extends rdb implements ni4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ eb9 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cb9(eb9 eb9Var, xc2 xc2Var, byte b) {
+        super(2, xc2Var);
+        this.a = b;
+        this.c = eb9Var;
+    }
+
+    @Override // defpackage.or0
+    public final xc2 create(Object obj, xc2 xc2Var) {
+        byte b = this.a;
+        eb9 eb9Var = this.c;
+        switch (b) {
+            case 0:
+                return new cb9(eb9Var, xc2Var, (byte) 0);
+            default:
+                return new cb9(eb9Var, xc2Var, (byte) 1);
+        }
+    }
+
+    @Override // defpackage.ni4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        he2 he2Var = (he2) obj;
+        xc2 xc2Var = (xc2) obj2;
+        switch (b) {
+            case 0:
+                break;
+        }
+        return ((cb9) create(he2Var, xc2Var)).invokeSuspend(u8cVar);
+    }
+
+    @Override // defpackage.or0
+    public final Object invokeSuspend(Object obj) {
+        long jLongValue;
+        byte b = this.a;
+        eb9 eb9Var = this.c;
+        ie2 ie2Var = ie2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                try {
+                    if (!z) {
+                        cdc.y0(obj);
+                        d64 d64Var = ((zb0) eb9Var.d).X;
+                        this.b = true;
+                        obj = jwe.J(d64Var, this);
+                        if (obj == ie2Var) {
+                            return ie2Var;
+                        }
+                    } else {
+                        if (!z) {
+                            js.o("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        cdc.y0(obj);
+                    }
+                    jLongValue = ((Number) obj).longValue();
+                    break;
+                } catch (Exception e) {
+                    osb.a.f(e, "Failed to read stopUntilTimestamp, defaulting to 0", new Object[0]);
+                    jLongValue = 0;
+                }
+                return new Long(jLongValue);
+            default:
+                boolean z2 = this.b;
+                if (z2 && !z2) {
+                    js.o("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                cdc.y0(obj);
+                while (eb9Var.c()) {
+                    this.b = true;
+                    if (ve1.w(250L, this) == ie2Var) {
+                        return ie2Var;
+                    }
+                }
+                return u8c.a;
+        }
+    }
+}

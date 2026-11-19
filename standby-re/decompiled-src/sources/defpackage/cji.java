@@ -1,0 +1,107 @@
+package defpackage;
+
+import android.os.Build;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes.dex */
+public final class cji {
+    public static final cji B = new cji();
+    public final pje A;
+    public final udg a;
+    public final gdf b;
+    public final sgi c;
+    public final vme d;
+    public final nxe e;
+    public final maf f;
+    public final jpi g;
+    public final kxe h;
+    public final g7d i;
+    public final j2e j;
+    public final ch0 k;
+    public final go4 l;
+    public final ufe m;
+    public final d3e n;
+    public final khg o;
+    public final wq1 p;
+    public final aud q;
+    public final n07 r;
+    public final jli s;
+    public final bo4 t;
+    public final vme u;
+    public final k33 v;
+    public final wie w;
+    public final iwe x;
+    public final zwe y;
+    public final wp3 z;
+
+    public cji() {
+        udg udgVar = new udg((byte) 23);
+        gdf gdfVar = new gdf((byte) 9);
+        sgi sgiVar = new sgi();
+        vme vmeVar = new vme((byte) 4);
+        nxe nxeVar = new nxe();
+        int i = Build.VERSION.SDK_INT;
+        maf hpiVar = i >= 30 ? new hpi((byte) 10) : i >= 28 ? new nni((byte) 10) : i >= 26 ? new ili((byte) 10) : new maf((byte) 10);
+        jpi jpiVar = new jpi((byte) 11);
+        kxe kxeVar = new kxe();
+        g7d g7dVar = new g7d();
+        g7dVar.a = false;
+        g7dVar.b = 1.0f;
+        j2e j2eVar = new j2e();
+        ch0 ch0Var = new ch0();
+        ch0Var.a = 0L;
+        go4 go4Var = new go4((byte) 25);
+        ufe ufeVar = new ufe();
+        d3e d3eVar = new d3e();
+        khg khgVar = new khg((byte) 20);
+        wq1 wq1Var = new wq1((byte) 28);
+        aud audVar = new aud((byte) 9);
+        n07 n07Var = new n07();
+        n07Var.c = null;
+        n07Var.b = false;
+        n07Var.d = null;
+        n07Var.f = null;
+        n07Var.e = null;
+        jli jliVar = new jli();
+        jliVar.b = null;
+        jliVar.c = null;
+        jliVar.a = 0;
+        jliVar.d = new Object();
+        bo4 bo4Var = new bo4((byte) 24);
+        vme vmeVar2 = new vme((byte) 1);
+        k33 k33Var = new k33((byte) 1);
+        wie wieVar = new wie((byte) 16);
+        new yg1(false);
+        iwe iweVar = new iwe();
+        zwe zweVar = new zwe();
+        wp3 wp3Var = new wp3();
+        pje pjeVar = new pje((byte) 3);
+        this.a = udgVar;
+        this.b = gdfVar;
+        this.c = sgiVar;
+        this.d = vmeVar;
+        this.e = nxeVar;
+        this.f = hpiVar;
+        this.g = jpiVar;
+        this.h = kxeVar;
+        this.i = g7dVar;
+        this.j = j2eVar;
+        this.k = ch0Var;
+        this.l = go4Var;
+        this.m = ufeVar;
+        this.n = d3eVar;
+        this.o = khgVar;
+        this.p = wq1Var;
+        this.q = audVar;
+        this.s = jliVar;
+        this.r = n07Var;
+        this.t = bo4Var;
+        this.u = vmeVar2;
+        this.v = k33Var;
+        this.w = wieVar;
+        this.x = iweVar;
+        this.y = zweVar;
+        this.z = wp3Var;
+        this.A = pjeVar;
+    }
+}

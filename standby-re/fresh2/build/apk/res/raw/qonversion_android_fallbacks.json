@@ -1,0 +1,367 @@
+{
+ "products": [
+  {
+   "id": "standby_premium_v3_t3_weekly",
+   "duration": 0,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t3-weekly"
+  },
+  {
+   "id": "standby_premium_v3_t2_weekly",
+   "duration": 0,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t2-weekly"
+  },
+  {
+   "id": "standby_premium_v3_t1_5_weekly",
+   "duration": 0,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t1-5-weekly"
+  },
+  {
+   "id": "standby_premium_v3_t1_5_monthly",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t1-5-monthly"
+  },
+  {
+   "id": "standby_premium_v3_t1_5_yearly",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "standby-premium-v3-t1-5-yearly"
+  },
+  {
+   "id": "standby_premium_v3_t1_weekly",
+   "duration": 0,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t1-weekly"
+  },
+  {
+   "id": "standby_premium_v3_t0_weekly",
+   "duration": 0,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t0-weekly"
+  },
+  {
+   "id": "standby_premium_v3_t1_5_life_onboard",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_5_life_onboard",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t1_5_life_inapp",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_5_life_inapp",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t1_5_life_promo",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_5_life_promo",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t3_yearly",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "standby-premium-v3-t3-yearly"
+  },
+  {
+   "id": "standby_premium_v3_t2_yearly",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "standby-premium-v3-t2-yearly"
+  },
+  {
+   "id": "standby_premium_v3_t1_yearly",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "standby-premium-v3-t1-yearly"
+  },
+  {
+   "id": "standby_premium_v3_t0_yearly",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "standby-premium-v3-t0-yearly"
+  },
+  {
+   "id": "standby_premium_v3_t3_monthly",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t3-monthly"
+  },
+  {
+   "id": "standby_premium_v3_t2_monthly",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t2-monthly"
+  },
+  {
+   "id": "standby_premium_v3_t1_monthly",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t1-monthly"
+  },
+  {
+   "id": "standby_premium_v3_t0_monthly",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "standby-premium-v3-t0-monthly"
+  },
+  {
+   "id": "standby_premium_v3_t3_life_promo",
+   "duration": null,
+   "store_id": "standby_premium_v3_t3_life_promo",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t2_life_promo",
+   "duration": null,
+   "store_id": "standby_premium_v3_t2_life_promo",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t1_life_promo",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_life_promo",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t0_life_promo",
+   "duration": null,
+   "store_id": "standby_premium_v3_t0_life_promo",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t3_life_inapp",
+   "duration": null,
+   "store_id": "standby_premium_v3_t3_life_inapp",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t2_life_inapp",
+   "duration": null,
+   "store_id": "standby_premium_v3_t2_life_inapp",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t1_life_inapp",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_life_inapp",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t0_life_inapp",
+   "duration": null,
+   "store_id": "standby_premium_v3_t0_life_inapp",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t3_life_onboard",
+   "duration": null,
+   "store_id": "standby_premium_v3_t3_life_onboard",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t2_life_onboard",
+   "duration": null,
+   "store_id": "standby_premium_v3_t2_life_onboard",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t1_life_onboard",
+   "duration": null,
+   "store_id": "standby_premium_v3_t1_life_onboard",
+   "type": 3
+  },
+  {
+   "id": "standby_premium_v3_t0_life_onboard",
+   "duration": null,
+   "store_id": "standby_premium_v3_t0_life_onboard",
+   "type": 3
+  },
+  {
+   "id": "lifetime_onetime_premium_promocode",
+   "duration": null,
+   "store_id": "standby_ad_free_lifetime_promocode",
+   "type": 3
+  },
+  {
+   "id": "lifetime_onetime_premium_standby",
+   "duration": null,
+   "store_id": "standby_ad_free_lifetime",
+   "type": 3
+  },
+  {
+   "id": "monthly_sub_premium_standby",
+   "duration": 1,
+   "store_id": "sub_premium_standby",
+   "type": 1,
+   "base_plan_id": "monthly-sub-premium-standby"
+  },
+  {
+   "id": "yearly_sub_premium_standby",
+   "duration": 4,
+   "store_id": "sub_premium_standby",
+   "type": 0,
+   "base_plan_id": "yearly-sub-premium-standby"
+  },
+  {
+   "id": "adfree_promo",
+   "duration": null,
+   "store_id": "standby_ad_free_promo",
+   "type": 3
+  },
+  {
+   "id": "adfree",
+   "duration": null,
+   "store_id": "standby_ad_free",
+   "type": 3
+  }
+ ],
+ "offerings": [
+  {
+   "id": "standby_premium",
+   "tag": 1,
+   "products": [
+    {
+     "id": "adfree",
+     "duration": null,
+     "store_id": "standby_ad_free",
+     "type": 3
+    }
+   ]
+  }
+ ],
+ "products_permissions": {
+  "standby_premium_v3_t3_weekly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_weekly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_5_weekly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_5_monthly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_5_yearly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_weekly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_weekly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_5_life_onboard": [
+   "pricing_v2_lifetime"
+  ],
+  "standby_premium_v3_t1_5_life_inapp": [
+   "pricing_v2_lifetime"
+  ],
+  "standby_premium_v3_t1_5_life_promo": [
+   "pricing_v2_lifetime"
+  ],
+  "standby_premium_v3_t3_yearly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_yearly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_yearly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_yearly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t3_monthly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_monthly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_monthly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_monthly": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t3_life_promo": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_life_promo": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_life_promo": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_life_promo": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t3_life_inapp": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_life_inapp": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_life_inapp": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_life_inapp": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t3_life_onboard": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t2_life_onboard": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t1_life_onboard": [
+   "standby_premium"
+  ],
+  "standby_premium_v3_t0_life_onboard": [
+   "standby_premium"
+  ],
+  "lifetime_onetime_premium_promocode": [
+   "pricing_v2_lifetime"
+  ],
+  "lifetime_onetime_premium_standby": [
+   "pricing_v2_lifetime",
+   "standby_premium"
+  ],
+  "monthly_sub_premium_standby": [
+   "pricing_v2_monthly",
+   "standby_premium"
+  ],
+  "yearly_sub_premium_standby": [
+   "pricing_v2_yearly",
+   "standby_premium"
+  ],
+  "adfree_promo": [
+   "pricing_v1_adfree_promo",
+   "standby_premium"
+  ],
+  "adfree": [
+   "pricing_v1_adfree",
+   "standby_premium"
+  ]
+ },
+ "remote_config_list": []
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+<metadata>
+<id>HeyClickyApp</id>
+<title>HeyClicky</title>
+<description>HeyClicky</description>
+<authors>HeyClicky</authors>
+<version>1.1.5</version>
+<channel>win-x64</channel>
+<mainExe>HeyClicky.exe</mainExe>
+<os>win</os>
+<rid>win-x64</rid>
+<shortcutLocations>StartMenuRoot</shortcutLocations>
+<shortcutAumid>velopack.HeyClickyApp</shortcutAumid>
+<splashProgressColor>#3380FF</splashProgressColor>
+<releaseNotes><![CDATA[
+# HeyClicky for Windows 1.1.5
+
+## What's new
+
+- **A window while updates install**: when you click Install & Relaunch, a small HeyClicky window shows "updating heyclicky" with a percentage, then "opening heyclicky" until HeyClicky is back. (You'll see it on the update after this one: it runs from the version being replaced.)
+- **Stop an agent from its chat**: the HeyClicky window's agent chat has a Stop button while the agent is working.
+- **Hiding the cursor is cleaner**: Settings → Cursor → Hide floating cursor now says "okay see you <3" and fades out, with no black strip left in the notch. Showing it again fades it back in at your mouse.
+- **Captions when you click away**: click outside the notch while an answer is on its way and the chat closes; the rest of the answer shows as captions.
+
+## Fixes
+
+- Onboarding looks and moves like the Mac: the video card glides smoothly beside your cursor (also when it switches sides), the glows on the welcome, color and "give me a home" screens follow the shape, the color dots have no square on hover, and the notch's "I live in your notch now" card sits closer to the top.
+- Settings switches no longer look switched on when you hover them.
+- HeyClicky's windows show its logo in Alt+Tab, the taskbar button shows reliably, and there's no stray "HeyClicky" box at the bottom-left of the screen.
+- HeyClicky no longer shows up in Alt+Tab when only the notch is open.
+- Typing works in the box under a full agent reply and in the document view.
+- Chimes play cleanly on Bluetooth and built-in speakers (no crackle).
+- Settings → Dictation lists Dictionary above Language.
+- A job you told "Not now" can ask again once you tell it to go ahead.
+- Jobs and routines keep their context; "run this every day at 9am" only schedules it, and jobs no longer end after 6 quiet hours.
+- When a request is refused by a safety check, HeyClicky says so plainly.
+
+]]></releaseNotes>
+<releaseNotesHtml><![CDATA[
+<h1>HeyClicky for Windows 1.1.5</h1>
+<h2>What's new</h2>
+<ul>
+<li><strong>A window while updates install</strong>: when you click Install &amp; Relaunch, a small HeyClicky window shows &quot;updating heyclicky&quot; with a percentage, then &quot;opening heyclicky&quot; until HeyClicky is back. (You'll see it on the update after this one: it runs from the version being replaced.)</li>
+<li><strong>Stop an agent from its chat</strong>: the HeyClicky window's agent chat has a Stop button while the agent is working.</li>
+<li><strong>Hiding the cursor is cleaner</strong>: Settings → Cursor → Hide floating cursor now says &quot;okay see you &lt;3&quot; and fades out, with no black strip left in the notch. Showing it again fades it back in at your mouse.</li>
+<li><strong>Captions when you click away</strong>: click outside the notch while an answer is on its way and the chat closes; the rest of the answer shows as captions.</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>Onboarding looks and moves like the Mac: the video card glides smoothly beside your cursor (also when it switches sides), the glows on the welcome, color and &quot;give me a home&quot; screens follow the shape, the color dots have no square on hover, and the notch's &quot;I live in your notch now&quot; card sits closer to the top.</li>
+<li>Settings switches no longer look switched on when you hover them.</li>
+<li>HeyClicky's windows show its logo in Alt+Tab, the taskbar button shows reliably, and there's no stray &quot;HeyClicky&quot; box at the bottom-left of the screen.</li>
+<li>HeyClicky no longer shows up in Alt+Tab when only the notch is open.</li>
+<li>Typing works in the box under a full agent reply and in the document view.</li>
+<li>Chimes play cleanly on Bluetooth and built-in speakers (no crackle).</li>
+<li>Settings → Dictation lists Dictionary above Language.</li>
+<li>A job you told &quot;Not now&quot; can ask again once you tell it to go ahead.</li>
+<li>Jobs and routines keep their context; &quot;run this every day at 9am&quot; only schedules it, and jobs no longer end after 6 quiet hours.</li>
+<li>When a request is refused by a safety check, HeyClicky says so plainly.</li>
+</ul>
+
+]]></releaseNotesHtml>
+<machineArchitecture>x64</machineArchitecture>
+</metadata>
+</package>

@@ -1,0 +1,58 @@
+11-19 15:18:18.909  3436  3714 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:18.910  3436  3714 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:18.920  3094  3094 D HomeLayerElement: java.lang.Exception
+11-19 15:18:18.921  3094  3094 D HomeLayerElement: java.lang.Exception
+11-19 15:18:19.138 22973 22973 W FreeReflection: java.lang.reflect.InvocationTargetException
+11-19 15:18:19.138 22973 22973 W FreeReflection: Caused by: java.lang.NoSuchMethodException: dalvik.system.VMRuntime.setHiddenApiExemptions [class [Ljava.lang.String;]
+11-19 15:18:19.467  3094  3094 D TransitionCallback: java.lang.Exception
+11-19 15:18:19.477  3436  3727 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:19.481  3436  3727 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:19.907  2243  3258 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []
+11-19 15:18:19.994 21349 21349 D AndroidRuntime: Shutting down VM
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: FATAL EXCEPTION: main
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: Process: com.zampe.standbyfree, PID: 21349
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.zampe.standbyfree.PomodoroService: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{992063a 21349:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5792)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2877)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:114)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:274)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:369)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10085)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:616)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1137)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: Caused by: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{992063a 21349:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:53)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:49)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.readParcelableInternal(Parcel.java:5236)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.readParcelable(Parcel.java:5218)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3356)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3345)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3328)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3270)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.setServiceForeground(IActivityManager.java:7822)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.Service.startForeground(Service.java:776)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at com.zampe.standbyfree.PomodoroService.onCreate(PomodoroService.java:32)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5779)
+11-19 15:18:19.994 21349 21349 E AndroidRuntime: 	... 9 more
+11-19 15:18:19.996 21349 23054 W FileUtils: Failed to chmod(/data/miuilog/stability/jetrace): android.system.ErrnoException: chmod failed: EACCES (Permission denied)
+11-19 15:18:20.000  2243 23055 W AES     : Exception Log handling...
+11-19 15:18:20.007 21349 21349 I Process : java.lang.Exception
+11-19 15:18:20.007 21349 21349 I Process : 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:205)
+11-19 15:18:20.007 21349 21349 I Process : 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+11-19 15:18:20.007 21349 21349 I Process : 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+11-19 15:18:20.007 21349 21349 I Process : 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3380)
+11-19 15:18:20.009  3436  3724 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:20.087  3436  3728 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:20.094  3094  3094 D HomeLayerElement: java.lang.Exception
+11-19 15:18:20.095  3094  3094 D HomeLayerElement: java.lang.Exception
+11-19 15:18:20.912  2243  2692 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []
+11-19 15:18:20.937  3094  3094 D TransitionCallback: java.lang.Exception
+11-19 15:18:20.943  2243  2692 W WindowManager: Exception thrown during dispatchAppVisibility Window{4f1ca1 u0 com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity EXITING}
+11-19 15:18:20.943  2243  2692 W WindowManager: android.os.DeadObjectException
+11-19 15:18:20.961  3436  3715 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:20.965  3436  3715 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:18:20.973  2243  2927 W System.err: java.lang.IllegalArgumentException: Given thread 21349 does not exist
+11-19 15:18:20.973  2243  2927 W System.err: java.lang.IllegalArgumentException: Given thread 22958 does not exist
+11-19 15:18:21.919  2243  6477 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []

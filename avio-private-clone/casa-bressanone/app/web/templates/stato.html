@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Stato fonti</h1>
+    <p class="lede">
+      Qui vedi l'esito degli ultimi tentativi delle fonti automatiche attive.
+      Subito, Immobiliare.it e Idealista non vengono più tentati: usano import manuale
+      o email di alert, senza aggirare robots.txt o protezioni anti-bot.
+    </p>
+  </div>
+  <form method="post" action="/aggiorna">
+    <button class="btn" type="submit">Aggiorna tutte le fonti</button>
+    <p class="tiny muted" style="margin:.35rem 0 0; max-width:26ch">
+      Può richiedere 10–30 secondi nel rispetto dei ritardi tra richieste.
+    </p>
+  </form>
+</section>
+
+<div class="stat-grid">
+  <div class="stat"><span>Annunci attivi</span><strong>{{ counts.annunci }}</strong></div>
+  <div class="stat"><span>Refresh automatico</span><strong>{{ scheduler.get('refresh_hours', 6) }} h</strong></div>
+  <div class="stat"><span>Monitoraggio</span><strong>{{ scheduler.get('monitor_hours', 24) }} h</strong></div>
+  <div class="stat"><span>Email di alert</span><strong>{{ 'IMAP attiva' if imap_configured else 'Manuale' }}</strong></div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Ultime esecuzioni</h2>
+      <p class="small muted">Le fonti bloccate richiedono import manuale o email di alert.</p>
+    </div>
+    {% if show_all %}
+    <a class="btn btn-sm btn-ghost" href="/stato">Solo fonti attive</a>
+    {% else %}
+    <a class="btn btn-sm btn-ghost" href="/stato?storico=1">Mostra storico completo</a>
+    {% endif %}
+  </div>
+
+  {% if runs %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Fonte</th>
+          <th>Inizio</th>
+          <th>Stato</th>
+          <th class="num">Letti</th>
+          <th class="num">Nuovi</th>
+          <th class="num">Uniti</th>
+          <th class="num">Aggiornati</th>
+          <th>Durata</th>
+          <th>Messaggio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <td><strong>{{ source_label(run.source) }}</strong></td>
+          <td class="nowrap">{{ run.started_at|date_it }}</td>
+          <td><span class="status status-{{ run.status }}">{{ run.status }}</span></td>
+          <td class="num">{{ run.fetched }}</td>
+          <td class="num">{{ run.created }}</td>
+          <td class="num">{{ run.imported - run.created }}</td>
+          <td class="num">{{ run.updated }}</td>
+          <td class="num">{% if run.duration_seconds is not none %}{{ run.duration_seconds }} s{% else %}n.d.{% endif %}</td>
+          <td class="small">{{ run.message or '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Nessuna esecuzione registrata. Avvia un aggiornamento o importa un annuncio.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Fonti casa: automatiche e manuali</h2>
+      <p class="muted">La configurazione è in <code>config.yaml</code>.</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/fonti">Dettagli sulle fonti</a>
+  </div>
+  <div class="source-grid">
+    {% for source in housing_sources %}
+    <article class="source-card">
+      <div class="badges">
+        <span class="chip">{{ source.mode_label }}</span>
+        <span class="chip {{ 'chip-warn' if not source.enabled else '' }}">{{ 'Attiva' if source.enabled else 'Non automatica' }}</span>
+      </div>
+      <h3>{{ source.label }}</h3>
+      {% if source.note %}<p class="tiny muted">{{ source.note }}</p>{% endif %}
+      {% if source.url %}
+      <p class="tiny"><a href="{{ source.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ source.url }}</a></p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin-top:.8rem">
+    Subito è escluso perché i suoi termini vietano robot/scraper e aggregatori non
+    autorizzati; il <code>robots.txt</code> risponde 403. Immobiliare.it e Idealista
+    rispondono con 403 o CAPTCHA. L'app non tenta di aggirarli:
+    per questi portali restano disponibili l'import manuale del link e le email di alert.
+    {% if imap_configured %}
+    La lettura IMAP è attiva: <a href="/email">controlla ora</a>.
+    {% else %}
+    Puoi automatizzare la lettura delle email di alert dalla pagina <a href="/email">Email</a>.
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

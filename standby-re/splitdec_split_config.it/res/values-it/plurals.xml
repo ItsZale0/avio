@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="alarm_snooze_exhausted_usage">
+        <item quantity="one">Posticipata una volta dalle %2$s</item>
+        <item quantity="many">Posticipata %1$d volte dalle %2$s</item>
+        <item quantity="other">Posticipata %1$d volte dalle %2$s</item>
+    </plurals>
+    <plurals name="alarms_editor_snooze_summary">
+        <item quantity="one">Una volta, %2$d min</item>
+        <item quantity="many">%1$d volte, %2$d min ciascuna</item>
+        <item quantity="other">%1$d volte, %2$d min ciascuna</item>
+    </plurals>
+    <plurals name="checkout_cta_free_trial">
+        <item quantity="one">Inizia la prova gratuita di %1$d giorno</item>
+        <item quantity="other">Inizia la prova gratuita di %1$d giorni</item>
+    </plurals>
+    <plurals name="font_rail_count">
+        <item quantity="one">· %1$d carattere</item>
+        <item quantity="many">· %1$d di caratteri</item>
+        <item quantity="other">· %1$d caratteri</item>
+    </plurals>
+    <plurals name="intro_duration_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <plurals name="intro_duration_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="intro_duration_weeks">
+        <item quantity="one">%1$d settimana</item>
+        <item quantity="other">%1$d settimane</item>
+    </plurals>
+    <plurals name="intro_duration_years">
+        <item quantity="one">%1$d anno</item>
+        <item quantity="other">%1$d anni</item>
+    </plurals>
+    <plurals name="news_ideas_more_planned">
+        <item quantity="one">Altra %1$d pianificata</item>
+        <item quantity="many">Altre %1$d pianificate</item>
+        <item quantity="other">Altre %1$d pianificate</item>
+    </plurals>
+    <plurals name="news_ideas_votes">
+        <item quantity="one">%1$s voto</item>
+        <item quantity="many">%1$s voti</item>
+        <item quantity="other">%1$s voti</item>
+    </plurals>
+    <plurals name="next_event_days">
+        <item quantity="one">tra %d giorno</item>
+        <item quantity="other">tra %d giorni</item>
+    </plurals>
+    <plurals name="next_event_hours">
+        <item quantity="one">tra %d ora</item>
+        <item quantity="other">tra %d ore</item>
+    </plurals>
+    <plurals name="next_event_minutes">
+        <item quantity="one">tra %d min</item>
+        <item quantity="other">tra %d min</item>
+    </plurals>
+    <plurals name="pomodoro_session_pomodoro_count">
+        <item quantity="one">%d pomodoro</item>
+        <item quantity="other">%d pomodoros</item>
+    </plurals>
+    <plurals name="pomodoro_share_card_rounds">
+        <item quantity="one">%d sessione focus</item>
+        <item quantity="other">%d sessioni focus</item>
+    </plurals>
+    <plurals name="sober_days_word">
+        <item quantity="one">giorno</item>
+        <item quantity="other">giorni</item>
+    </plurals>
+    <plurals name="sober_milestone_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <plurals name="sober_milestone_in_days">
+        <item quantity="one">%1$s tra %2$d giorno</item>
+        <item quantity="other">%1$s tra %2$d giorni</item>
+    </plurals>
+    <plurals name="sober_milestone_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="sober_milestone_weeks">
+        <item quantity="one">%1$d settimana</item>
+        <item quantity="other">%1$d settimane</item>
+    </plurals>
+    <plurals name="sober_milestone_years">
+        <item quantity="one">%1$d anno</item>
+        <item quantity="other">%1$d anni</item>
+    </plurals>
+    <plurals name="sober_relapse_confirm_body">
+        <item quantity="one">La tua serie di 1 giorno finisce qui, e il primo giorno inizia adesso. I giorni in cui hai resistito restano nella tua cronologia.</item>
+        <item quantity="other">La tua serie di %1$d giorni finisce qui, e il primo giorno inizia adesso. I giorni in cui hai resistito restano nella tua cronologia.</item>
+    </plurals>
+    <plurals name="sober_unit_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <plurals name="sober_unit_hours">
+        <item quantity="one">%1$d ora</item>
+        <item quantity="other">%1$d ore</item>
+    </plurals>
+    <plurals name="todolist_lists_items_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementi</item>
+    </plurals>
+</resources>

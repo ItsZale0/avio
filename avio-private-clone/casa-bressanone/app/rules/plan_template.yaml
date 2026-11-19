@@ -1,0 +1,171 @@
+# Piano operativo a 24 mesi.
+# Le date vengono calcolate dalla data di laurea e dalla data target di inizio
+# lavoro indicate nel profilo Lavoro. Ogni voce resta modificabile nell'app.
+versione: 1
+aggiornato_il: "2026-10-24"
+nota: >-
+  Template di pianificazione personale, non consulenza legale, fiscale o
+  sanitaria. Alcuni adempimenti (albo, bilinguismo, bandi) vanno verificati
+  con l'ordine professionale, la Provincia o l'ente competente.
+
+voci:
+  - key: bilinguismo-verifica
+    titolo: "Bilinguismo: verificare certificazione e requisiti"
+    categoria: "Bilinguismo"
+    descrizione: >-
+      Verificare con la Provincia/ente competente quale certificazione di
+      bilinguismo è richiesta per i bandi pubblici in Alto Adige, il livello
+      necessario e le date degli esami. Non dare per scontato che un livello
+      generico basti: controllare il singolo bando.
+    base: graduation
+    offset_months: -9
+    reminder_days_before: 14
+    link: "https://www.provincia.bz.it/it/servizi/italiano-tedesco"
+  - key: bilinguismo-piano-studio
+    titolo: "Bilinguismo: piano di studio del tedesco"
+    categoria: "Bilinguismo"
+    descrizione: >-
+      Definire un piano settimanale (ascolto, lettura, produzione scritta,
+      simulazioni d'esame) e prenotare l'esame quando la data è disponibile.
+    base: graduation
+    offset_months: -7
+    reminder_days_before: 7
+  - key: monitoraggio-concorsi
+    titolo: "Monitoraggio concorsi e graduatorie"
+    categoria: "Lavoro"
+    descrizione: >-
+      Controllare ogni settimana ASL, Provincia, InPA e pagine delle strutture
+      private. Salvare i bandi interessanti e le scadenze.
+    base: graduation
+    offset_months: -6
+    reminder_days_before: 3
+    link: "https://www.inpa.gov.it/bandi-e-avvisi/"
+  - key: cv-italiano-tedesco
+    titolo: "CV in italiano e tedesco"
+    categoria: "Candidatura"
+    descrizione: >-
+      Preparare due versioni del CV, con laurea, tirocini, competenze
+      linguistiche e disponibilità ai turni. Aggiornare anche il profilo InPA.
+    base: graduation
+    offset_months: -4
+    reminder_days_before: 7
+  - key: documenti-candidatura
+    titolo: "Documenti e domanda tipo"
+    categoria: "Candidatura"
+    descrizione: >-
+      Raccogliere certificati, autocertificazioni, documento d'identità, codice
+      fiscale, iscrizione all'albo e preparare una domanda tipo da adattare.
+    base: graduation
+    offset_months: -2
+    reminder_days_before: 7
+  - key: laurea
+    titolo: "Laurea in fisioterapia"
+    categoria: "Laurea e abilitazione"
+    descrizione: "Conseguire la laurea e ritirare la documentazione finale."
+    base: graduation
+    offset_months: 0
+    reminder_days_before: 14
+  - key: albo-fisioterapisti
+    titolo: "Iscrizione all'albo dei fisioterapisti"
+    categoria: "Laurea e abilitazione"
+    descrizione: >-
+      Verificare con l'Ordine competente procedura, tempi, documenti e costi
+      per l'iscrizione. L'abilitazione e l'iscrizione possono essere
+      indispensabili per candidarsi.
+    base: graduation
+    offset_months: 1
+    reminder_days_before: 14
+    link: "https://www.ofibz.it/"
+  - key: casa-ipes
+    titolo: "Casa: iscrizione lista d'attesa IPES"
+    categoria: "Casa"
+    descrizione: >-
+      Verificare requisiti e documenti per la domanda IPES (residenza/lavoro in
+      Alto Adige, DURP). Bressanone ha una domanda elevata: valutare anche
+      comuni vicini e liste sovracomunali.
+    base: graduation
+    offset_months: -1
+    reminder_days_before: 21
+    link: "https://www.ipes.bz.it/it/domanda-assegnazione-alloggi"
+  - key: casa-bandi-giovani
+    titolo: "Casa: controllare bandi Abitare Giovane"
+    categoria: "Casa"
+    descrizione: >-
+      Controllare l'apertura di bandi IPES/comunali per giovani under 35 e
+      preparare in anticipo reddito, DURP e documenti.
+    base: graduation
+    offset_months: 2
+    reminder_days_before: 21
+    link: "https://www.ipes.bz.it/it/abitare-giovane"
+  - key: casa-ricerca
+    titolo: "Casa: ricerca stanza/appartamento"
+    categoria: "Casa"
+    descrizione: >-
+      Iniziare la ricerca seria 2–3 mesi prima dell'inizio lavoro. Usare il
+      modulo Annunci, import manuale e alert email; fissare visite e chiedere
+      spese, contratto e deposito.
+    base: target
+    offset_months: -3
+    reminder_days_before: 14
+  - key: residenza
+    titolo: "Residenza: pianificare il cambio"
+    categoria: "Residenza"
+    descrizione: >-
+      Pianificare il cambio di residenza dopo il trasferimento. Gli anni di
+      residenza/lavoro in Alto Adige contano per alcune agevolazioni: conservare
+      documentazione e date.
+    base: target
+    offset_months: 1
+    reminder_days_before: 14
+  - key: caf-detrazione-affitto
+    titolo: "Fisco: CAF per detrazione affitto giovani"
+    categoria: "Fisco"
+    descrizione: >-
+      Prenotare un appuntamento CAF per verificare la detrazione affitto per
+      giovani (20% fino a 2.000 €, età e reddito da confermare) e la
+      documentazione del contratto di locazione.
+    base: target
+    offset_months: 2
+    reminder_days_before: 21
+  - key: fondo-sicurezza
+    titolo: "Fondo di sicurezza: 3 mesi di spese"
+    categoria: "Risparmio"
+    descrizione: >-
+      Costruire un cuscinetto pari ad almeno 3 mesi di spese totali. Usare la
+      sezione Budget per calcolare l'obiettivo e aggiornarlo.
+    base: target
+    offset_months: 0
+    reminder_days_before: 7
+  - key: bilancio-3-mesi
+    titolo: "Bilancio dopo 3 mesi di lavoro"
+    categoria: "Risparmio"
+    descrizione: "Confrontare reddito e spese reali con lo scenario Budget e correggere le stime."
+    base: target
+    offset_months: 3
+    reminder_days_before: 7
+  - key: piano-b
+    titolo: "Piano B: verificare se allargare la ricerca"
+    categoria: "Piano B"
+    descrizione: >-
+      Se non è stato trovato un lavoro a Bressanone entro il termine indicato,
+      allargare raggio e tipologia di contratto (determinato, privato, libera
+      professione) e ricalcolare il budget.
+    base: target
+    offset_months: plan_b
+    reminder_days_before: 21
+  - key: rinnovo-albo
+    titolo: "Rinnovo/aggiornamento iscrizione albo"
+    categoria: "Laurea e abilitazione"
+    descrizione: "Controllare scadenze di rinnovo, crediti ECM e aggiornamenti professionali."
+    base: graduation
+    offset_months: 12
+    reminder_days_before: 30
+  - key: verifica-24-mesi
+    titolo: "Verifica a 24 mesi"
+    categoria: "Piano B"
+    descrizione: >-
+      Rivedere lavoro, casa, risparmi e idoneità ai sussidi. Aggiornare
+      reddito, anni di residenza/lavoro e obiettivi.
+    base: graduation
+    offset_months: 24
+    reminder_days_before: 14

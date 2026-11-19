@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Sussidi</h1>
+    <p class="lede">
+      La valutazione confronta il tuo profilo con regole scritte a mano e datate.
+      Non è una domanda ufficiale e non sostituisce il parere dell'ente.
+    </p>
+  </div>
+</section>
+
+<div class="disclaimer" style="margin-bottom:1.25rem">
+  <strong>Avvertenza.</strong> {{ data.disclaimer }}
+  <div class="tiny" style="margin-top:.35rem">
+    Regole versione {{ data.versione }} · aggiornate il {{ data.aggiornato_il }}.
+  </div>
+</div>
+
+<div class="alert alert-info" style="margin-bottom:1rem; padding:0.75rem 1rem; background:#f0f8ff; border-left:4px solid #1976d2; font-size:0.9rem;">
+  <strong>Benefit per dipendenti:</strong> alcune agevolazioni (es. mini-apartamenti ASL, alloggi temporanei Provincia, alloggi case di riposo) sono specifiche per il datore di lavoro. Controlla le condizioni direttamente con l'ente. Nessuna misura è un contributo fissato: tutto è da verificare.
+</div>
+
+<div class="benefit-layout">
+  <aside class="panel benefit-form">
+    <div class="panel-head">
+      <div>
+        <h2 style="font-size:1.15rem">Il tuo profilo</h2>
+        <p class="small muted">Serve solo per questa valutazione. Resta nel database locale.</p>
+      </div>
+    </div>
+
+    <form method="post" action="/sussidi" class="stack">
+      <div class="form-grid">
+        <label class="field">
+          <span class="label">La tua età</span>
+          <input type="number" name="age" min="16" max="99" value="{{ profile.age or '' }}" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="label">Età del/la partner</span>
+          <input type="number" name="partner_age" min="16" max="99" value="{{ profile.partner_age or '' }}" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="label">Persone nel nucleo</span>
+          <input type="number" name="household_size" min="1" max="12" value="{{ profile.household_size or 2 }}" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="label">Figli</span>
+          <input type="number" name="children_count" min="0" max="12" value="{{ profile.children or 0 }}" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="label">Anni di residenza in Alto Adige</span>
+          <input type="number" name="residency_years" min="0" max="80" step="0.5" value="{{ profile.residency_years or 0 }}">
+        </label>
+        <label class="field">
+          <span class="label">Anni di lavoro in Alto Adige</span>
+          <input type="number" name="work_years_aa" min="0" max="80" step="0.5" value="{{ profile.work_years_aa or 0 }}">
+        </label>
+        <label class="field full">
+          <span class="label">Situazione lavorativa</span>
+          <select name="employment_status">
+            {% for value, label in employment_options %}
+            <option value="{{ value }}" {{ 'selected' if profile.employment_status == value else '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">
+          <span class="label">Reddito netto mensile</span>
+          <input type="number" name="net_income_monthly" min="0" step="10" value="{{ profile.net_income_monthly or '' }}" inputmode="decimal">
+          <span class="hint">Tutto il nucleo, €/mese</span>
+        </label>
+        <label class="field">
+          <span class="label">Reddito complessivo annuo</span>
+          <input type="number" name="annual_income" min="0" step="100" value="{{ profile.annual_income or '' }}" inputmode="decimal">
+          <span class="hint">Lordo, €/anno</span>
+        </label>
+        <label class="field">
+          <span class="label">ISEE</span>
+          <input type="number" name="isee" min="0" step="100" value="{{ profile.isee or '' }}" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span class="label">DURP</span>
+          <input type="number" name="durp" min="0" step="100" value="{{ profile.durp or '' }}" inputmode="decimal">
+        </label>
+        <div class="field full">
+          <span class="label">Cosa stai cercando</span>
+          <label class="check"><input type="radio" name="intended_use" value="affitto" {{ 'checked' if profile.intended_use != 'acquisto' and profile.intended_use != 'entrambi' else '' }}> Affitto</label>
+          <label class="check"><input type="radio" name="intended_use" value="acquisto" {{ 'checked' if profile.intended_use == 'acquisto' else '' }}> Acquisto</label>
+          <label class="check"><input type="radio" name="intended_use" value="entrambi" {{ 'checked' if profile.intended_use == 'entrambi' else '' }}> Entrambi</label>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="is_couple" {{ 'checked' if profile.is_couple else '' }}>
+        <span>Cerco casa in coppia</span>
+      </label>
+
+      <label class="field">
+        <span class="label">Note personali</span>
+        <textarea name="notes" placeholder="Es. contratto a progetto da settembre, genitori garanti…">{{ profile.notes or '' }}</textarea>
+      </label>
+
+      <button class="btn" type="submit">Ricalcola la valutazione</button>
+      <p class="tiny muted" style="margin:0">
+        I campi vuoti producono «da verificare», non un rifiuto automatico.
+      </p>
+    </form>
+  </aside>
+
+  <section>
+    <div class="benefit-summary">
+      <span class="status status-idoneo">{{ counts.idoneo }} probabilmente idonei</span>
+      <span class="status status-verificare">{{ counts.verificare }} da verificare</span>
+      <span class="status status-non_idoneo">{{ counts.non_idoneo }} non idonei</span>
+      <span class="status status-fuori_ambito">{{ counts.fuori_ambito }} non pertinenti</span>
+    </div>
+
+    {% for result in results %}
+    {% set rule = result.rule %}
+    <article class="panel benefit-card status-{{ result.status }}">
+      <div class="benefit-head">
+        <div>
+          <h3>{{ rule.nome }}</h3>
+          <p class="benefit-entity">{{ rule.ente }}</p>
+        </div>
+        <span class="status status-{{ result.status }}">{{ result.status_label }}</span>
+      </div>
+
+      {% if result.reasons %}
+      <ul class="reasons">
+        {% for reason in result.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="small muted" style="margin:.6rem 0">Nessun ostacolo rilevato con i dati inseriti.</p>
+      {% endif %}
+
+      {% if result.checks %}
+      <ul class="checks">
+        {% for check in result.checks %}
+        <li class="check-row check-{{ check.state }}">
+          <span class="check-icon" aria-hidden="true">
+            {% if check.state == 'ok' %}Sì{% elif check.state == 'ko' %}No{% else %}?{% endif %}
+          </span>
+          <span><strong>{{ check.label }}.</strong> {{ check.detail }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="rule-facts">
+        <div><span>Ambito</span>{{ rule.ambito|capitalize }}</div>
+        <div>
+          <span>Età</span>
+          {% if rule.eta_min and rule.eta_max %}da {{ rule.eta_min }} a {{ rule.eta_max }} anni
+          {% elif rule.eta_min %}da {{ rule.eta_min }} anni
+          {% elif rule.eta_max %}fino a {{ rule.eta_max }} anni
+          {% else %}non specificata{% endif %}
+          {% if rule.coppia_eta_max %}<br><small>entrambi i partner ≤ {{ rule.coppia_eta_max }}</small>{% endif %}
+        </div>
+        <div>
+          <span>Residenza/lavoro</span>
+          {% if rule.residenza_o_lavoro_aa_anni_min %}{{ rule.residenza_o_lavoro_aa_anni_min }} anni (residenza o lavoro)
+          {% elif rule.residenza_aa_anni_min %}{{ rule.residenza_aa_anni_min }} anni di residenza
+          {% elif rule.lavoro_aa_anni_min %}{{ rule.lavoro_aa_anni_min }} anni di lavoro
+          {% else %}nessun requisito temporale indicato{% endif %}
+        </div>
+        <div>
+          <span>Indicatore economico</span>
+          {% if rule.indicatore %}{{ rule.indicatore }}{% if rule.soglia %} · soglia {{ rule.soglia|euro(2) }}{% else %} · soglia da confermare{% endif %}
+          {% else %}non indicato{% endif %}
+        </div>
+        <div>
+          <span>Finestra</span>
+          {{ rule.finestra or 'non indicata' }}
+        </div>
+        <div>
+          <span>Comuni</span>
+          {{ rule.comuni|join(', ') if rule.comuni else 'non specificati' }}
+        </div>
+      </div>
+
+      {% if rule.verifica_obbligatoria %}
+      <div style="margin-top:.6rem">
+        <h4 style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:.3rem">Da verificare prima di procedere</h4>
+        <ul class="help-list">
+          {% for item in rule.verifica_obbligatoria %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if rule.note %}
+      <p class="small muted" style="margin-top:.6rem">{{ rule.note }}</p>
+      {% endif %}
+
+      <div class="verification">
+        <div>
+          <strong>Ultima verifica regola:</strong> {{ rule.ultima_verifica }}
+          · <a href="{{ rule.url_ufficiale|safe_url }}" target="_blank" rel="noopener noreferrer">Fonte ufficiale</a>
+        </div>
+        <div style="max-width:46ch; text-align:right">
+          Valutazione indicativa, non consulenza. La decisione finale spetta a {{ rule.ente }}.
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    {% if data.esclusioni %}
+    <section class="panel">
+      <h3>Esclusioni esplicite</h3>
+      <ul class="help-list">
+        {% for item in data.esclusioni %}
+        <li><strong>{{ item.nome }}.</strong> {{ item.motivo }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

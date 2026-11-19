@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Annunci casa</h1>
+    <p class="lede">
+      Bressanone e dintorni. Budget {{ filters.budget_max|euro }}, {{ filters.rooms_min }}+ locali, entro {{ filters.radius_km|replace('.', ',') }} km. Dati locali, nessun account.
+    </p>
+  </div>
+  <form method="post" action="/aggiorna" class="refresh-form">
+    <button class="btn btn-ghost" type="submit">Aggiorna fonti</button>
+    <p class="tiny muted" style="margin:.35rem 0 0; max-width:28ch;">
+      Rispetta robots.txt e i limiti dei portali: una richiesta ogni 7–8 secondi per sito.
+    </p>
+  </form>
+</section>
+
+<details class="filters-wrap" id="filtri-wrap" open>
+  <summary class="filters-summary">
+    <span>Filtri</span>
+    <span class="filters-summary-meta">{{ filters.budget_max|euro }} · {{ filters.rooms_min }}+ locali · {{ filters.radius_km|replace('.', ',') }} km</span>
+  </summary>
+  <section class="panel filters" aria-label="Filtri di ricerca">
+  <form id="filtri"
+        hx-get="/"
+        hx-target="#risultati"
+        hx-swap="innerHTML"
+        hx-push-url="true"
+        hx-trigger="change, submit"
+        hx-indicator="#filtri-loading">
+    <div class="filter-grid">
+      <div class="field span-2">
+        <label for="budget_max">Budget massimo</label>
+        <input type="number" id="budget_max" name="budget_max" min="0" step="50"
+               value="{{ filters.budget_max }}" inputmode="numeric">
+        <span class="hint">€ al mese, spese incluse</span>
+      </div>
+
+      <div class="field span-2">
+        <label for="rooms_min">Locali minimi</label>
+        <select id="rooms_min" name="rooms_min">
+          {% for value in [1, 2, 3, 4, 5] %}
+          <option value="{{ value }}" {{ 'selected' if filters.rooms_min == value else '' }}>{{ value }}{{ '+' if value == 5 else '' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field span-2">
+        <label for="size_min">Superficie minima</label>
+        <input type="number" id="size_min" name="size_min" min="0" step="5"
+               value="{{ filters.size_min }}" inputmode="numeric">
+        <span class="hint">m²</span>
+      </div>
+
+      <div class="field span-2">
+        <label for="furnished">Arredamento</label>
+        <select id="furnished" name="furnished">
+          <option value="any" {{ 'selected' if filters.furnished == 'any' else '' }}>Indifferente</option>
+          <option value="yes" {{ 'selected' if filters.furnished == 'yes' else '' }}>Arredato</option>
+          <option value="no" {{ 'selected' if filters.furnished == 'no' else '' }}>Non arredato</option>
+        </select>
+      </div>
+
+      <div class="field span-2">
+        <label for="expenses">Spese</label>
+        <select id="expenses" name="expenses">
+          <option value="any" {{ 'selected' if filters.expenses == 'any' else '' }}>Indifferente</option>
+          <option value="incluse" {{ 'selected' if filters.expenses == 'incluse' else '' }}>Incluse</option>
+          <option value="escluse" {{ 'selected' if filters.expenses == 'escluse' else '' }}>Escluse</option>
+        </select>
+      </div>
+
+      <div class="field span-2">
+        <label for="new_days">Novità</label>
+        <select id="new_days" name="new_days">
+          {% for value, label in [(3, '3 giorni'), (7, '7 giorni'), (14, '14 giorni'), (30, '30 giorni')] %}
+          <option value="{{ value }}" {{ 'selected' if filters.new_days == value else '' }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field span-8">
+        <label for="radius_km">Distanza dal centro di Bressanone</label>
+        <div class="range-row">
+          <input type="range" id="radius_km" name="radius_km"
+                 min="{{ settings.location.get('min_radius_km', 2) }}"
+                 max="{{ settings.location.get('max_radius_km', 10) }}"
+                 step="0.5" value="{{ filters.radius_km }}">
+          <output class="range-value" id="radius-value">{{ filters.radius_km|replace('.', ',') }} km</output>
+        </div>
+        <span class="hint">Include frazioni e comuni vicini entro il raggio.</span>
+      </div>
+
+      <div class="filter-actions">
+        <label class="check">
+          <input type="checkbox" name="include_tourist" {{ 'checked' if filters.include_tourist else '' }}>
+          <span>Includi affitti turistici</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="include_short_term" {{ 'checked' if filters.include_short_term else '' }}>
+          <span>Includi contratti transitori/stagionali</span>
+        </label>
+        <span style="flex:1"></span>
+        <button class="btn" type="submit">Applica filtri</button>
+        <a class="btn btn-ghost" href="/">Azzera</a>
+        <span id="filtri-loading" class="htmx-indicator tiny muted">Aggiorno…</span>
+      </div>
+    </div>
+  </form>
+  </section>
+</details>
+
+<div class="results-layout">
+  <section id="risultati" aria-live="polite">
+    <h2 class="sr-only">Risultati</h2>
+    {% include "_risultati.html" %}
+  </section>
+  <aside class="map-panel">
+    <div id="map" data-center="{{ map_center[0] }},{{ map_center[1] }}" aria-label="Mappa degli annunci"></div>
+    <p class="map-caption">
+      Mappa © OpenStreetMap. I punti sono approssimativi: la posizione esatta va chiesta all'inserzionista.
+    </p>
+  </aside>
+</div>
+{% endblock %}

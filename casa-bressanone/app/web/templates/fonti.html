@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero hero-compact">
+  <div>
+    <h1>Fonti</h1>
+    <p class="lede">
+      Ogni regola e ogni stima ha una fonte e una data. Questa pagina elenca ciò che
+      è provvisorio e va controllato sull'ente, sul bando o con un professionista.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-ghost" href="/backup">Backup JSON</a>
+    <a class="btn btn-ghost" href="/monitoraggio">Monitoraggio pagine</a>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Avvertenza generale</h2>
+    </div>
+  </div>
+  <p>{{ benefits_data.disclaimer }}</p>
+  <p class="tiny muted">
+    Nessuna stima è specifica per l'Alto Adige se non espressamente indicato. Le fonti
+    possono cambiare: la data di ultima verifica è quella del file di regole, non una
+    garanzia di aggiornamento automatico.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Sussidi e agevolazioni</h2>
+      <p class="muted">Versione {{ benefits_data.versione }} · aggiornato {{ benefits_data.aggiornato_il }}</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/sussidi">Valutazione personale</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Misura</th><th>Ente</th><th>Stato regola</th><th>Ultima verifica</th><th>Fonte ufficiale</th><th>Nota</th></tr></thead>
+      <tbody>
+        {% for rule in benefits_data.regole %}
+        <tr>
+          <td><strong>{{ rule.nome }}</strong><br><span class="tiny muted">{{ rule.ambito }}</span></td>
+          <td>{{ rule.ente }}</td>
+          <td><span class="chip">{{ rule.stato }}</span></td>
+          <td>{{ rule.ultima_verifica }}</td>
+          <td><a class="source-link" href="{{ rule.url_ufficiale|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Apri</a></td>
+          <td class="tiny">{{ rule.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Stime di stipendio</h2>
+      <p class="muted">{{ salary_data.disclaimer }}</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/budget">Modifica stime</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Scenario</th><th>Min</th><th>Tipico</th><th>Max</th><th>Fonte</th><th>Data fonte</th><th>Nota</th></tr></thead>
+      <tbody>
+        {% for item in salary_estimates %}
+        <tr>
+          <td>{{ item.label }}</td>
+          <td>{{ item.min_net|euro if item.min_net else 'n.d.' }}</td>
+          <td>{{ item.typical_net|euro if item.typical_net else 'n.d.' }}</td>
+          <td>{{ item.max_net|euro if item.max_net else 'n.d.' }}</td>
+          <td class="tiny">{{ item.source }}</td>
+          <td>{{ item.source_date }}</td>
+          <td class="tiny">{{ item.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Fonti casa</h2>
+      <p class="muted">Adattatori configurati in <code>config.yaml</code>. Le fonti non automatiche si usano con import manuale o email di alert, anche lette automaticamente via IMAP.</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/stato">Stato delle fonti</a>
+  </div>
+  <div class="source-grid">
+    {% for source in housing_sources %}
+    <article class="source-card">
+      <div class="badges">
+        <span class="chip">{{ source.mode_label }}</span>
+        <span class="chip {{ 'chip-warn' if not source.enabled else '' }}">{{ 'Attiva' if source.enabled else 'Non automatica' }}</span>
+      </div>
+      <h3>{{ source.label }}</h3>
+      <p class="tiny muted">Chiave: {{ source.key }}</p>
+      {% if source.note %}<p class="tiny muted">{{ source.note }}</p>{% endif %}
+      {% if source.url %}
+      <p class="tiny">
+        <a href="{{ source.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ source.url }}</a>
+      </p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="tiny muted" style="margin-top:.8rem">
+    Rentola e Immoweb sono lette automaticamente solo se il rispettivo
+    <code>robots.txt</code> lo consente. Subito, Immobiliare.it e Idealista
+    restano disponibili tramite <a href="/importa">import manuale</a> e
+    <a href="/email">email di alert</a>, con lettura IMAP opzionale. Non vengono
+    aggirati CAPTCHA, login o blocchi 403.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Fonti lavoro</h2>
+      <p class="muted">Adapter configurati in <code>app/rules/job_sources.yaml</code>. URLs e organizzazioni vanno verificati.</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/lavoro">Vai a Lavoro</a>
+  </div>
+  <div class="source-grid">
+    {% for source in job_sources %}
+    <article class="source-card">
+      <div class="badges">
+        <span class="chip">{{ source.tipo }}</span>
+        <span class="chip {{ 'chip-warn' if not source.abilitata else '' }}">{{ 'Attiva' if source.abilitata else 'Disattivata' }}</span>
+      </div>
+      <h3>{{ source.nome }}</h3>
+      <p class="tiny muted">Chiave: {{ source.key }}</p>
+      {% if source.nota %}<p class="tiny muted">{{ source.nota }}</p>{% endif %}
+      {% if source.sitemap_url %}
+      <p class="tiny">
+        <a href="{{ source.sitemap_url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ source.sitemap_url }}</a>
+        <br><span class="muted">Sitemap pubblica · scansione incrementale</span>
+      </p>
+      {% endif %}
+      {% if source.pagine %}
+      <ul class="compact-list">
+        {% for page in source.pagine %}
+        <li><a href="{{ page.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ page.url }}</a><br><span class="tiny muted">{{ page.nota }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if source.organizzazioni %}
+      <ul class="compact-list">
+        {% for org in source.organizzazioni %}
+        <li><a href="{{ org.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ org.nome }}</a> · {{ org.citta }}<br><span class="tiny muted">{{ org.nota }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="tiny muted" style="margin-top:.8rem">
+    LinkedIn e Indeed non sono letti automaticamente. L'import manuale non aggira CAPTCHA,
+    login o limiti di accesso. Rispetta i termini d'uso dei portali.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Pagine ufficiali monitorate</h2>
+      <p class="muted">Il monitoraggio calcola un hash e mostra il diff; non modifica le regole.</p>
+    </div>
+  </div>
+  <ul class="compact-list">
+    {% for page in official_pages %}
+    <li><a href="{{ page.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ page.nome }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Assunzioni del Piano operativo</h2>
+      <p class="muted">Versione {{ plan_data.versione }} · aggiornato {{ plan_data.aggiornato_il }}</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/piano">Apri piano</a>
+  </div>
+  <p class="tiny muted">{{ plan_data.nota }}</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Voce</th><th>Categoria</th><th>Base data</th><th>Scostamento</th><th>Fonte / link</th></tr></thead>
+      <tbody>
+        {% for item in plan_data.voci %}
+        <tr>
+          <td><strong>{{ item.titolo }}</strong><br><span class="tiny">{{ item.descrizione }}</span></td>
+          <td>{{ item.categoria }}</td>
+          <td>{{ item.base }}</td>
+          <td>{{ item.offset_months }} mesi</td>
+          <td>{% if item.link %}<a class="source-link" href="{{ item.link|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Apri</a>{% else %}n.d.{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Backup e dati sensibili</h2>
+      <p class="muted">Reddito, età, residenza e note restano nel database SQLite locale.</p>
+    </div>
+  </div>
+  <p>{{ backup_note }}</p>
+  <div class="two-col">
+    <div>
+      <h3>Backup JSON</h3>
+      <p class="tiny muted">Scarica profili, offerte, note, budget e piano in un unico file.</p>
+      <a class="btn" href="/backup">Scarica backup JSON</a>
+    </div>
+    <div>
+      <h3>Backup cifrato (opzionale)</h3>
+      <form method="post" action="/backup" class="stack-form">
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="8" autocomplete="new-password">
+          <span class="hint">Richiede l'extra <code>crypto</code>. Non viene salvata.</span>
+        </div>
+        <button class="btn btn-ghost" type="submit">Scarica backup cifrato</button>
+      </form>
+    </div>
+  </div>
+  <p class="tiny muted" style="margin-top:.8rem">
+    Il database non è cifrato a riposo: proteggi l'account Windows e la cartella del progetto.
+    Non caricare il backup su servizi esterni.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="alarm_snooze_exhausted_usage">
+        <item quantity="one">Snoozed once since %2$s</item>
+        <item quantity="other">Snoozed %1$d times since %2$s</item>
+    </plurals>
+    <plurals name="alarms_editor_snooze_summary">
+        <item quantity="one">Once, %2$d min</item>
+        <item quantity="other">%1$d times, %2$d min each</item>
+    </plurals>
+    <plurals name="checkout_cta_free_trial">
+        <item quantity="one">Start %1$d-day free trial</item>
+        <item quantity="other">Start %1$d-day free trial</item>
+    </plurals>
+    <plurals name="font_rail_count">
+        <item quantity="one">· %1$d font</item>
+        <item quantity="other">· %1$d fonts</item>
+    </plurals>
+    <plurals name="intro_duration_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="intro_duration_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <plurals name="intro_duration_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <plurals name="intro_duration_years">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <plurals name="news_ideas_more_planned">
+        <item quantity="one">%1$d more planned</item>
+        <item quantity="other">%1$d more planned</item>
+    </plurals>
+    <plurals name="news_ideas_votes">
+        <item quantity="one">%1$s vote</item>
+        <item quantity="other">%1$s votes</item>
+    </plurals>
+    <plurals name="next_event_days">
+        <item quantity="one">in %d day</item>
+        <item quantity="other">in %d days</item>
+    </plurals>
+    <plurals name="next_event_hours">
+        <item quantity="one">in %d hour</item>
+        <item quantity="other">in %d hours</item>
+    </plurals>
+    <plurals name="next_event_minutes">
+        <item quantity="one">in %d min</item>
+        <item quantity="other">in %d min</item>
+    </plurals>
+    <plurals name="pomodoro_session_pomodoro_count">
+        <item quantity="one">%d pomodoro</item>
+        <item quantity="other">%d pomodoros</item>
+    </plurals>
+    <plurals name="pomodoro_share_card_rounds">
+        <item quantity="one">%d focus round</item>
+        <item quantity="other">%d focus rounds</item>
+    </plurals>
+    <plurals name="sober_days_word">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="sober_milestone_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="sober_milestone_in_days">
+        <item quantity="one">%1$s in %2$d day</item>
+        <item quantity="other">%1$s in %2$d days</item>
+    </plurals>
+    <plurals name="sober_milestone_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <plurals name="sober_milestone_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <plurals name="sober_milestone_years">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <plurals name="sober_relapse_confirm_body">
+        <item quantity="one">Your 1-day streak ends here, and day one starts now. The days you stayed clean are kept in your history.</item>
+        <item quantity="other">Your %1$d-day streak ends here, and day one starts now. The days you stayed clean are kept in your history.</item>
+    </plurals>
+    <plurals name="sober_unit_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="sober_unit_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="todolist_lists_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>

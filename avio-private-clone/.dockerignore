@@ -1,0 +1,16 @@
+# Cosa non deve finire nell'immagine.
+.git
+.github
+.agents
+.taste-skill
+data
+dist-pages
+tests
+__pycache__
+*.pyc
+.env
+.env.*
+*.db
+*.zip
+docs
+README.md

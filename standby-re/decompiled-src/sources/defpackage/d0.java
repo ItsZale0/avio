@@ -1,0 +1,107 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class d0 extends rdb implements ni4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ qa7 c;
+    public final /* synthetic */ vv8 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d0(vv8 vv8Var, qa7 qa7Var, xc2 xc2Var) {
+        super(2, xc2Var);
+        this.a = (byte) 0;
+        this.d = vv8Var;
+        this.c = qa7Var;
+    }
+
+    @Override // defpackage.or0
+    public final xc2 create(Object obj, xc2 xc2Var) {
+        byte b = this.a;
+        vv8 vv8Var = this.d;
+        qa7 qa7Var = this.c;
+        switch (b) {
+            case 0:
+                return new d0(vv8Var, qa7Var, xc2Var);
+            case 1:
+                return new d0(qa7Var, vv8Var, xc2Var, (byte) 1);
+            default:
+                return new d0(qa7Var, vv8Var, xc2Var, (byte) 2);
+        }
+    }
+
+    @Override // defpackage.ni4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        he2 he2Var = (he2) obj;
+        xc2 xc2Var = (xc2) obj2;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                break;
+        }
+        return ((d0) create(he2Var, xc2Var)).invokeSuspend(u8cVar);
+    }
+
+    @Override // defpackage.or0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        vv8 vv8Var = this.d;
+        qa7 qa7Var = this.c;
+        ie2 ie2Var = ie2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    cdc.y0(obj);
+                    wv8 wv8Var = new wv8(vv8Var);
+                    this.b = true;
+                    return qa7Var.b(wv8Var, this) == ie2Var ? ie2Var : u8cVar;
+                }
+                if (z) {
+                    cdc.y0(obj);
+                    return u8cVar;
+                }
+                js.o("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 1:
+                boolean z2 = this.b;
+                if (!z2) {
+                    cdc.y0(obj);
+                    this.b = true;
+                    return qa7Var.b(vv8Var, this) == ie2Var ? ie2Var : u8cVar;
+                }
+                if (z2) {
+                    cdc.y0(obj);
+                    return u8cVar;
+                }
+                js.o("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            default:
+                boolean z3 = this.b;
+                if (!z3) {
+                    cdc.y0(obj);
+                    this.b = true;
+                    return qa7Var.b(vv8Var, this) == ie2Var ? ie2Var : u8cVar;
+                }
+                if (z3) {
+                    cdc.y0(obj);
+                    return u8cVar;
+                }
+                js.o("call to 'resume' before 'invoke' with coroutine");
+                return null;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ d0(qa7 qa7Var, vv8 vv8Var, xc2 xc2Var, byte b) {
+        super(2, xc2Var);
+        this.a = b;
+        this.c = qa7Var;
+        this.d = vv8Var;
+    }
+}

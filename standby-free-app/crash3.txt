@@ -1,0 +1,8 @@
+11-19 15:25:21.378  2243  3855 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []
+11-19 15:25:21.956  3436  3714 D DeskTopModeUtils: Failed to read MIUI_DESKTOP_MODE settings android.provider.Settings$SettingNotFoundException: miui_dkt_mode
+11-19 15:25:22.377  2243  3590 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []
+11-19 15:25:23.380  2243  3590 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []
+11-19 15:25:23.589 23066 26454 E fb4a.ColdstartExperimentsController: java.lang.IllegalStateException: Main DexStore is null
+11-19 15:25:23.875  7071  7559 W System.err: java.io.FileNotFoundException: /sys/class/kgsl/kgsl-3d0/devfreq/trans_stat: open failed: ENOENT (No such file or directory)
+11-19 15:25:23.876  7071  7559 W System.err: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+11-19 15:25:25.388  2243  4286 E AmlApiCheckReflectionBaseUtils: getMethod Exception: java.lang.NoSuchMethodException: com.android.server.wifi.WifiInjector.getHostapdHal []

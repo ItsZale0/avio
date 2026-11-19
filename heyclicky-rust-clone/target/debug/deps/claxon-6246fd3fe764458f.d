@@ -1,0 +1,11 @@
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\debug\deps\claxon-6246fd3fe764458f.d: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\crc.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\error.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\frame.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\input.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\metadata.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\subframe.rs
+
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\debug\deps\libclaxon-6246fd3fe764458f.rmeta: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\crc.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\error.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\frame.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\input.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\metadata.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\subframe.rs
+
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\lib.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\crc.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\error.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\frame.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\input.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\metadata.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\claxon-0.4.3\src\subframe.rs:

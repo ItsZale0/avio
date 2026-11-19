@@ -1,0 +1,39 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class hb6 implements xh4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mb6 b;
+    public final /* synthetic */ mb6 c;
+    public final /* synthetic */ zh4 d;
+
+    public /* synthetic */ hb6(mb6 mb6Var, mb6 mb6Var2, zh4 zh4Var, byte b) {
+        this.a = b;
+        this.b = mb6Var;
+        this.c = mb6Var2;
+        this.d = zh4Var;
+    }
+
+    @Override // defpackage.xh4
+    public final Object invoke() {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        zh4 zh4Var = this.d;
+        mb6 mb6Var = this.c;
+        mb6 mb6Var2 = this.b;
+        switch (b) {
+            case 0:
+                if (mb6Var2 != mb6Var) {
+                    zh4Var.invoke(mb6Var2);
+                }
+                break;
+            default:
+                if (mb6Var2 != mb6Var) {
+                    zh4Var.invoke(mb6Var2);
+                }
+                break;
+        }
+        return u8cVar;
+    }
+}

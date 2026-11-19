@@ -1,0 +1,113 @@
+11-19 15:15:02.874 21383 21383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:02.880 21383 21383 I AndroidRuntime: Using default boot image
+11-19 15:15:02.880 21383 21383 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:02.973 21383 21383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:04.060 21383 21383 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:04.061 21383 21383 D AndroidRuntime: Shutting down VM
+11-19 15:15:06.603 21465 21465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:06.609 21465 21465 I AndroidRuntime: Using default boot image
+11-19 15:15:06.609 21465 21465 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:06.701 21465 21465 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:07.778 21465 21465 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:07.778 21465 21465 D AndroidRuntime: Shutting down VM
+11-19 15:15:10.391 21503 21503 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:10.397 21503 21503 I AndroidRuntime: Using default boot image
+11-19 15:15:10.397 21503 21503 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:10.489 21503 21503 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:11.551 21503 21503 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:11.552 21503 21503 D AndroidRuntime: Shutting down VM
+11-19 15:15:14.129 21609 21609 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:14.135 21609 21609 I AndroidRuntime: Using default boot image
+11-19 15:15:14.135 21609 21609 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:14.229 21609 21609 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:15.313 21609 21609 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:15.313 21609 21609 D AndroidRuntime: Shutting down VM
+11-19 15:15:17.912 21738 21738 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:17.917 21738 21738 I AndroidRuntime: Using default boot image
+11-19 15:15:17.917 21738 21738 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:18.010 21738 21738 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:19.084 21738 21738 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:19.084 21738 21738 D AndroidRuntime: Shutting down VM
+11-19 15:15:43.638 21875 21875 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:43.654 21875 21875 I AndroidRuntime: Using default boot image
+11-19 15:15:43.654 21875 21875 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:43.770 21875 21875 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:44.859 21875 21875 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:44.859 21875 21875 D AndroidRuntime: Shutting down VM
+11-19 15:15:46.042 18339 18339 D AndroidRuntime: Shutting down VM
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: FATAL EXCEPTION: main
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: Process: com.zampe.standbyfree, PID: 18339
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.zampe.standbyfree.PomodoroService: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{8eb177c 18339:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5792)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2877)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:114)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:274)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:369)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10085)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:616)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1137)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: Caused by: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{8eb177c 18339:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:53)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:49)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.readParcelableInternal(Parcel.java:5236)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.readParcelable(Parcel.java:5218)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3356)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3345)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3328)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3270)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.setServiceForeground(IActivityManager.java:7822)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.Service.startForeground(Service.java:776)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at com.zampe.standbyfree.PomodoroService.onCreate(PomodoroService.java:32)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5779)
+11-19 15:15:46.042 18339 18339 E AndroidRuntime: 	... 9 more
+11-19 15:15:46.054  2243  3772 W ActivityTaskManager:   Force finishing activity com.zampe.standbyfree/.PomodoroActivity
+11-19 15:15:46.089  2243  2984 I ActivityManager: Process com.zampe.standbyfree (pid 18339) has died: fg  TOP 
+11-19 15:15:49.212 22189 22189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:15:49.217 22189 22189 I AndroidRuntime: Using default boot image
+11-19 15:15:49.217 22189 22189 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:15:49.302 22189 22189 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:15:50.385 22189 22189 D AndroidRuntime: callMain: return with no error.
+11-19 15:15:50.385 22189 22189 D AndroidRuntime: Shutting down VM
+11-19 15:16:08.002 22431 22431 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:16:08.008 22431 22431 I AndroidRuntime: Using default boot image
+11-19 15:16:08.008 22431 22431 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:16:08.099 22431 22431 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:16:09.164 22431 22431 D AndroidRuntime: callMain: return with no error.
+11-19 15:16:09.164 22431 22431 D AndroidRuntime: Shutting down VM
+11-19 15:16:26.804 19083 19083 D AndroidRuntime: Shutting down VM
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: FATAL EXCEPTION: main
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: Process: com.zampe.standbyfree, PID: 19083
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.zampe.standbyfree.PomodoroService: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{2185de8 19083:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5792)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2877)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:114)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:274)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:369)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10085)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:616)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1137)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: Caused by: android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{2185de8 19083:com.zampe.standbyfree/u0a430} targetSDK=36
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:53)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:49)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.readParcelableInternal(Parcel.java:5236)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.readParcelable(Parcel.java:5218)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3356)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3345)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3328)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3270)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.setServiceForeground(IActivityManager.java:7822)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.Service.startForeground(Service.java:776)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at com.zampe.standbyfree.PomodoroService.onCreate(PomodoroService.java:32)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:5779)
+11-19 15:16:26.805 19083 19083 E AndroidRuntime: 	... 9 more
+11-19 15:16:26.811  2243  2692 W ActivityTaskManager:   Force finishing activity com.zampe.standbyfree/.PomodoroActivity
+11-19 15:16:30.615 22489 22489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-19 15:16:30.620 22489 22489 I AndroidRuntime: Using default boot image
+11-19 15:16:30.620 22489 22489 I AndroidRuntime: Leaving lock profiling enabled
+11-19 15:16:30.708 22489 22489 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-19 15:16:31.765 22489 22489 D AndroidRuntime: callMain: return with no error.
+11-19 15:16:31.765 22489 22489 D AndroidRuntime: Shutting down VM

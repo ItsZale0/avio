@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f5f2">
+  <meta name="description" content="Casa Bressanone: annunci, offerte di lavoro e strumenti locali per pianificare il trasferimento a Bressanone, in Alto Adige.">
+  <title>{% if page_title %}{{ page_title }} · {% endif %}{{ settings.brand }}</title>
+  <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/app.css?v=20261026e">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigazione principale">
+      <div class="sidebar-top">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M3 19 9.5 7l4.2 7.1L16 10l5 9H3Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>{{ settings.brand }}</strong>
+            <small>Bressanone · Alto Adige</small>
+          </span>
+        </a>
+        <button class="nav-close" type="button" data-nav-close aria-label="Chiudi menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      {% set path = request.url.path %}
+      <nav class="site-nav" aria-label="Sezioni">
+        <div class="nav-group">
+          <p class="nav-label">Casa e lavoro</p>
+          <a href="/" class="{{ 'is-active' if path == '/' else '' }}" {% if path == '/' %}aria-current="page"{% endif %}>Annunci</a>
+          <a href="/lavoro" class="{{ 'is-active' if path.startswith('/lavoro') else '' }}" {% if path.startswith('/lavoro') %}aria-current="page"{% endif %}>Lavoro</a>
+          <a href="/importa" class="{{ 'is-active' if path.startswith('/importa') else '' }}" {% if path.startswith('/importa') %}aria-current="page"{% endif %}>Importa annuncio</a>
+          <a href="/email" class="{{ 'is-active' if path.startswith('/email') else '' }}" {% if path.startswith('/email') %}aria-current="page"{% endif %}>Importa email</a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Pianificazione</p>
+          <a href="/budget" class="{{ 'is-active' if path.startswith('/budget') else '' }}" {% if path.startswith('/budget') %}aria-current="page"{% endif %}>Budget</a>
+          <a href="/piano" class="{{ 'is-active' if path.startswith('/piano') else '' }}" {% if path.startswith('/piano') %}aria-current="page"{% endif %}>Piano operativo</a>
+          <a href="/sussidi" class="{{ 'is-active' if path.startswith('/sussidi') else '' }}" {% if path.startswith('/sussidi') %}aria-current="page"{% endif %}>Sussidi</a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Sistema</p>
+          <a href="/fonti" class="{{ 'is-active' if path.startswith('/fonti') else '' }}" {% if path.startswith('/fonti') %}aria-current="page"{% endif %}>Fonti</a>
+          <a href="/stato" class="{{ 'is-active' if path.startswith('/stato') else '' }}" {% if path.startswith('/stato') %}aria-current="page"{% endif %}>Stato fonti</a>
+          <a href="/monitoraggio" class="{{ 'is-active' if path.startswith('/monitoraggio') else '' }}" {% if path.startswith('/monitoraggio') %}aria-current="page"{% endif %}>Monitoraggio</a>
+          <a href="/impostazioni" class="{{ 'is-active' if path.startswith('/impostazioni') else '' }}" {% if path.startswith('/impostazioni') %}aria-current="page"{% endif %}>Impostazioni</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p class="local"><span class="dot" aria-hidden="true"></span> Dati solo sul tuo computer</p>
+        <p>Annunci, regole e stime possono cambiare. Verifica sempre la fonte originale.</p>
+      </div>
+    </aside>
+
+    <div class="nav-scrim" data-nav-close hidden></div>
+
+    <div class="app-body">
+      <header class="mobile-bar">
+        <a class="mobile-brand" href="/">{{ page_title or settings.brand }}</a>
+        <button class="menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="Apri menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </header>
+
+      <main id="contenuto" class="page" tabindex="-1">
+        {% if msg %}
+        <div class="flash flash-{{ msg_type }}" role="status">
+          <span>{{ msg }}</span>
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p><strong>{{ settings.brand }}</strong> · app locale, dati salvati solo sul tuo computer.</p>
+          <p>
+            Annunci, regole e stime possono cambiare: verifica disponibilità, prezzo e requisiti
+            sulla fonte originale. Le stime non sostituiscono una busta paga o il parere dell'ente.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/static/vendor/htmx.min.js" defer></script>
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/app.js?v=20261026b"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

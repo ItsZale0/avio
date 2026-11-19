@@ -1,0 +1,112 @@
+{
+  "name": "WF02 - Promemoria Appuntamenti (Plug & Play, Dry-Run)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF02 Promemoria Appuntamenti\n- Sorgente demo inclusa (sostituisci con Google Calendar / API gestionale)\n- DRY_RUN=true: nessun invio reale, solo riepilogo\n- Per invio reale: collega credenziale canale e imposta DRY_RUN=false dopo test\n- Compila CONFIG (studio, contatti, policy)",
+        "height": 220,
+        "width": 440
+      },
+      "id": "sticky1",
+      "name": "Istruzioni",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-1000, -240]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "cronExpression", "expression": "0 9 * * *" }] } },
+      "id": "schedule1",
+      "name": "Schedule (ogni giorno 09:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-940, 100]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "studio_name", "value": "INSERISCI_NOME_STUDIO", "type": "string" },
+            { "id": "a2", "name": "timezone", "value": "Europe/Rome", "type": "string" },
+            { "id": "a3", "name": "telefono_studio", "value": "INSERISCI_TELEFONO", "type": "string" },
+            { "id": "a4", "name": "email_studio", "value": "INSERISCI_EMAIL_STUDIO", "type": "string" },
+            { "id": "a5", "name": "policy_disdetta", "value": "almeno 24 ore prima", "type": "string" },
+            { "id": "a6", "name": "DRY_RUN", "value": true, "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config1",
+      "name": "CONFIG - DA PERSONALIZZARE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-700, 100]
+    },
+    {
+      "parameters": {
+        "jsCode": "// SORGENTE DEMO - Sostituire con Google Calendar / HTTP Request gestionale\n// Formato atteso: { nome_cliente, contatto_cliente, data, ora, dettaglio }\nconst now = new Date();\nconst tomorrow = new Date(now.getTime() + 24*60*60*1000);\nconst pad = n => String(n).padStart(2,'0');\nconst data = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth()+1)}-${pad(tomorrow.getDate())}`;\nreturn [\n  { json: { nome_cliente: 'Cliente Demo 1', contatto_cliente: 'cliente1@example.com', data, ora: '09:30', dettaglio: 'Appuntamento' } },\n  { json: { nome_cliente: 'Cliente Demo 2', contatto_cliente: 'cliente2@example.com', data, ora: '11:00', dettaglio: 'Appuntamento' } }\n];"
+      },
+      "id": "source1",
+      "name": "SORGENTE APPUNTAMENTI (DEMO - DA SOSTITUIRE)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-440, 100]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "m1", "name": "to", "value": "={{ $json.contatto_cliente }}", "type": "string" },
+            { "id": "m2", "name": "subject", "value": "=Promemoria appuntamento - {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}", "type": "string" },
+            { "id": "m3", "name": "body", "value": "=Buongiorno {{ $json.nome_cliente }},\n\nLe ricordiamo il Suo appuntamento presso {{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}:\n- Data: {{ $json.data }}\n- Ora: {{ $json.ora }}\n- Dettaglio: {{ $json.dettaglio || '-' }}\n\nPer modifiche o disdette ({{ $('CONFIG - DA PERSONALIZZARE').first().json.policy_disdetta }}):\n{{ $('CONFIG - DA PERSONALIZZARE').first().json.telefono_studio }} | {{ $('CONFIG - DA PERSONALIZZARE').first().json.email_studio }}\n\nCordiali saluti,\n{{ $('CONFIG - DA PERSONALIZZARE').first().json.studio_name }}", "type": "string" },
+            { "id": "m4", "name": "dry_run", "value": "={{ $('CONFIG - DA PERSONALIZZARE').first().json.DRY_RUN }}", "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "compose1",
+      "name": "Componi Promemoria",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-160, 100]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            { "id": "cond1", "leftValue": "={{ $json.dry_run }}", "rightValue": true, "operator": { "type": "boolean", "operation": "equals" } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if1",
+      "name": "Dry Run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [80, 100]
+    },
+    {
+      "parameters": { "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { mode: 'DRY_RUN', count: items.length, preview: items } }];" },
+      "id": "dry1",
+      "name": "Output Dry-Run (nessun invio)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [340, 0]
+    },
+    { "parameters": {}, "id": "noop1", "name": "INVIO REALE - DA COLLEGARE", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [340, 220] }
+  ],
+  "connections": {
+    "Schedule (ogni giorno 09:00)": { "main": [[{ "node": "CONFIG - DA PERSONALIZZARE", "type": "main", "index": 0 }]] },
+    "CONFIG - DA PERSONALIZZARE": { "main": [[{ "node": "SORGENTE APPUNTAMENTI (DEMO - DA SOSTITUIRE)", "type": "main", "index": 0 }]] },
+    "SORGENTE APPUNTAMENTI (DEMO - DA SOSTITUIRE)": { "main": [[{ "node": "Componi Promemoria", "type": "main", "index": 0 }]] },
+    "Componi Promemoria": { "main": [[{ "node": "Dry Run?", "type": "main", "index": 0 }]] },
+    "Dry Run?": { "main": [[{ "node": "Output Dry-Run (nessun invio)", "type": "main", "index": 0 }], [{ "node": "INVIO REALE - DA COLLEGARE", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": false },
+  "active": false,
+  "versionId": "wf02-promemoria-v2"
+}

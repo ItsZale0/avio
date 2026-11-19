@@ -1,0 +1,6 @@
+11-19 15:24:03.393  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.99 dur=1003.22 max=505.41 min=497.81
+11-19 15:24:04.403  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.98 dur=1010.16 max=505.51 min=504.65
+11-19 15:24:05.406  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.99 dur=1003.14 max=506.02 min=497.12
+11-19 15:24:06.417  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.98 dur=1010.76 max=505.60 min=505.17
+11-19 15:24:07.419  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.99 dur=1002.76 max=506.10 min=496.66
+11-19 15:24:08.430  1656  1656 I BufferQueueProducer: [com.zampe.standbyfree/com.zampe.standbyfree.PomodoroActivity#5478](this:0xb400007caef54b50,id:-1,api:0,p:-1,c:1656) queueBuffer: fps=1.98 dur=1010.61 max=505.55 min=505.06

@@ -1,0 +1,87 @@
+{
+  "name": "WF01 - Assistente Chat Interno (Plug & Play)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF01 Assistente Chat Interno\n1. Collega la credenziale AI nel nodo modello\n2. Imposta il modello (es. INSERISCI_MODELLO)\n3. Compila 'CONFIG - DA PERSONALIZZARE'\n4. Testa dalla Chat\n\nRegola: assistente amministrativo. Nessun consiglio clinico/diagnosi/triage.",
+        "height": 220,
+        "width": 420
+      },
+      "id": "sticky1",
+      "name": "Istruzioni",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-760, -200]
+    },
+    {
+      "parameters": { "options": {} },
+      "id": "chatTrigger1",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [-700, 120],
+      "webhookId": "wf01-chat-interno"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "cfg1", "name": "studio_name", "value": "INSERISCI_NOME_STUDIO", "type": "string" },
+            { "id": "cfg2", "name": "nicchia", "value": "INSERISCI_NICCHIA", "type": "string" },
+            { "id": "cfg3", "name": "timezone", "value": "Europe/Rome", "type": "string" },
+            { "id": "cfg4", "name": "orari_apertura", "value": "INSERISCI_ORARI", "type": "string" },
+            { "id": "cfg5", "name": "policy_disdetta", "value": "INSERISCI_POLICY_DISDETTA", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config1",
+      "name": "CONFIG - DA PERSONALIZZARE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-460, 120]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Chat Trigger').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=Sei l'assistente amministrativo interno di {{ $json.studio_name }} ({{ $json.nicchia }}).\nRispondi in italiano, in modo chiaro, breve e professionale.\n\nCONTESTO STUDIO:\n- Orari: {{ $json.orari_apertura }}\n- Timezone: {{ $json.timezone }}\n- Policy disdetta/no-show: {{ $json.policy_disdetta }}\n\nREGOLE:\n- Non fornire consigli clinici, diagnosi o triage medico. Per urgenze invita a contattare lo studio o i servizi di emergenza.\n- Non inventare dati: usa solo le informazioni fornite. Se manca un dato, chiedi precisazioni.\n- Per azioni che modificano dati o inviano messaggi, chiedi conferma esplicita.\n- Riduci al minimo i dati personali nelle risposte."
+        }
+      },
+      "id": "agent1",
+      "name": "AI Agent Interno",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [-140, 120]
+    },
+    {
+      "parameters": {
+        "model": "INSERISCI_MODELLO",
+        "options": { "temperature": 0.2 }
+      },
+      "id": "model1",
+      "name": "Modello AI (DA CONFIGURARE)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [-140, 340],
+      "credentials": {
+        "openAiApi": {
+          "id": "__INSERISCI_CREDENTIAL_ID__",
+          "name": "AI Provider - DA CONFIGURARE"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chat Trigger": { "main": [[{ "node": "CONFIG - DA PERSONALIZZARE", "type": "main", "index": 0 }]] },
+    "CONFIG - DA PERSONALIZZARE": { "main": [[{ "node": "AI Agent Interno", "type": "main", "index": 0 }]] },
+    "Modello AI (DA CONFIGURARE)": { "ai_languageModel": [[{ "node": "AI Agent Interno", "type": "ai_languageModel", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": false },
+  "active": false,
+  "versionId": "wf01-chat-interno-v2"
+}

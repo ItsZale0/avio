@@ -1,0 +1,116 @@
+<div class="results-head">
+  <div>
+    <strong class="{{ 'is-zero' if not result.cards else '' }}">{{ result.cards|length }}</strong>
+    <span class="muted">annunci compatibili su {{ result.total_active }} attivi</span>
+  </div>
+  <div class="result-chips">
+    {% if result.skipped_no_position %}
+    <span class="chip">Senza posizione: {{ result.skipped_no_position }}</span>
+    {% endif %}
+    {% if result.skipped_tourist %}
+    <span class="chip chip-warn">Turistici esclusi: {{ result.skipped_tourist }}</span>
+    {% endif %}
+    {% if result.skipped_short_term %}
+    <span class="chip chip-warn">Transitori esclusi: {{ result.skipped_short_term }}</span>
+    {% endif %}
+    {% if result.skipped_budget %}
+    <span class="chip chip-warn">Fuori budget: {{ result.skipped_budget }}</span>
+    {% endif %}
+    {% if result.skipped_radius %}
+    <span class="chip chip-warn">Fuori raggio: {{ result.skipped_radius }}</span>
+    {% endif %}
+  </div>
+</div>
+
+{% if cards %}
+<div class="card-list">
+  {% for card in cards %}
+  {% set listing = card.listing %}
+  <article class="listing-card {{ 'no-media' if not listing.image_url else '' }}">
+    <a class="card-media {{ 'is-empty' if not listing.image_url else '' }}" href="/annunci/{{ listing.id }}" tabindex="-1" aria-hidden="true">
+      {% if listing.image_url %}
+      <img src="{{ listing.image_url|safe_url }}" alt="" loading="lazy" referrerpolicy="no-referrer"
+           onerror="this.closest('.card-media').classList.add('is-empty'); this.remove();">
+      {% endif %}
+    </a>
+    <div class="card-body">
+      <div class="badges">
+        {% if card.is_new %}<span class="chip chip-new">Nuovo</span>{% endif %}
+        {% if card.price_drop_pct %}<span class="chip chip-drop">−{{ card.price_drop_pct|replace('.', ',') }}%</span>{% endif %}
+        {% if listing.source_count > 1 %}<span class="chip">{{ listing.source_count }} fonti</span>{% endif %}
+        {% if listing.is_tourist %}<span class="chip chip-warn">Turistico</span>{% endif %}
+        {% if listing.is_short_term and not listing.is_tourist %}<span class="chip chip-warn">Transitorio</span>{% endif %}
+      </div>
+
+      <div class="card-top">
+        <div style="min-width:0">
+          <h3 class="card-title"><a href="/annunci/{{ listing.id }}">{{ listing.title }}</a></h3>
+          <p class="card-meta">
+            {% if listing.rooms %}<span>{{ listing.rooms }} locali</span>{% endif %}
+            {% if listing.size_m2 %}<span>{{ listing.size_m2|number }} m²</span>{% endif %}
+            {% if listing.furnished is not none %}<span>{{ 'Arredato' if listing.furnished else 'Non arredato' }}</span>{% endif %}
+            {% if listing.expenses_included is sameas true %}<span>Spese incluse</span>{% elif listing.expenses_included is sameas false and listing.expenses_amount %}<span>Spese {{ listing.expenses_amount|euro }}</span>{% endif %}
+          </p>
+        </div>
+        <div class="card-price">
+          {{ listing.total_monthly|euro }}<span> /mese totale</span>
+        </div>
+      </div>
+
+      <p class="card-place">
+        {{ listing.address or listing.city }}
+        {% if card.distance_km is not none %}· {{ card.distance_km|replace('.', ',') }} km dal centro{% endif %}
+      </p>
+
+      <div class="result-chips">
+        {% if card.price_per_m2 %}<span class="chip">{{ card.price_per_m2|euro(2) }}/m²</span>{% endif %}
+        <span class="income-pill income-{{ card.income_status }}">
+          {% if card.income_ratio is not none %}
+            {{ (card.income_ratio * 100)|round|int }}% del reddito
+          {% else %}
+            Reddito non impostato
+          {% endif %}
+        </span>
+      </div>
+
+      <div class="card-foot">
+        <div class="source-links">
+          {% for offer in listing.offers if offer.is_active %}
+          <a class="source-link" href="{{ offer.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">
+            {{ source_label(offer.source) }}
+          </a>
+          {% endfor %}
+        </div>
+        <span style="flex:1"></span>
+        <a class="btn btn-sm btn-ghost" href="/annunci/{{ listing.id }}">Dettagli</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h3>Nessun annuncio con questi criteri</h3>
+  {% if result.total_active %}
+  <p>
+    Le fonti hanno letto <strong>{{ result.total_active }}</strong> annunci attivi, ma nessuno
+    rientra in {{ filters.budget_max|euro }} al mese e {{ filters.radius_km|replace('.', ',') }} km
+    dal centro. Prova ad alzare il budget, ridurre locali o superficie minima, oppure
+    allargare il raggio.
+  </p>
+  {% else %}
+  <p>
+    Non ci sono ancora annunci attivi. Aggiorna le fonti oppure importa un annuncio manualmente.
+  </p>
+  {% endif %}
+  <div class="row-between" style="justify-content:center">
+    <a class="btn" href="/importa">Importa un annuncio</a>
+    <a class="btn btn-ghost" href="/">Azzera i filtri</a>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  window.__CASA_POINTS = {{ points|tojson }};
+  if (window.CasaApp) window.CasaApp.updateFromGlobal();
+</script>

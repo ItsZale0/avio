@@ -1,0 +1,54 @@
+[project]
+name = "casa-bressanone"
+version = "0.1.0"
+description = "Ricerca casa, lavoro, budget e piano operativo locale per Bressanone"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.32,<1",
+  "sqlalchemy>=2.0,<3",
+  "jinja2>=3.1,<4",
+  "python-multipart>=0.0.12,<1",
+  "httpx>=0.27,<1",
+  "selectolax>=0.3.21,<1",
+  "apscheduler>=3.10,<4",
+  "PyYAML>=6.0,<7",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-asyncio>=0.24,<1",
+]
+crypto = [
+  "cryptography>=43,<47",
+]
+
+[project.scripts]
+casa-bressanone = "app.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["tests*", "data*"]
+
+[tool.setuptools.package-data]
+app = [
+  "rules/*.yaml",
+  "web/templates/*.html",
+  "web/static/*.css",
+  "web/static/*.js",
+  "web/static/vendor/*.js",
+  "web/static/vendor/leaflet/*.js",
+  "web/static/vendor/leaflet/*.css",
+  "web/static/vendor/leaflet/images/*.png",
+]
+
+[tool.uv]
+package = true

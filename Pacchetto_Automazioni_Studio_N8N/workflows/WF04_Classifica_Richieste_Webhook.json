@@ -1,0 +1,111 @@
+{
+  "name": "WF04 - Classifica Richieste da Webhook (Plug & Play)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF04 Classifica Richieste\n1. Collega credenziale AI nel nodo modello e imposta il modello\n2. Compila CONFIG\n3. (Opzionale) Collega notifica staff dopo il parsing\n4. Proteggi il webhook in produzione (secret/header)\n\nInput JSON: {\"nome\":\"...\",\"contatto\":\"...\",\"messaggio\":\"...\"}",
+        "height": 240,
+        "width": 440
+      },
+      "id": "sticky1",
+      "name": "Istruzioni",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-980, -240]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studio-richiesta",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook1",
+      "name": "Webhook Richiesta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-900, 120],
+      "webhookId": "wf04-richiesta"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "c1", "name": "studio_name", "value": "INSERISCI_NOME_STUDIO", "type": "string" },
+            { "id": "c2", "name": "nicchia", "value": "INSERISCI_NICCHIA", "type": "string" },
+            { "id": "c3", "name": "nome", "value": "={{ $json.body?.nome || $json.nome || 'Non specificato' }}", "type": "string" },
+            { "id": "c4", "name": "contatto", "value": "={{ $json.body?.contatto || $json.contatto || $json.body?.email || 'Non specificato' }}", "type": "string" },
+            { "id": "c5", "name": "messaggio", "value": "={{ $json.body?.messaggio || $json.messaggio || $json.body?.message || '' }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "config1",
+      "name": "CONFIG - DA PERSONALIZZARE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-660, 120]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Classifica la richiesta in arrivo per {{ $json.studio_name }} ({{ $json.nicchia }}).\nRestituisci SOLO JSON valido:\n{\n  \"categoria\": \"nuovo_paziente|info_prezzi|prenotazione|disdetta_spostamento|amministrativa|urgenza_da_ricontattare|altro\",\n  \"priorita\": \"bassa|media|alta\",\n  \"motivo\": \"breve spiegazione\",\n  \"azione_suggerita\": \"cosa deve fare lo staff\",\n  \"bozza_risposta\": \"testo breve e cortese per il cliente\"\n}\nRegole: niente consigli clinici; se sembra urgenza medica usa categoria urgenza_da_ricontattare e priorita alta.\n\nRichiesta:\nNome: {{ $json.nome }}\nContatto: {{ $json.contatto }}\nMessaggio: {{ $json.messaggio }}",
+        "options": { "systemMessage": "Sei un assistente amministrativo. Rispondi solo con JSON valido, senza markdown." }
+      },
+      "id": "agent1",
+      "name": "AI Classificazione",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [-360, 120]
+    },
+    {
+      "parameters": {
+        "model": "INSERISCI_MODELLO",
+        "options": { "temperature": 0.1 }
+      },
+      "id": "model1",
+      "name": "Modello AI (DA CONFIGURARE)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [-360, 340],
+      "credentials": {
+        "openAiApi": { "id": "__INSERISCI_CREDENTIAL_ID__", "name": "AI Provider - DA CONFIGURARE" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nlet parsed = {};\nconst raw = input.output || input.text || JSON.stringify(input);\ntry {\n  const s = typeof raw === 'string' ? raw : JSON.stringify(raw);\n  const match = s.match(/\\{[\\s\\S]*\\}/);\n  parsed = JSON.parse(match ? match[0] : s);\n} catch (e) {\n  parsed = { categoria: 'altro', priorita: 'media', motivo: 'Parsing fallito', azione_suggerita: 'Verifica manuale', bozza_risposta: 'Grazie per il messaggio, ti ricontatteremo al più presto.', parse_error: String(e), raw };\n}\nreturn [{ json: { ...$('CONFIG - DA PERSONALIZZARE').first().json, classificazione: parsed } }];"
+      },
+      "id": "code1",
+      "name": "Parse Risultato AI",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-80, 120]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, categoria: $json.classificazione.categoria, priorita: $json.classificazione.priorita, azione_suggerita: $json.classificazione.azione_suggerita } }}",
+        "options": {}
+      },
+      "id": "respond1",
+      "name": "Risposta Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [180, 120]
+    }
+  ],
+  "connections": {
+    "Webhook Richiesta": { "main": [[{ "node": "CONFIG - DA PERSONALIZZARE", "type": "main", "index": 0 }]] },
+    "CONFIG - DA PERSONALIZZARE": { "main": [[{ "node": "AI Classificazione", "type": "main", "index": 0 }]] },
+    "Modello AI (DA CONFIGURARE)": { "ai_languageModel": [[{ "node": "AI Classificazione", "type": "ai_languageModel", "index": 0 }]] },
+    "AI Classificazione": { "main": [[{ "node": "Parse Risultato AI", "type": "main", "index": 0 }]] },
+    "Parse Risultato AI": { "main": [[{ "node": "Risposta Webhook", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "templateCredsSetupCompleted": false },
+  "active": false,
+  "versionId": "wf04-classifica-v2"
+}

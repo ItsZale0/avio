@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dream android:settingsActivity="br.com.zetabit.i00clone000.screensaver.ScreenSaverConfigurationActivity" android:previewImage="@drawable/img_screen_saver"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

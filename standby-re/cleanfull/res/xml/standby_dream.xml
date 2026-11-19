@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dream android:settingsActivity="com.standbyclone.zampe.screensaver.ScreenSaverConfigurationActivity" android:previewImage="@drawable/img_screen_saver"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

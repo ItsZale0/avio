@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% block content %}
+{% set line_labels = {
+  'condominio_utenze': 'Spese condominiali / utenze',
+  'cibo': 'Cibo',
+  'trasporti': 'Trasporti (abbonamento)',
+  'telefono_internet': 'Telefono / internet',
+  'assicurazioni': 'Assicurazioni',
+  'tasse': 'Tasse / imposte',
+  'risparmio': 'Risparmio',
+  'extra': 'Extra / imprevisti'
+} %}
+<section class="hero hero-compact">
+  <div>
+    <h1>Budget</h1>
+    <p class="lede">
+      Confronta fino a 4 scenari. Le stime sono indicative e modificabili: nessun
+      valore viene spacciato per specifico dell'Alto Adige.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-ghost" href="/sussidi">Vai ai sussidi</a>
+    <a class="btn btn-ghost" href="/backup">Scarica backup JSON</a>
+  </div>
+</section>
+
+{% if results %}
+<section class="budget-ribbon" aria-label="Rapporto tra affitto e reddito netto">
+  <div class="budget-ribbon-head">
+    <h2>Rapporto affitto/reddito</h2>
+    <p class="muted">Verde sotto 30%, giallo 30–40%, rosso sopra 40%.</p>
+  </div>
+  <div class="ratio-list">
+    {% for result in results %}
+    <div class="ratio-row">
+      <span class="ratio-label">{{ result.scenario.name }}</span>
+      <span class="ratio-track" aria-hidden="true">
+        <span class="ratio-fill rent-{{ result.rent_status }}" style="width: {{ [result.rent_ratio or 0, 100]|min }}%"></span>
+      </span>
+      <span class="ratio-value">{% if result.rent_ratio is not none %}{{ result.rent_ratio|replace('.', ',') }}%{% else %}n.d.{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Stime di stipendio netto</h2>
+      <p class="muted">
+        Minimo, valore tipico e massimo mensile. Modifica con le informazioni reali che raccogli.
+        Ogni riga mostra fonte e data.
+      </p>
+    </div>
+  </div>
+  <form method="post" action="/budget" class="stack-form">
+    <div class="estimate-grid">
+      {% for estimate in salary_estimates %}
+      <article class="estimate-card">
+        <div class="badges">
+          <span class="chip">{{ estimate.scenario }}</span>
+          <span class="chip chip-warn">Dato indicativo, non specifico per l'Alto Adige</span>
+        </div>
+        <h3>{{ estimate.label }}</h3>
+        <div class="triple-inputs">
+          <div class="field">
+            <label for="salary_{{ estimate.scenario }}_min">Min €/mese</label>
+            <input type="number" id="salary_{{ estimate.scenario }}_min"
+                   name="salary_{{ estimate.scenario }}_min" min="0" step="50"
+                   value="{{ estimate.min_net or '' }}" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="salary_{{ estimate.scenario }}_typical">Tipico €/mese</label>
+            <input type="number" id="salary_{{ estimate.scenario }}_typical"
+                   name="salary_{{ estimate.scenario }}_typical" min="0" step="50"
+                   value="{{ estimate.typical_net or '' }}" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="salary_{{ estimate.scenario }}_max">Max €/mese</label>
+            <input type="number" id="salary_{{ estimate.scenario }}_max"
+                   name="salary_{{ estimate.scenario }}_max" min="0" step="50"
+                   value="{{ estimate.max_net or '' }}" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="salary_{{ estimate.scenario }}_source">Fonte</label>
+          <textarea id="salary_{{ estimate.scenario }}_source"
+                    name="salary_{{ estimate.scenario }}_source" rows="3">{{ estimate.source }}</textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="salary_{{ estimate.scenario }}_source_date">Data fonte</label>
+            <input type="text" id="salary_{{ estimate.scenario }}_source_date"
+                   name="salary_{{ estimate.scenario }}_source_date"
+                   value="{{ estimate.source_date }}" placeholder="AAAA-MM-GG">
+          </div>
+          <div class="field">
+            <label for="salary_{{ estimate.scenario }}_note">Nota</label>
+            <textarea id="salary_{{ estimate.scenario }}_note"
+                      name="salary_{{ estimate.scenario }}_note" rows="4">{{ estimate.note }}</textarea>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="submit">Salva stime</button>
+      <span class="tiny muted">Le stime non sono una busta paga né consulenza fiscale.</span>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Spese mensili e affitto</h2>
+      <p class="muted">I default sono segnalati “da personalizzare”. L'affitto può arrivare dal modulo Casa.</p>
+    </div>
+  </div>
+  <form method="post" action="/budget" class="stack-form">
+    <div class="form-grid">
+      <div class="field span-2">
+        <label for="rent_source_listing_id">Affitto da un annuncio</label>
+        <select id="rent_source_listing_id" name="rent_source_listing_id">
+          <option value="0">Non usare un annuncio (valore manuale)</option>
+          {% for listing in listings %}
+          <option value="{{ listing.id }}" {{ 'selected' if budget.rent_source_listing_id == listing.id else '' }}>
+            {{ listing.title|truncate(55, True, '…') }} · {{ listing.total_monthly|euro }}/mese
+          </option>
+          {% endfor %}
+        </select>
+        <span class="hint">Se selezioni un annuncio, il totale mensile aggiorna gli scenari “appartamento”.</span>
+      </div>
+      <div class="field span-2">
+        <label for="rent_default">Affitto manuale appartamento</label>
+        <input type="number" id="rent_default" name="rent_default" min="0" step="50"
+               value="{{ budget.rent_default }}" inputmode="numeric">
+        <span class="hint">€/mese, da personalizzare</span>
+      </div>
+      <div class="field span-2">
+        <label for="room_rent">Stanza in condivisione</label>
+        <input type="number" id="room_rent" name="room_rent" min="0" step="50"
+               value="{{ budget.room_rent }}" inputmode="numeric">
+        <span class="hint">€/mese, da personalizzare</span>
+      </div>
+      <div class="field span-2">
+        <label for="partner_income">Reddito netto partner (default coppia)</label>
+        <input type="number" id="partner_income" name="partner_income" min="0" step="50"
+               value="{{ budget.partner_income }}" inputmode="numeric">
+        <span class="hint">€/mese, da personalizzare</span>
+      </div>
+      {% for key, label in line_labels.items() %}
+      <div class="field span-2">
+        <label for="line_{{ key }}">{{ label }}</label>
+        <input type="number" id="line_{{ key }}" name="line_{{ key }}" min="0" step="10"
+               value="{{ (budget.lines or {}).get(key, 0) }}" inputmode="numeric">
+        <span class="hint">da personalizzare</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h3>Lavoro autonomo: parametri da inserire</h3>
+    <p class="tiny muted">
+      Non inventiamo contributi, tasse o spese. Inserisci i tuoi valori: il calcolo è una
+      simulazione, non una consulenza fiscale.
+    </p>
+    <div class="form-grid">
+      <div class="field span-2">
+        <label for="self_incasso_lordo_mensile">Incasso lordo mensile</label>
+        <input type="number" id="self_incasso_lordo_mensile" name="self_incasso_lordo_mensile"
+               min="0" step="50" value="{{ (budget.self_employment or {}).get('incasso_lordo_mensile', 0) }}" inputmode="numeric">
+      </div>
+      <div class="field span-2">
+        <label for="self_contributi_percento">Contributi ENPAP/INPS (%)</label>
+        <input type="number" id="self_contributi_percento" name="self_contributi_percento"
+               min="0" max="100" step="0.1" value="{{ (budget.self_employment or {}).get('contributi_percento', 0) }}" inputmode="decimal">
+      </div>
+      <div class="field span-2">
+        <label for="self_tasse_percento">Tasse / imposte (%)</label>
+        <input type="number" id="self_tasse_percento" name="self_tasse_percento"
+               min="0" max="100" step="0.1" value="{{ (budget.self_employment or {}).get('tasse_percento', 0) }}" inputmode="decimal">
+      </div>
+      <div class="field span-2">
+        <label for="self_spese_mensili">Spese mensili attività</label>
+        <input type="number" id="self_spese_mensili" name="self_spese_mensili"
+               min="0" step="10" value="{{ (budget.self_employment or {}).get('spese_mensili', 0) }}" inputmode="numeric">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="submit">Salva spese e parametri</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Scenari affiancati</h2>
+      <p class="muted">Massimo 4. Verde &lt;30%, giallo 30–40%, rosso &gt;40% di affitto sul reddito netto.</p>
+    </div>
+  </div>
+  <div class="scenario-grid">
+    {% for result in results %}
+    {% set scenario = result.scenario %}
+    <article class="scenario-card">
+      <div class="scenario-head">
+        <div>
+          <span class="chip">{{ 'Solo' if scenario.household == 'solo' else 'Coppia' }}</span>
+          <span class="chip">{{ scenario.work_mode }}</span>
+          <span class="chip">{{ scenario.housing }}</span>
+        </div>
+        <span class="rent-pill rent-{{ result.rent_status }}">
+          {% if result.rent_ratio is not none %}{{ result.rent_ratio|replace('.', ',') }}% affitto{% else %}reddito n.d.{% endif %}
+        </span>
+      </div>
+      <h3>{{ scenario.name }}</h3>
+      {% if result.missing_income %}
+      <p class="flash flash-warn tiny" style="margin:.4rem 0">Stima di stipendio mancante: inseriscila nella sezione Stime.</p>
+      {% endif %}
+      {% if result.missing_self_params %}
+      <p class="flash flash-warn tiny" style="margin:.4rem 0">Compila incasso lordo e contributi ENPAP/INPS per ottenere il netto.</p>
+      {% endif %}
+      {% if scenario.work_mode == 'autonomo' and result.gross_income %}
+      <details class="inline-details">
+        <summary>Dal lordo al netto dell'attività</summary>
+        <ul class="compact-list">
+          <li><span>Incasso lordo</span><strong>{{ result.gross_income|euro }}</strong></li>
+          <li><span>Contributi ENPAP/INPS</span><strong>− {{ result.contributions|euro }}</strong></li>
+          <li><span>Tasse / imposte</span><strong>− {{ result.taxes|euro }}</strong></li>
+          <li><span>Spese attività</span><strong>− {{ result.business_expenses|euro }}</strong></li>
+          <li><span>Netto attività</span><strong>{{ 'non calcolato' if result.missing_self_params else result.self_net|euro }}</strong></li>
+        </ul>
+        <p class="hint">Simulazione sui parametri inseriti. Se mancano contributi o incasso, il netto resta non calcolato.</p>
+      </details>
+      {% endif %}
+      <dl class="mini-facts">
+        <div><dt>Reddito netto</dt><dd>{{ result.net_income|euro }}</dd></div>
+        <div><dt>Spese totali</dt><dd>{{ result.total_expenses|euro }}</dd></div>
+        <div><dt>Margine mensile</dt><dd class="{{ 'text-danger' if result.margin < 0 else 'text-ok' }}">{{ result.margin|euro }}</dd></div>
+        <div><dt>Risparmio 12 mesi</dt><dd>{{ result.savings_12|euro }}</dd></div>
+        <div><dt>Risparmio 24 mesi</dt><dd>{{ result.savings_24|euro }}</dd></div>
+        <div><dt>Affitto</dt><dd>{{ result.expenses.get('Affitto', 0)|euro }}<span class="tiny muted"> · {{ result.rent_label }}</span></dd></div>
+      </dl>
+      <details class="inline-details">
+        <summary>Dettaglio spese</summary>
+        <ul class="compact-list">
+          {% for label, amount in result.expenses.items() %}
+          <li><span>{{ label }}</span><strong>{{ amount|euro }}</strong></li>
+          {% endfor %}
+        </ul>
+      </details>
+      <details class="inline-details">
+        <summary>Modifica scenario</summary>
+        <form method="post" action="/budget/scenari/{{ scenario.id }}" class="stack-form">
+          <div class="field">
+            <label for="name_{{ scenario.id }}">Nome</label>
+            <input type="text" id="name_{{ scenario.id }}" name="name" value="{{ scenario.name }}">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Famiglia</label>
+              <select name="household">
+                <option value="solo" {{ 'selected' if scenario.household == 'solo' else '' }}>Solo</option>
+                <option value="coppia" {{ 'selected' if scenario.household == 'coppia' else '' }}>Coppia</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Lavoro</label>
+              <select name="work_mode">
+                <option value="pubblico" {{ 'selected' if scenario.work_mode == 'pubblico' else '' }}>Pubblico</option>
+                <option value="privato" {{ 'selected' if scenario.work_mode == 'privato' else '' }}>Privato</option>
+                <option value="autonomo" {{ 'selected' if scenario.work_mode == 'autonomo' else '' }}>Autonomo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Casa</label>
+              <select name="housing">
+                <option value="appartamento" {{ 'selected' if scenario.housing == 'appartamento' else '' }}>Appartamento</option>
+                <option value="stanza" {{ 'selected' if scenario.housing == 'stanza' else '' }}>Stanza</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Netto override (€)</label>
+              <input type="number" name="net_income_override" min="0" step="50" value="{{ scenario.net_income_override or '' }}">
+            </div>
+            <div class="field">
+              <label>Partner (€)</label>
+              <input type="number" name="partner_income" min="0" step="50" value="{{ scenario.partner_income or '' }}">
+            </div>
+            <div class="field">
+              <label>Affitto override (€)</label>
+              <input type="number" name="rent_override" min="0" step="50" value="{{ scenario.rent_override or '' }}">
+            </div>
+          </div>
+          <div class="field">
+            <label>Note</label>
+            <input type="text" name="notes" value="{{ scenario.notes or '' }}">
+          </div>
+          <button class="btn btn-sm" type="submit">Salva scenario</button>
+        </form>
+        <form method="post" action="/budget/scenari/{{ scenario.id }}/elimina" style="margin-top:.5rem">
+          <button class="btn btn-sm btn-ghost" type="submit">Elimina scenario</button>
+        </form>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if scenarios|length < 4 %}
+  <details class="inline-details" style="margin-top:1rem">
+    <summary>Aggiungi uno scenario</summary>
+    <form method="post" action="/budget/scenari" class="stack-form">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="new_name">Nome</label>
+          <input type="text" id="new_name" name="name" placeholder="es. Solo · autonomo · stanza">
+        </div>
+        <div class="field span-2">
+          <label for="new_household">Famiglia</label>
+          <select id="new_household" name="household">
+            <option value="solo">Solo</option>
+            <option value="coppia">Coppia</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="new_work_mode">Lavoro</label>
+          <select id="new_work_mode" name="work_mode">
+            <option value="pubblico">Pubblico</option>
+            <option value="privato">Privato</option>
+            <option value="autonomo">Autonomo</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="new_housing">Casa</label>
+          <select id="new_housing" name="housing">
+            <option value="appartamento">Appartamento</option>
+            <option value="stanza">Stanza</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" type="submit">Aggiungi scenario</button>
+    </form>
+  </details>
+  {% else %}
+  <p class="tiny muted" style="margin-top:.8rem">Hai già 4 scenari: elimina uno scenario per aggiungerne un altro.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Analisi di sensibilità</h2>
+      <p class="muted">Cosa cambia con affitto +10%, stipendio −10% e 6 mesi senza lavoro.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th class="num">Base: margine</th>
+          <th class="num">Affitto +10%</th>
+          <th class="num">Stipendio −10%</th>
+          <th class="num">6 mesi senza lavoro</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for result, sens in sensitivities %}
+        <tr>
+          <td>{{ result.scenario.name }}</td>
+          <td class="num">
+            {{ result.margin|euro }}<br>
+            <span class="tiny muted">affitto {{ result.rent_ratio|replace('.', ',') if result.rent_ratio is not none else 'n.d.' }}%</span>
+          </td>
+          <td class="num">
+            {{ sens.rent_up_margin|euro }}<br>
+            <span class="tiny muted">affitto {{ sens.rent_up_ratio|replace('.', ',') if sens.rent_up_ratio is not none else 'n.d.' }}%</span>
+          </td>
+          <td class="num">
+            {{ sens.income_down_margin|euro }}<br>
+            <span class="tiny muted">affitto {{ sens.income_down_ratio|replace('.', ',') if sens.income_down_ratio is not none else 'n.d.' }}%</span>
+          </td>
+          <td class="num">
+            Cuscinetto {{ sens.buffer_required|euro }}<br>
+            <span class="tiny muted">mancante {{ sens.buffer_gap|euro }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Sussidi: come cambia l'idoneità</h2>
+      <p class="muted">
+        Età 26/31/35, residenza/lavoro attuali e +5 anni, reddito dello scenario.
+        Valutazione indicativa: verifica sempre sul bando.
+      </p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/sussidi">Dettaglio sussidi</a>
+  </div>
+  <p class="tiny muted">{{ benefits_data.disclaimer }}</p>
+  {% set status_class = {'Sì': 'yes', '?': 'verify', 'No': 'no', '—': 'na'} %}
+  <div class="table-wrap">
+    <table class="data-table matrix-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th class="num">Età</th>
+          <th class="num">Residenza/lavoro</th>
+          <th class="num">Reddito annuo</th>
+          {% if matrix %}
+          {% for key in matrix[0].key_statuses.keys() %}
+          <th>{{ key }}</th>
+          {% endfor %}
+          {% endif %}
+          <th>Esito</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in matrix %}
+        <tr>
+          <td>{{ row.scenario.name }}</td>
+          <td class="num">{{ row.age }}</td>
+          <td class="num">{{ row.residency|round|int }} anni</td>
+          <td class="num">{{ row.income_annual|euro }}</td>
+          {% for key, status in row.key_statuses.items() %}
+          <td><span class="mini-status mini-{{ status_class.get(status, 'na') }}">{{ status }}</span></td>
+          {% endfor %}
+          <td class="tiny">
+            {{ row.eligible }} idonei · {{ row.verify }} da verificare · {{ row.not_eligible }} non idonei
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

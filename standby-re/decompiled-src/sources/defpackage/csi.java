@@ -1,0 +1,19 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes.dex */
+public final class csi implements xri, b8d {
+    @Override // defpackage.b8d
+    public final b8d zzn() {
+        return this;
+    }
+
+    @Override // defpackage.b8d
+    public final b8d b(Exception exc) {
+        return this;
+    }
+
+    @Override // defpackage.b8d
+    public final void a(String str, Object[] objArr) {
+    }
+}

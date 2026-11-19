@@ -1,0 +1,528 @@
+package defpackage;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class gr1 extends mr1 {
+    public final byte[] f;
+    public final int g;
+    public int h;
+    public int i;
+    public final int j;
+    public int k;
+    public int l = Integer.MAX_VALUE;
+
+    public gr1(byte[] bArr, int i, int i2, boolean z) {
+        this.f = bArr;
+        int i3 = i2 + i;
+        this.g = i3;
+        this.h = i3;
+        this.i = i;
+        this.j = i;
+    }
+
+    @Override // defpackage.mr1
+    public final boolean A(int i) throws ll5 {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                J(8);
+                return true;
+            }
+            if (i2 == 2) {
+                J(F());
+                return true;
+            }
+            if (i2 == 3) {
+                B();
+                a(((i >>> 3) << 3) | 4);
+                return true;
+            }
+            if (i2 == 4) {
+                if (this.b == 0) {
+                    a(0);
+                }
+                return false;
+            }
+            if (i2 != 5) {
+                throw ll5.c();
+            }
+            J(4);
+            return true;
+        }
+        int i4 = this.h - this.i;
+        byte[] bArr = this.f;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.i;
+                this.i = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw ll5.d();
+        }
+        while (i3 < 10) {
+            int i6 = this.i;
+            if (i6 == this.h) {
+                throw ll5.g();
+            }
+            this.i = i6 + 1;
+            if (bArr[i6] < 0) {
+                i3++;
+            }
+        }
+        throw ll5.d();
+        return true;
+    }
+
+    public final int C() throws ll5 {
+        int i = this.i;
+        if (this.h - i < 4) {
+            throw ll5.g();
+        }
+        this.i = i + 4;
+        byte[] bArr = this.f;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public final long D() throws ll5 {
+        int i = this.i;
+        if (this.h - i < 8) {
+            throw ll5.g();
+        }
+        this.i = i + 8;
+        byte[] bArr = this.f;
+        return (((long) bArr[i]) & 255) | ((((long) bArr[i + 1]) & 255) << 8) | ((((long) bArr[i + 2]) & 255) << 16) | ((((long) bArr[i + 3]) & 255) << 24) | ((((long) bArr[i + 4]) & 255) << 32) | ((((long) bArr[i + 5]) & 255) << 40) | ((((long) bArr[i + 6]) & 255) << 48) | ((((long) bArr[i + 7]) & 255) << 56);
+    }
+
+    public final int E() {
+        return G();
+    }
+
+    public final int F() {
+        return G();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0066, code lost:
+    
+        if (r3[r2] < 0) goto L32;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public final int G() {
+        /*
+            r6 = this;
+            int r0 = r6.i
+            int r1 = r6.h
+            if (r1 == r0) goto L68
+            int r2 = r0 + 1
+            byte[] r3 = r6.f
+            r4 = r3[r0]
+            if (r4 < 0) goto L11
+            r6.i = r2
+            return r4
+        L11:
+            int r1 = r1 - r2
+            r5 = 9
+            if (r1 < r5) goto L68
+            int r1 = r0 + 2
+            r2 = r3[r2]
+            int r2 = r2 << 7
+            r4 = r4 ^ r2
+            if (r4 >= 0) goto L22
+            r4 = r4 ^ (-128(0xffffffffffffff80, float:NaN))
+            goto L6e
+        L22:
+            int r2 = r0 + 3
+            r1 = r3[r1]
+            int r1 = r1 << 14
+            r4 = r4 ^ r1
+            if (r4 < 0) goto L2f
+            r4 = r4 ^ 16256(0x3f80, float:2.278E-41)
+        L2d:
+            r1 = r2
+            goto L6e
+        L2f:
+            int r1 = r0 + 4
+            r2 = r3[r2]
+            int r2 = r2 << 21
+            r4 = r4 ^ r2
+            if (r4 >= 0) goto L3d
+            r0 = -2080896(0xffffffffffe03f80, float:NaN)
+            r4 = r4 ^ r0
+            goto L6e
+        L3d:
+            int r2 = r0 + 5
+            r1 = r3[r1]
+            int r5 = r1 << 28
+            r4 = r4 ^ r5
+            r5 = 266354560(0xfe03f80, float:2.2112565E-29)
+            r4 = r4 ^ r5
+            if (r1 >= 0) goto L2d
+            int r1 = r0 + 6
+            r2 = r3[r2]
+            if (r2 >= 0) goto L6e
+            int r2 = r0 + 7
+            r1 = r3[r1]
+            if (r1 >= 0) goto L2d
+            int r1 = r0 + 8
+            r2 = r3[r2]
+            if (r2 >= 0) goto L6e
+            int r2 = r0 + 9
+            r1 = r3[r1]
+            if (r1 >= 0) goto L2d
+            int r1 = r0 + 10
+            r0 = r3[r2]
+            if (r0 >= 0) goto L6e
+        L68:
+            long r0 = r6.I()
+            int r6 = (int) r0
+            return r6
+        L6e:
+            r6.i = r1
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gr1.G():int");
+    }
+
+    public final long H() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        int i2 = this.i;
+        int i3 = this.h;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.f;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.i = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 >= 0) {
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 < 0) {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            long j5 = ((long) i9) ^ (((long) bArr[i5]) << 28);
+                            if (j5 >= 0) {
+                                j2 = 266354560;
+                            } else {
+                                i5 = i2 + 6;
+                                long j6 = j5 ^ (((long) bArr[i7]) << 35);
+                                if (j6 < 0) {
+                                    j = -34093383808L;
+                                } else {
+                                    i7 = i2 + 7;
+                                    j5 = j6 ^ (((long) bArr[i5]) << 42);
+                                    if (j5 >= 0) {
+                                        j2 = 4363953127296L;
+                                    } else {
+                                        i5 = i2 + 8;
+                                        j6 = j5 ^ (((long) bArr[i7]) << 49);
+                                        if (j6 < 0) {
+                                            j = -558586000294016L;
+                                        } else {
+                                            i7 = i2 + 9;
+                                            j5 = j6 ^ (((long) bArr[i5]) << 56);
+                                            if (j5 >= 0) {
+                                                j2 = 71499008037633920L;
+                                            } else {
+                                                i5 = i2 + 10;
+                                                j6 = j5 ^ (((long) bArr[i7]) << 63);
+                                                if (j6 >= 0) {
+                                                    j = -9151873028817141888L;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                j3 = j ^ j6;
+                            }
+                            j4 = j2 ^ j5;
+                        }
+                        this.i = i5;
+                        return j3;
+                    }
+                    j4 = i8 ^ 16256;
+                    i5 = i7;
+                    j3 = j4;
+                    this.i = i5;
+                    return j3;
+                }
+                i = i6 ^ (-128);
+                j3 = i;
+                this.i = i5;
+                return j3;
+            }
+        }
+        return I();
+    }
+
+    public final long I() throws ll5 {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            int i2 = this.i;
+            if (i2 == this.h) {
+                throw ll5.g();
+            }
+            this.i = i2 + 1;
+            byte b = this.f[i2];
+            j |= ((long) (b & 127)) << i;
+            if ((b & 128) == 0) {
+                return j;
+            }
+        }
+        throw ll5.d();
+    }
+
+    public final void J(int i) throws ll5 {
+        if (i < 0) {
+            throw ll5.e();
+        }
+        int i2 = this.h;
+        int i3 = this.i;
+        if (i > i2 - i3) {
+            throw ll5.g();
+        }
+        this.i = i3 + i;
+    }
+
+    @Override // defpackage.mr1
+    public final void a(int i) throws ll5 {
+        if (this.k != i) {
+            throw new ll5("Protocol message end-group tag did not match expected tag.");
+        }
+    }
+
+    @Override // defpackage.mr1
+    public final int d() {
+        return this.i - this.j;
+    }
+
+    @Override // defpackage.mr1
+    public final boolean e() {
+        return this.i == this.h;
+    }
+
+    @Override // defpackage.mr1
+    public final void g(int i) {
+        this.l = i;
+        int i2 = this.g;
+        if (i <= i2) {
+            this.h = i;
+        } else {
+            this.h = i2;
+        }
+    }
+
+    @Override // defpackage.mr1
+    public final int h(int i) {
+        if (i < 0) {
+            throw ll5.e();
+        }
+        int i2 = this.i;
+        int i3 = i2 + i;
+        if (i3 < 0) {
+            i3 = Integer.MAX_VALUE;
+            if (i > Integer.MAX_VALUE - (i2 - this.j)) {
+                throw new ll5("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit. If reading multiple messages, consider resetting the counter between each message using CodedInputStream.resetSizeCounter().");
+            }
+        }
+        int i4 = this.l;
+        if (i3 > i4) {
+            throw ll5.g();
+        }
+        this.l = i3;
+        int i5 = this.g;
+        if (i3 <= i5) {
+            this.h = i3;
+            return i4;
+        }
+        this.h = i5;
+        return i4;
+    }
+
+    @Override // defpackage.mr1
+    public final boolean i() {
+        return H() != 0;
+    }
+
+    @Override // defpackage.mr1
+    public final a51 j() throws ll5 {
+        byte[] bArrCopyOfRange;
+        int iF = F();
+        byte[] bArr = this.f;
+        if (iF > 0) {
+            int i = this.h;
+            int i2 = this.i;
+            if (iF <= i - i2) {
+                a51 a51VarN = f51.n(bArr, i2, iF);
+                this.i += iF;
+                return a51VarN;
+            }
+        }
+        if (iF == 0) {
+            return f51.b;
+        }
+        if (iF > 0) {
+            int i3 = this.h;
+            int i4 = this.i;
+            if (iF > i3 - i4) {
+                throw ll5.g();
+            }
+            int i5 = iF + i4;
+            this.i = i5;
+            bArrCopyOfRange = Arrays.copyOfRange(bArr, i4, i5);
+        } else {
+            if (iF != 0) {
+                throw ll5.e();
+            }
+            bArrCopyOfRange = ki5.a;
+        }
+        a51 a51Var = f51.b;
+        return bArrCopyOfRange.length == 0 ? f51.b : new a51(bArrCopyOfRange);
+    }
+
+    @Override // defpackage.mr1
+    public final double k() {
+        return Double.longBitsToDouble(D());
+    }
+
+    @Override // defpackage.mr1
+    public final int l() {
+        return E();
+    }
+
+    @Override // defpackage.mr1
+    public final int m() {
+        return C();
+    }
+
+    @Override // defpackage.mr1
+    public final long n() {
+        return D();
+    }
+
+    @Override // defpackage.mr1
+    public final float o() {
+        return Float.intBitsToFloat(C());
+    }
+
+    @Override // defpackage.mr1
+    public final int p() {
+        return E();
+    }
+
+    @Override // defpackage.mr1
+    public final long q() {
+        return H();
+    }
+
+    @Override // defpackage.mr1
+    public final int r() {
+        return C();
+    }
+
+    @Override // defpackage.mr1
+    public final long s() {
+        return D();
+    }
+
+    @Override // defpackage.mr1
+    public final int t() {
+        return mr1.b(F());
+    }
+
+    @Override // defpackage.mr1
+    public final long u() {
+        return mr1.c(H());
+    }
+
+    @Override // defpackage.mr1
+    public final String v() throws ll5 {
+        int iF = F();
+        if (iF > 0) {
+            int i = this.h;
+            int i2 = this.i;
+            if (iF <= i - i2) {
+                String str = new String(this.f, i2, iF, StandardCharsets.UTF_8);
+                this.i += iF;
+                return str;
+            }
+        }
+        if (iF == 0) {
+            return "";
+        }
+        if (iF < 0) {
+            throw ll5.e();
+        }
+        throw ll5.g();
+    }
+
+    @Override // defpackage.mr1
+    public final String w() throws ll5 {
+        int iF = F();
+        String strL = "";
+        if (iF > 0) {
+            int i = this.h;
+            int i2 = this.i;
+            if (iF <= i - i2) {
+                if (iF == 0) {
+                    c87 c87Var = wcc.a;
+                } else {
+                    strL = wcc.a.l(this.f, i2, iF);
+                }
+                this.i += iF;
+                return strL;
+            }
+        }
+        if (iF == 0) {
+            return "";
+        }
+        if (iF <= 0) {
+            throw ll5.e();
+        }
+        throw ll5.g();
+    }
+
+    @Override // defpackage.mr1
+    public final int x() throws ll5 {
+        if (e()) {
+            this.k = 0;
+            return 0;
+        }
+        int iF = F();
+        this.k = iF;
+        if ((iF >>> 3) != 0) {
+            return iF;
+        }
+        throw ll5.a();
+    }
+
+    @Override // defpackage.mr1
+    public final int y() {
+        return F();
+    }
+
+    @Override // defpackage.mr1
+    public final long z() {
+        return H();
+    }
+}

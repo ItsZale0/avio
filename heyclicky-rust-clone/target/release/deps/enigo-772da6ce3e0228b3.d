@@ -1,0 +1,11 @@
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\release\deps\enigo-772da6ce3e0228b3.d: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\agent.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\mod.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\win_impl.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\keycodes.rs
+
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\release\deps\libenigo-772da6ce3e0228b3.rlib: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\agent.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\mod.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\win_impl.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\keycodes.rs
+
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\release\deps\libenigo-772da6ce3e0228b3.rmeta: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\agent.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\mod.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\win_impl.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\keycodes.rs
+
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\lib.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\agent.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\mod.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\win\win_impl.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\enigo-0.2.1\src\keycodes.rs:

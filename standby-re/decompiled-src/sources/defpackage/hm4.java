@@ -1,0 +1,37 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class hm4 implements ni4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ am4 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ xh4 d;
+
+    public /* synthetic */ hm4(am4 am4Var, boolean z, xh4 xh4Var, int i, byte b) {
+        this.a = b;
+        this.b = am4Var;
+        this.c = z;
+        this.d = xh4Var;
+    }
+
+    @Override // defpackage.ni4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        xh4 xh4Var = this.d;
+        boolean z = this.c;
+        am4 am4Var = this.b;
+        q12 q12Var = (q12) obj;
+        ((Integer) obj2).getClass();
+        switch (b) {
+            case 0:
+                qm4.a(am4Var, z, xh4Var, q12Var, lv2.p0(1));
+                break;
+            default:
+                qm4.c(am4Var, z, xh4Var, q12Var, lv2.p0(1));
+                break;
+        }
+        return u8cVar;
+    }
+}

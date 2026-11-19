@@ -1,0 +1,26 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class zb9 implements bc9 {
+    public final boolean a;
+
+    public zb9(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof zb9) && this.a == ((zb9) obj).a;
+    }
+
+    public final int hashCode() {
+        return Boolean.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return wn7.o("OnToggleShadow(enabled=", ")", this.a);
+    }
+}

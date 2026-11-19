@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#141417" />
+  <meta name="description" content="AVIO: il modo piÃ¹ economico per muoversi. Passaggi in auto, bus, treni e voli su fonti reali." />
+  <title>AVIO</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Leaflet prima dei nostri fogli: cosi' le regole dell'app vincono a parita' di specificita'. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="tokens.css?v=__BUILD__" />
+  <link rel="stylesheet" href="styles.css?v=__BUILD__" />
+</head>
+<body>
+  <!-- Barra a icone: marchio, ricerche, avvisi, offerte, impostazioni. -->
+  <nav class="rail" aria-label="Strumenti">
+    <div class="rail-brand" title="AVIO" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <circle cx="5" cy="19" r="2.4" fill="currentColor" />
+        <circle cx="19" cy="5" r="2.4" fill="currentColor" />
+        <path d="M7 17.4C10.5 14.6 12.8 11.6 16.8 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="rail-group">
+      <button class="rail-btn" id="btnNew" title="Nuova ricerca" aria-label="Nuova ricerca">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span class="rail-label">Nuova</span>
+      </button>
+      <button class="rail-btn" id="btnAlerts" title="Avvisi" aria-label="Avvisi">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9a6 6 0 0 1 12 0c0 4.5 1.8 5.8 1.8 5.8H4.2S6 13.5 6 9z" />
+          <path d="M10 18.5a2.2 2.2 0 0 0 4 0" />
+        </svg>
+        <span class="rail-label">Avvisi</span>
+        <span class="badge hidden" id="alertBadge">0</span>
+      </button>
+      <button class="rail-btn" id="btnPromos" title="Offerte e codici sconto" aria-label="Offerte e codici sconto">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.4 3.5H19.5V10.6L11 19.1 4.2 12.3 12.4 3.5z" />
+          <circle cx="16" cy="7" r="1.3" />
+        </svg>
+        <span class="rail-label">Offerte</span>
+      </button>
+      <button class="rail-btn" id="btnSettings" title="Impostazioni" aria-label="Impostazioni">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 8h9M17.5 8H20M4 16h3.5M12 16h8" />
+          <circle cx="15" cy="8" r="2.2" />
+          <circle cx="9.5" cy="16" r="2.2" />
+        </svg>
+        <span class="rail-label">Impostazioni</span>
+      </button>
+    </div>
+    <div class="rail-group rail-foot">
+      <button class="rail-btn hidden" id="btnInstall" title="Installa l'app" aria-label="Installa l'app">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" />
+          <path d="M5 19.5h14" />
+        </svg>
+        <span class="rail-label">Installa</span>
+      </button>
+      <button class="rail-btn" id="btnLogout" title="Esci" aria-label="Esci">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 4.5H5.5v15H13" />
+          <path d="M10.5 12h8M15.5 9l3 3-3 3" />
+        </svg>
+        <span class="rail-label">Esci</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span class="side-title">AVIO</span>
+        <span class="side-label">Ricerche <span class="count" id="watchCount">0</span></span>
+      </div>
+      <div class="watch-list" id="watchList"></div>
+      <div class="sidebar-foot">
+        <div class="agent-pill" id="agentStatus" title="Stato dell'agente">
+          <span class="dot"></span><span id="agentText">connessioneâ€¦</span>
+        </div>
+        <div class="ai-pill" id="aiStatus" title="Agente artificiale">
+          <span class="dot"></span><span id="aiText">AIâ€¦</span>
+        </div>
+        <span class="hint">L'agente controlla ogni ora le fonti attive e ti avvisa solo quando trova qualcosa di nuovo.</span>
+      </div>
+    </aside>
+
+    <section class="content">
+      <!-- Avvisi sul telefono: resta finche' le push non sono attive su questo
+           dispositivo e almeno una ricerca non le usa. -->
+      <div class="push-banner hidden" id="pushBanner" role="status" aria-live="polite">
+        <div class="push-banner-copy">
+          <strong id="pushBannerTitle">Avvisi sul telefono</strong>
+          <small class="hint" id="pushBannerText"></small>
+        </div>
+        <div class="push-banner-actions">
+          <button type="button" class="btn primary" id="btnPushBannerAction">Attiva notifiche</button>
+          <button type="button" class="btn ghost" id="btnPushBannerClose">Non ora</button>
+        </div>
+      </div>
+
+      <div class="empty" id="emptyState">
+        <h2>Nessuna ricerca ancora</h2>
+        <p>Dimmi da dove parti, dove devi arrivare e entro quando. Ci pensa l'agente a cercare ogni ora sulle fonti che scegli.</p>
+        <button class="btn primary big" id="btnEmptyNew">Crea la prima ricerca</button>
+      </div>
+
+      <div id="detail" class="detail hidden">
+        <div class="detail-head">
+          <div class="detail-title">
+            <div class="route-line">
+              <h1 id="watchTitle">â€”</h1>
+              <span class="pill" id="watchState">attiva</span>
+            </div>
+            <p class="muted" id="watchSub">â€”</p>
+          </div>
+          <div class="detail-actions">
+            <button class="btn primary" id="btnRunNow">Cerca ora</button>
+            <div class="action-icons">
+              <button class="icon-btn" id="btnToggleWatch" type="button" aria-label="Metti in pausa" title="Metti in pausa"></button>
+              <button class="icon-btn" id="btnEditWatch" type="button" aria-label="Modifica la ricerca" title="Modifica la ricerca">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 2.3l2.5 2.5L6 12.5 2.8 13.2l.7-3.2z" /></svg>
+              </button>
+              <button class="icon-btn danger" id="btnDeleteWatch" type="button" aria-label="Elimina la ricerca" title="Elimina la ricerca">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8h5.6l.7-8" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat" id="statBestCell"><span class="stat-label">Miglior prezzo</span><strong id="statBest">â€”</strong><small id="statBestNote">&nbsp;</small></div>
+          <div class="stat"><span class="stat-label">Offerte trovate</span><strong id="statCount">â€”</strong><small id="statCountNote">&nbsp;</small></div>
+          <div class="stat"><span class="stat-label">Ultimo controllo</span><strong id="statLastRun">â€”</strong><small id="statLastRunNote">&nbsp;</small></div>
+          <div class="stat"><span class="stat-label">Prossimo controllo</span><strong id="statNextRun">â€”</strong><small id="statNextRunNote">&nbsp;</small></div>
+        </div>
+
+        <div class="plan-card hidden" id="planCard"></div>
+        <div class="noplan-card hidden" id="noPlanCard"></div>
+        <div class="questions-card hidden" id="questionsCard"></div>
+
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="best">Migliori</button>
+          <button class="tab" data-tab="all">Tutte <span class="tabcount" id="countAll"></span></button>
+          <button class="tab" data-tab="map">Mappa</button>
+          <button class="tab" data-tab="nearby">Carsharing e vicino</button>
+          <button class="tab" data-tab="links">Link utili</button>
+          <button class="tab" data-tab="runs">Cronologia</button>
+        </div>
+
+        <div class="tab-panel" id="tabPanel">
+          <div class="loading" role="status" aria-label="Caricamento">
+            <span class="skel w60"></span>
+            <span class="skel w85"></span>
+            <span class="skel w45"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODALE RICERCA ===================== -->
+  <div class="modal-backdrop hidden" id="watchModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="watchModalTitle">Nuova ricerca</h3>
+        <button class="btn icon ghost" data-close="watchModal" aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <form id="watchForm" class="modal-body">
+        <div class="ai-box">
+          <label for="fAiText">Descrivi il viaggio a parole (facoltativo)</label>
+          <textarea id="fAiText" rows="2" placeholder="Es. Da Thiene a Trento, devo arrivare entro domani alle 11, budget 20â‚¬, ho una valigia"></textarea>
+          <div class="ai-box-actions">
+            <button type="button" class="btn primary small" id="btnAiFill">Compila con l'AI</button>
+            <small class="field-hint" id="aiFillHint"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fName">Nome (facoltativo)</label>
+          <input id="fName" name="name" placeholder="Es. Weekend a Roma" maxlength="120" />
+        </div>
+
+        <div class="field">
+          <label for="fGroup">Cartella</label>
+          <select id="fGroup" name="group_id">
+            <option value="">â€” nessuna â€”</option>
+          </select>
+          <input id="fGroupNew" class="hidden" type="text" maxlength="80" placeholder="Nome della cartella" />
+          <small class="field-hint">Le ricerche si raggruppano per viaggio o per contesto.</small>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fFrom">Da <span class="req">*</span></label>
+            <div class="input-row">
+              <input id="fFrom" name="from_place" required placeholder="Milano" />
+              <button type="button" class="btn ghost tiny" data-geo="fFrom" title="Usa la mia posizione" aria-label="Usa la mia posizione"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s6-5.3 6-9.5a6 6 0 1 0-12 0C6 15.7 12 21 12 21z" /><circle cx="12" cy="11" r="2" /></svg></button>
+            </div>
+            <small class="field-hint" id="geoFrom"></small>
+          </div>
+          <div class="field">
+            <label for="fTo">A <span class="req">*</span></label>
+            <div class="input-row">
+              <input id="fTo" name="to_place" required placeholder="Roma" />
+              <button type="button" class="btn ghost tiny" data-geo="fTo" title="Usa la mia posizione" aria-label="Usa la mia posizione"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s6-5.3 6-9.5a6 6 0 1 0-12 0C6 15.7 12 21 12 21z" /><circle cx="12" cy="11" r="2" /></svg></button>
+            </div>
+            <small class="field-hint" id="geoTo"></small>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fDepart">Partenza non prima di</label>
+            <input id="fDepart" name="depart_after" type="datetime-local" />
+          </div>
+          <div class="field">
+            <label for="fArrive">Arrivo entro <span class="req">*</span></label>
+            <input id="fArrive" name="arrive_by" type="datetime-local" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="fPrice">Budget max (â‚¬)</label>
+            <input id="fPrice" name="max_price" type="number" min="0" step="0.5" placeholder="es. 30" />
+          </div>
+          <div class="field">
+            <label for="fPassengers">Passeggeri</label>
+            <input id="fPassengers" name="passengers" type="number" min="1" max="8" value="1" />
+          </div>
+          <div class="field">
+            <label for="fRadius">Raggio ritrovo (km)</label>
+            <input id="fRadius" name="radius_km" type="number" min="0.5" max="100" step="0.5" value="5" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fFromPoint">Punto di partenza (opzionale)</label>
+            <input id="fFromPoint" name="from_point" type="text" maxlength="160"
+                   placeholder="es. Stazione di Thiene" />
+            <small class="field-hint">Dove vuoi essere preso: l'app calcola i minuti a piedi.</small>
+          </div>
+          <div class="field">
+            <label for="fToPoint">Punto di arrivo (opzionale)</label>
+            <input id="fToPoint" name="to_point" type="text" maxlength="160"
+                   placeholder="es. Piazza Duomo, Trento" />
+            <small class="field-hint">Dove devi arrivare davvero, non solo la cittÃ .</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Fonti da interrogare</label>
+          <div class="chips" id="sourcesBox"></div>
+          <small class="field-hint">Le fonti senza API vengono aperte come link di ricerca pronti.</small>
+        </div>
+
+        <div class="field">
+          <label>Abbonamenti in corso</label>
+          <div class="chips" id="passesBox"></div>
+          <small class="field-hint">Se la tratta e' coperta, il biglietto non lo paghi: l'agente lo tiene conto nel piano.</small>
+        </div>
+
+        <div class="field">
+          <label>Avvisami su</label>
+          <div class="chips" id="notifyBox">
+            <label class="chip"><input type="checkbox" name="notify" value="web" checked /> Dashboard</label>
+            <label class="chip"><input type="checkbox" name="notify" value="telegram" /> Telegram</label>
+            <label class="chip"><input type="checkbox" name="notify" value="push" /> Push (telefono)</label>
+            <label class="chip"><input type="checkbox" name="notify" value="desktop" /> Notifica desktop</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fInterval">Ogni quanto cercare</label>
+          <select id="fInterval" name="interval_min">
+            <option value="15">15 minuti</option>
+            <option value="30">30 minuti</option>
+            <option value="60" selected>Ogni ora</option>
+            <option value="120">Ogni 2 ore</option>
+            <option value="180">Ogni 3 ore</option>
+            <option value="360">Ogni 6 ore</option>
+          </select>
+        </div>
+
+        <div class="form-error hidden" id="watchError"></div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="watchModal">Annulla</button>
+          <button type="submit" class="btn primary" id="btnSaveWatch">Avvia ricerca</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODALE IMPOSTAZIONI ===================== -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Impostazioni</h3>
+        <button class="btn icon ghost" data-close="settingsModal" aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div class="tabs" id="settingsTabs">
+          <button type="button" class="tab active" data-tab="accesso">Accesso</button>
+          <button type="button" class="tab" data-tab="viaggi">Viaggi</button>
+          <button type="button" class="tab" data-tab="avvisi">Avvisi</button>
+          <button type="button" class="tab" data-tab="intelligenza">Intelligenza</button>
+        </div>
+
+        <!-- ============ ACCESSO ============ -->
+        <div class="tab-pane active" data-pane="accesso">
+          <div class="section-title">Accesso con un tocco</div>
+          <small class="field-hint" id="keyInfo">â€”</small>
+          <div class="field inline-field">
+            <button type="button" class="btn ghost" id="btnNewKey">Genera chiave</button>
+            <button type="button" class="btn ghost" id="btnDelKey">Togli chiave</button>
+          </div>
+          <div class="field hidden" id="keyBox">
+            <label for="keyValue">La chiave (si vede solo adesso)</label>
+            <input id="keyValue" readonly />
+            <small class="field-hint">Mettila nell'URL: <code>indirizzo/?key=...</code></small>
+          </div>
+
+          <details class="adv-box">
+            <summary>Password d'accesso (uso avanzato)</summary>
+            <small class="field-hint" id="accessInfo">â€”</small>
+            <div class="field">
+              <input id="sAccessPassword" type="password" autocomplete="new-password"
+                     placeholder="almeno 8 caratteri" />
+            </div>
+            <div class="field inline-field">
+              <button type="button" class="btn ghost" id="btnSetAccess">Imposta password</button>
+              <button type="button" class="btn ghost" id="btnClearAccess">Togli password</button>
+            </div>
+            <small class="field-hint" id="accessResult"></small>
+          </details>
+        </div>
+
+        <!-- ============ VIAGGI ============ -->
+        <div class="tab-pane" data-pane="viaggi">
+          <div class="section-title">I tuoi abbonamenti</div>
+          <div class="field">
+            <div id="globalPassesBox"></div>
+            <small class="field-hint">
+              Valgono per tutte le ricerche. Se la tratta Ã¨ coperta, il
+              biglietto non lo paghi (o lo paghi solo in parte: gli abbonamenti
+              regionali coprono la parte di viaggio nella loro area).
+            </small>
+          </div>
+
+          <div class="section-title">Agevolazioni Trenitalia</div>
+          <div class="field">
+            <label for="sXgo">Programma X-GO</label>
+            <select id="sXgo" name="xgo">
+              <option value="">Nessuna agevolazione</option>
+              <option value="giovane">X-GO Young (meno di 30 anni) â€” -20% sui Regionali</option>
+              <option value="senior">X-GO Senior (60 anni o piu') â€” -20% sui Regionali</option>
+            </select>
+            <small class="field-hint">
+              Lo sconto vale solo sui treni regionali selezionati dalla promozione,
+              non in Campania, Abruzzo, Sardegna, Puglia, Trento e Bolzano, e fino
+              al 30 novembre 2026.
+            </small>
+          </div>
+
+          <div class="section-title">Orari GTFS (treni e bus)</div>
+          <div class="field inline-field">
+            <label class="chip"><input type="checkbox" id="sGtfsEnabled" checked /> Orari GTFS attivi</label>
+            <button type="button" class="btn ghost" id="btnGtfsUpdate">Aggiorna orari</button>
+          </div>
+          <small class="field-hint" id="gtfsStatus">â€”</small>
+          <div class="gtfs-feeds" id="gtfsFeeds"></div>
+
+          <div class="section-title">Fonti dati</div>
+          <small class="field-hint">
+            I prezzi dei treni vengono dalle API di Trenitalia, quelli dei bus
+            e dei passaggi da Itabus, FlixBus, Omio e BlaBlaCar. BlaBlaCar non
+            ha un'API pubblica: la ricerca viene letta dal sito con un browser,
+            quindi i prezzi sono quelli veri del momento.
+          </small>
+        </div>
+
+        <!-- ============ AVVISI ============ -->
+        <div class="tab-pane" data-pane="avvisi">
+          <div class="section-title">Telegram</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sTelegramToken">Bot token</label>
+              <input id="sTelegramToken" name="telegram_token" type="password" placeholder="123456:ABCâ€¦" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="sTelegramChat">Chat ID</label>
+              <input id="sTelegramChat" name="telegram_chat_id" placeholder="es. 123456789" />
+            </div>
+          </div>
+          <button type="button" class="btn ghost" id="btnTestTelegram">Invia messaggio di prova</button>
+          <small class="field-hint" id="telegramTestResult"></small>
+          <div class="field inline-field">
+            <button type="button" class="btn ghost" id="btnTelegramLink">Collega la mia chat</button>
+            <input id="telegramLinkCode" placeholder="codice" />
+            <button type="button" class="btn ghost" id="btnTelegramConfirm">Collega</button>
+          </div>
+          <small class="field-hint" id="telegramLinkResult"></small>
+
+          <div class="section-title">Chat e gruppi Telegram</div>
+          <small class="field-hint" id="telegramChatsInfo">â€”</small>
+          <div id="telegramChatsList"></div>
+          <div class="field inline-field hidden" id="telegramAddBotBox">
+            <a class="btn ghost" id="telegramAddBot" href="#" target="_blank" rel="noopener">Aggiungimi a un gruppo</a>
+            <small class="field-hint">Aggiungi il bot al gruppo: si registra da solo e ti scrive li'.</small>
+          </div>
+
+          <div class="section-title">Notifiche push (telefono)</div>
+          <small class="field-hint" id="pushStatus">â€”</small>
+          <div class="field inline-field">
+            <button type="button" class="btn ghost" id="btnPushEnable">Attiva su questo dispositivo</button>
+            <button type="button" class="btn ghost" id="btnPushDisable">Disattiva su questo dispositivo</button>
+            <button type="button" class="btn ghost" id="btnPushWatches">Aggiungi alle ricerche</button>
+            <button type="button" class="btn ghost" id="btnPushTest">Invia prova</button>
+          </div>
+          <small class="field-hint">Su Android funziona da Chrome o dall'app installata: se apri AVIO dal browser di Telegram o Instagram le notifiche non si attivano. Su iPhone/iPad servono l'app aggiunta alla schermata Home e iOS 16.4 o successivo.</small>
+
+          <div class="section-title">Agente</div>
+          <div class="grid-2">
+            <div class="field"><label for="sQuietFrom">Silenzio dalle</label><input id="sQuietFrom" name="quiet_from" type="time" /></div>
+            <div class="field"><label for="sQuietTo">Silenzio fino alle</label><input id="sQuietTo" name="quiet_to" type="time" /></div>
+          </div>
+          <div class="field">
+            <label class="chip"><input type="checkbox" id="sNotifyEnabled" checked /> Avvisi attivi (tutti i canali)</label>
+          </div>
+        </div>
+
+        <!-- ============ INTELLIGENZA ============ -->
+        <div class="tab-pane" data-pane="intelligenza">
+          <div class="section-title">Agente (API privata)</div>
+          <div class="field">
+            <label for="sAiBaseUrl">Endpoint AI privato (OpenAI-compatible)</label>
+            <input id="sAiBaseUrl" name="private_ai_base_url" type="text" autocomplete="off" placeholder="http://localhost:11434/v1" />
+          </div>
+          <div class="field">
+            <label for="sAiApiKey">Chiave API privata (opzionale)</label>
+            <input id="sAiApiKey" name="private_ai_api_key" type="password" autocomplete="off" />
+            <small class="field-hint">Senza endpoint restano attivi ricerca, avvisi e piani automatici (motore a punteggi), ma niente spiegazioni né domande intelligenti.</small>
+          </div>
+          <div class="section-title">Voli (API privata)</div>
+          <div class="field">
+            <label for="sFlightsApiUrl">Endpoint voli privato</label>
+            <input id="sFlightsApiUrl" name="private_flights_api_url" type="text" autocomplete="off" placeholder="https://voli.interna.example/search" />
+          </div>
+          <div class="field">
+            <label for="sFlightsApiKey">Chiave API voli (opzionale)</label>
+            <input id="sFlightsApiKey" name="private_flights_api_key" type="password" autocomplete="off" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sAiSmart">Modello ragionamento</label>
+              <select id="sAiSmart" name="ai_model_smart">
+                <option value="">â€” carica i modelli â€”</option>
+              </select>
+              <small class="field-hint">Sceglie il piano e scrive la spiegazione.</small>
+            </div>
+            <div class="field">
+              <label for="sAiFast">Modello veloce</label>
+              <select id="sAiFast" name="ai_model_fast">
+                <option value="">â€” carica i modelli â€”</option>
+              </select>
+              <small class="field-hint">Interpreta le richieste e le risposte.</small>
+            </div>
+          </div>
+          <div class="field inline-field">
+            <label class="chip"><input type="checkbox" id="sAiEnabled" checked /> Agente attivo</label>
+            <button type="button" class="btn ghost" id="btnTestAi">Prova AI</button>
+            <button type="button" class="btn ghost" id="btnAiModels">Aggiorna elenco modelli</button>
+          </div>
+          <small class="field-hint" id="aiTestResult"></small>
+        </div>
+
+        <div class="form-error hidden" id="settingsError"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="settingsModal">Annulla</button>
+          <button type="submit" class="btn primary">Salva impostazioni</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODALE OFFERTE & SCONTI ===================== -->
+  <div class="modal-backdrop hidden" id="promosModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Offerte &amp; codici sconto</h3>
+        <div>
+          <button class="btn ghost tiny" id="btnRefreshPromos">Aggiorna</button>
+          <button class="btn icon ghost" data-close="promosModal" aria-label="Chiudi">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="promosBody">
+        <div class="loading">Carico le offerteâ€¦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DRAWER AVVISI ===================== -->
+  <div class="drawer-backdrop hidden" id="alertsDrawer">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h3>Avvisi</h3>
+        <div>
+          <button class="btn ghost tiny" id="btnReadAll">Segna letti</button>
+          <button class="btn icon ghost" data-close="alertsDrawer" aria-label="Chiudi">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-body" id="alertsList"></div>
+    </aside>
+  </div>
+
+  <!-- ===================== CONFERMA AZIONE ===================== -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Conferma</h3>
+        <button class="btn icon ghost" data-close="confirmModal" aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="confirmText">â€”</p>
+        <div class="field" id="confirmTypeField">
+          <label for="confirmType">Scrivi la tratta per confermare</label>
+          <input type="text" id="confirmType" autocomplete="off" spellcheck="false" />
+          <small class="field-hint" id="confirmTypeHint">La cancellazione non si puÃ² annullare.</small>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="confirmModal">Annulla</button>
+          <button type="button" class="btn danger" id="confirmOk" disabled>Conferma</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ===================== ACCESSO / REGISTRAZIONE ===================== -->
+  <div class="auth-screen hidden" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+            <circle cx="5" cy="19" r="2.4" fill="currentColor" />
+            <circle cx="19" cy="5" r="2.4" fill="currentColor" />
+            <path d="M7 17.4C10.5 14.6 12.8 11.6 16.8 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div>
+          <h1>AVIO</h1>
+          <p>passaggi, bus, treni e voli Â· Italia</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label for="aLoginPass">Password</label>
+          <input id="aLoginPass" type="password" autocomplete="current-password"
+                 placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" autofocus required />
+        </div>
+        <button class="btn primary big" type="submit" id="btnLogin">Entra</button>
+        <small class="field-hint" id="loginHint"></small>
+        <small class="field-hint" id="loginApiHint"></small>
+      </form>
+    </div>
+  </div>
+
+  <button class="chat-fab" id="chatFab" type="button" title="Chiedi all'agente" aria-label="Chiedi all'agente">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15v10h-8.5L7 19v-3.5H4.5z" /></svg>
+    <span>Chiedi</span>
+  </button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js?v=__BUILD__"></script>
+</body>
+</html>

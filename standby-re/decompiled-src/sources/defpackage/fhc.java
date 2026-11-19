@@ -1,0 +1,7 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class fhc {
+    public static final x2 a = ig2.F(new dhc("Best of lofi hip hop", "n61ULEU7CO0", 13.0f, "Lofi Girl", 16), new dhc("Severance – Music To Refine To", "JRnDYB28bL8", 340.0f, "Apple TV", 16), new chc("Lofi 24/7", "Jamz", "https://fastcast4u.com/"), new dhc("Lofi - Brazilian songs", "ZhstyJSNKME", 0.0f, "bonzago", 20), new dhc("Stunning AstroLapse Scenes", "B5unCXpegAw", 0.0f, "Nature Relaxation Films", 20), new dhc("Dark Classical Academia", "D9km3yXmR8k", 0.0f, "StudyMD", 20), new dhc("Jellyfish Aquarium", "gdJjc6l6iII", 4.0f, "Cat Trumpet", 16), new dhc("ISS Live Streaming", "KG6SL6Mf7ak", 0.0f, "NASA", 20), new dhc("Ocean (No Music)", "AMNyQds2ABQ", 0.0f, "Naturaleza Viva", 20), new dhc("Raining in Osaka", "Cl3OVsp5pvc", 0.0f, "Chill Cities Vibes", 20), new dhc("Burn Water Music Mix", "7z_im0Aqwqw", 0.0f, "ColdFusion", 20), new bhc(kx8.a, "White Noise", lv2.k(4293388782L), false), new bhc(kx8.b, "Pink Noise", lv2.k(4294930344L), true), new bhc(kx8.c, "Brown Noise", lv2.k(4292905532L), true), new bhc(kx8.d, "Rain", lv2.k(4285511935L), false), new bhc(kx8.e, "Ocean Waves", lv2.k(4281651392L), true), new bhc(kx8.f, "Fireplace", lv2.k(4294933061L), true), new bhc(kx8.H, "Wind", lv2.k(4289119370L), true), new bhc(kx8.I, "Stream", lv2.k(4285522868L), true));
+}

@@ -1,0 +1,8 @@
+package com.google.android.gms.dynamite.descriptors.com.google.android.gms.ads.dynamite;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes.dex */
+public class ModuleDescriptor {
+    public static final String MODULE_ID = "com.google.android.gms.ads.dynamite";
+    public static final int MODULE_VERSION = 263305000;
+}

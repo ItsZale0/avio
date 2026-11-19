@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero hero-compact">
+  <div>
+    <h1>Importa offerta</h1>
+    <p class="lede">
+      Incolla un URL, compila i campi che conosci, oppure carica un'email di alert.
+      L'app non apre LinkedIn o Indeed e non aggira login o CAPTCHA.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-ghost" href="/lavoro">Torna alle offerte</a>
+  </div>
+</section>
+
+{% if error %}
+<div class="flash flash-errore" role="alert">{{ error }}</div>
+{% endif %}
+
+<div class="two-col">
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Importa da URL</h2>
+        <p class="muted">Utile per LinkedIn, Indeed o il sito di una struttura.</p>
+      </div>
+    </div>
+    <form method="post" action="/lavoro/importa" class="stack-form">
+      <div class="field">
+        <label for="url">URL originale *</label>
+        <input type="url" id="url" name="url" required placeholder="https://…"
+               value="{{ form_values.get('url', '') if form_values else '' }}">
+      </div>
+      <div class="field">
+        <label for="title">Titolo / ruolo</label>
+        <input type="text" id="title" name="title" placeholder="Fisioterapista"
+               value="{{ form_values.get('title', '') if form_values else '' }}">
+      </div>
+      <div class="field">
+        <label for="employer">Ente / struttura</label>
+        <input type="text" id="employer" name="employer" placeholder="Nome struttura"
+               value="{{ form_values.get('employer', '') if form_values else '' }}">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="city">Città</label>
+          <input type="text" id="city" name="city" value="{{ form_values.get('city', 'Bressanone') if form_values else 'Bressanone' }}">
+        </div>
+        <div class="field">
+          <label for="location_text">Sede / indirizzo</label>
+          <input type="text" id="location_text" name="location_text"
+                 value="{{ form_values.get('location_text', '') if form_values else '' }}">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="contract_type">Contratto</label>
+          <select id="contract_type" name="contract_type">
+            {% for value in ['sconosciuto', 'Tempo indeterminato', 'Tempo determinato', 'Libera professione', 'Tirocinio/apprendistato'] %}
+            <option value="{{ value }}" {{ 'selected' if form_values and form_values.get('contract_type') == value else '' }}>{{ value if value != 'sconosciuto' else 'Da verificare' }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="hours">Ore</label>
+          <input type="text" id="hours" name="hours" placeholder="Tempo pieno / part-time"
+                 value="{{ form_values.get('hours', '') if form_values else '' }}">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bilingual_required">Bilinguismo</label>
+          <select id="bilingual_required" name="bilingual_required">
+            <option value="any" {{ 'selected' if not form_values or form_values.get('bilingual_required', 'any') == 'any' else '' }}>Da verificare / non indicato</option>
+            <option value="si" {{ 'selected' if form_values and form_values.get('bilingual_required') == 'si' else '' }}>Richiesto</option>
+            <option value="no" {{ 'selected' if form_values and form_values.get('bilingual_required') == 'no' else '' }}>Non richiesto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="experience_required_years">Esperienza richiesta (anni)</label>
+          <input type="number" id="experience_required_years" name="experience_required_years"
+                 min="0" step="0.5" placeholder="0 se neolaureato"
+                 value="{{ form_values.get('experience_required_years', '') if form_values else '' }}">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="deadline">Scadenza</label>
+          <input type="date" id="deadline" name="deadline"
+                 value="{{ form_values.get('deadline', '') if form_values else '' }}">
+        </div>
+        <div class="field">
+          <label for="salary_min">Retribuzione min</label>
+          <input type="number" id="salary_min" name="salary_min" min="0" step="50"
+                 value="{{ form_values.get('salary_min', '') if form_values else '' }}">
+        </div>
+        <div class="field">
+          <label for="salary_max">Retribuzione max</label>
+          <input type="number" id="salary_max" name="salary_max" min="0" step="50"
+                 value="{{ form_values.get('salary_max', '') if form_values else '' }}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="description">Descrizione</label>
+        <textarea id="description" name="description" rows="4">{{ form_values.get('description', '') if form_values else '' }}</textarea>
+      </div>
+      <div class="field">
+        <label for="requirements">Requisiti</label>
+        <textarea id="requirements" name="requirements" rows="3">{{ form_values.get('requirements', '') if form_values else '' }}</textarea>
+      </div>
+      <div class="field">
+        <label for="notes">Note personali</label>
+        <textarea id="notes" name="notes" rows="2">{{ form_values.get('notes', '') if form_values else '' }}</textarea>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="is_public" {{ 'checked' if form_values and form_values.get('is_public') else '' }}>
+        <span>Offerta pubblica (PA/SSN)</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="new_grad_friendly" {{ 'checked' if form_values and form_values.get('new_grad_friendly') else '' }}>
+        <span>Adatta a neolaureati / senza esperienza</span>
+      </label>
+      <button class="btn" type="submit">Importa offerta</button>
+    </form>
+  </section>
+
+  <div>
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Email di alert</h2>
+          <p class="muted">Incolla il testo o carica un file .eml/.html/.txt. Vengono letti solo i link.</p>
+        </div>
+      </div>
+      <form method="post" action="/lavoro/importa/email" class="stack-form">
+        <div class="field">
+          <label for="oggetto">Oggetto</label>
+          <input type="text" id="oggetto" name="oggetto" placeholder="Alert lavoro…">
+        </div>
+        <div class="field">
+          <label for="testo">Testo o HTML dell'email</label>
+          <textarea id="testo" name="testo" rows="7" placeholder="Incolla qui l'email di alert…"></textarea>
+        </div>
+        <button class="btn" type="submit">Elabora testo</button>
+      </form>
+      <hr class="rule">
+      <form method="post" action="/lavoro/importa/file" enctype="multipart/form-data" class="stack-form">
+        <div class="field">
+          <label for="file">File email</label>
+          <input type="file" id="file" name="file" accept=".eml,.txt,.html,.htm" required>
+        </div>
+        <button class="btn btn-ghost" type="submit">Carica ed elabora</button>
+      </form>
+      <p class="tiny muted" style="margin-top:.75rem">
+        Cartella locale: <code>{{ inbox_path }}</code>. I file restano sul computer.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Ultime offerte in archivio</h2>
+      {% if recent %}
+      <ul class="compact-list">
+        {% for job in recent %}
+        <li>
+          <a href="/lavoro/{{ job.id }}">{{ job.title }}</a>
+          <span class="muted tiny">{{ job.employer }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">Ancora nessuna offerta. Importa un URL o aggiorna le fonti.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

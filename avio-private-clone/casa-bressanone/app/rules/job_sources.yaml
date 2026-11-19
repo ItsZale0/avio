@@ -1,0 +1,169 @@
+# Fonti per la ricerca di lavoro da fisioterapista in Alto Adige.
+# Pagine e API pubbliche vengono lette con robots.txt + rate limit + cache.
+# LinkedIn/Indeed NON sono letti automaticamente: usa l'import manuale o le email.
+versione: 5
+aggiornato_il: "2026-10-26"
+disclaimer: >-
+  Le fonti cambiano spesso. L'app legge solo pagine pubbliche consentite da
+  robots.txt, rispetta il rate limit e non aggira CAPTCHA o login. Se un
+  portale cambia struttura, la fonte viene segnalata e puoi sempre aprire il
+  link ufficiale o importare manualmente l'offerta. Verifica requisiti,
+  scadenza e modalità di candidatura sul bando originale.
+
+sorgenti:
+  - key: asl
+    nome: "Azienda sanitaria dell'Alto Adige"
+    tipo: pubblico
+    abilitata: true
+    adapter: asl_concorsi
+    min_delay_seconds: 8
+    max_links: 8
+    pagine:
+      - url: "https://home.asdaa.it/it/amministrazione-trasparente/info-concorsi.asp"
+        nota: >-
+          Tabella statica server-rendered dei concorsi in atto. Il robots.txt
+          consente questa sezione; la vecchia pagina /it/offerte-di-lavoro e'
+          una SPA e non viene usata.
+    nota: >-
+      Legge solo la tabella pubblica dei concorsi e filtra il ruolo di
+      fisioterapista. I documenti restano PDF ufficiali: l'app non li apre e
+      non aggira login o protezioni.
+
+  - key: vds
+    nome: "VDS - Residenze per anziani Alto Adige"
+    tipo: pubblico
+    abilitata: true
+    adapter: vds_jobs
+    # Il robots.txt della VDS richiede Crawl-delay: 10.
+    min_delay_seconds: 10
+    max_links: 10
+    # Le righe della pagina distinguono ente e titolo: l'adapter dedicato
+    # legge il titolo dal campo corretto e filtra solo il ruolo di fisioterapista.
+    richiedi_ruolo: true
+    pagine:
+      - url: "https://www.vds-suedtirol.it/it/jobs"
+        nota: "Offerte di lavoro delle residenze per anziani associate."
+    # Il pager Drupal (?page=1) va in loop di redirect sul server. Le offerte
+    # piu' vecchie vengono lette dalle pagine pubbliche delle residenze:
+    # 15 per refresh, in rotazione, con cache e stato su disco.
+    employer_directory_url: "https://www.vds-suedtirol.it/it/swh"
+    employer_pages_per_refresh: 15
+    employer_ttl_seconds: 604800
+    stato_file: "vds_jobs.json"
+    nota: >-
+      Pagine HTML server-rendered con ente, titolo, comune, scadenza e scheda
+      dettaglio. Robots.txt consente la lettura con Crawl-delay: 10. Il pager
+      pubblico ?page=1 non e' raggiungibile per un loop di redirect del
+      portale, quindi le offerte piu' vecchie vengono lette dalle pagine
+      pubbliche delle singole residenze, in modo incrementale. Nessun login o
+      aggiramento; la scheda originale resta il riferimento.
+
+  - key: provincia
+    nome: "Provincia autonoma di Bolzano"
+    tipo: pubblico
+    abilitata: true
+    adapter: provincia_exams
+    min_delay_seconds: 3
+    max_links: 20
+    pagina: "https://personale.provincia.bz.it/it/concorsi-personale-amministrativo"
+    # API JSON pubblica interrogata dal frontend ufficiale dei concorsi.
+    # Il host non pubblica robots.txt (404), quindi la raccolta è consentita.
+    api:
+      - "https://concorsi.provincia.bz.it/api/v1/exams/0/it"
+      - "https://concorsi.provincia.bz.it/api/v1/exams/1/it"
+    avviso_url: "https://concorsi.provincia.bz.it/api/v1/exams/notice/{id}"
+    nota: >-
+      Concorsi del personale provinciale. L'API restituisce i concorsi aperti;
+      l'avviso ufficiale è un PDF. La pagina career /it/jobs al 24/10/2026 non
+      espone posizioni aperte, quindi non viene letta come fonte separata.
+
+  - key: inpa
+    nome: "InPA – Portale nazionale reclutamento PA"
+    tipo: pubblico
+    abilitata: true
+    adapter: inpa_sitemap
+    min_delay_seconds: 1.2
+    max_links: 20
+    # InPA è nazionale: tieni solo i bandi con una sede in Alto Adige.
+    solo_alto_adige: true
+    # La sitemap pubblica elenca i dettagli dei bandi (URL + lastmod). Non
+    # usiamo l'API di portale.inpa.gov.it, che vieta la raccolta con robots.txt.
+    sitemap_url: "https://www.inpa.gov.it/sitemap-bandi.xml"
+    sitemap_ttl_seconds: 21600
+    # Scansione incrementale: a ogni refresh controlla al massimo questi URL
+    # nuovi/aggiornati. Lo stato è salvato in data/cache/inpa_sitemap.json.
+    # Alza il limite se vuoi completare prima la copertura dei bandi storici.
+    max_details_per_refresh: 120
+    stato_file: "inpa_sitemap.json"
+    nota: >-
+      I dettagli sono pagine HTML server-rendered con area geografica, stato,
+      date, ente e link alla PA. L'app filtra per fisioterapia e per un
+      riferimento esplicito a Bolzano/Bressanone/Alto Adige; "Trentino Alto
+      Adige" da solo non basta, così i bandi di Trento restano esclusi. La
+      prima scansione è parziale: la copertura completa richiede più refresh.
+
+  - key: ejob
+    nome: "eJob - Borsa lavoro Alto Adige"
+    tipo: misto
+    abilitata: true
+    adapter: ejob_sitemap
+    min_delay_seconds: 1.2
+    max_links: 20
+    # La ricerca della SPA restituisce HTTP 500 con filtri non vuoti. Il feed
+    # pubblico con corpo vuoto funziona e viene unito alla sitemap; il dettaglio
+    # JSON pubblico completa i dati. Nessun login o filtro aggirato.
+    feed_url: "https://ejob.civis.bz.it/rest/public/web/offerte/paged"
+    # Il parametro start conta pagine da 20 anche con itemPage piu' grande:
+    # con 50 pagine da 20 si coprono tutte le 1000 offerte del feed.
+    feed_page_size: 20
+    max_feed_pages: 50
+    feed_ttl_seconds: 21600
+    sitemap_url: "https://ejob.civis.bz.it/rest/public/sitemap/sitemap.xml"
+    detail_url: "https://ejob.civis.bz.it/rest/public/offerta/{id}"
+    public_url: "https://ejob.civis.bz.it/it/offerDetailPublic/{id}"
+    sitemap_ttl_seconds: 21600
+    # La sitemap contiene anche le candidature: l'adapter legge solo
+    # /offerDetailPublic/. Il feed riconosce il ruolo prima del dettaglio,
+    # quindi in pratica si aprono poche schede per refresh.
+    max_details_per_refresh: 120
+    stato_file: "ejob_sitemap.json"
+    nota: >-
+      Portale pubblico della borsa lavoro dell'Alto Adige. La ricerca interna
+      non e' usata perche' l'API della SPA risponde 500 ai filtri. Il feed
+      pubblico paginato e la sitemap vengono uniti, con dettaglio JSON letto in
+      modo incrementale, cache, rate limit e senza login. Il filtro richiede
+      fisioterapia nel titolo o nella professione, non solo nella descrizione.
+
+  - key: privati
+    nome: "Strutture private, RSA, cooperative e studi"
+    tipo: privato
+    abilitata: true
+    min_delay_seconds: 8
+    max_links: 4
+    # I siti delle strutture hanno molte pagine di servizio ("Fisioterapia",
+    # "Trattamenti", "Chi siamo"): senza questo filtro diventavano offerte.
+    richiedi_ruolo: true
+    # Elenco gestito manualmente: aggiungi/rimuovi organizzazioni e URL.
+    # Se non conosci la pagina "lavora con noi", usa la home: l'adapter cerca
+    # i link che contengono parole come lavoro, carriera, job, stellen.
+    organizzazioni:
+      - nome: "APSP Santo Spirito – Bressanone"
+        url: "http://www.casadiriposo-bressanone.it/"
+        citta: "Bressanone"
+        nota: "Residenze per anziani; verificare la sezione Jobs & Volontariato."
+      - nome: "Fisiocenter Bolzano"
+        url: "https://www.fisiocenter-bz.it/"
+        citta: "Bolzano"
+        nota: "Studio di fisioterapia; verificare contatti/lavora con noi."
+      - nome: "Europa Center Bolzano"
+        url: "https://www.europacenter.it/"
+        citta: "Bolzano"
+        nota: "Centro di fisioterapia e riabilitazione sportiva."
+      - nome: "cam+ Bolzano"
+        url: "https://cam.bz.it/it"
+        citta: "Bolzano"
+        nota: "Centro di fisioterapia, osteopatia e medical fitness."
+      - nome: "Omnia Physio Bressanone/Varna"
+        url: "https://www.omnia-physio.it/it"
+        citta: "Bressanone"
+        nota: "Studio di fisioterapia; verificare la pagina contatti."

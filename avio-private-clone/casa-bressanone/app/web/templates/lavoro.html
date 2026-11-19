@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero hero-compact">
+  <div>
+    <h1>Lavoro</h1>
+    <p class="lede">
+      ASL, Provincia, InPA e strutture private configurate. LinkedIn e Indeed non
+      vengono letti automaticamente: importa l'URL o un'email di alert.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <form method="post" action="/lavoro/aggiorna">
+      <button class="btn" type="submit">Aggiorna offerte</button>
+    </form>
+    <a class="btn btn-ghost" href="/lavoro/importa">Importa URL o email</a>
+    <a class="btn btn-ghost" href="/lavoro/export.csv">Esporta CSV</a>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Profilo lavoro</h2>
+      <p class="muted">Laurea, zona, lingue e disponibilità. Le date alimentano anche il Piano operativo.</p>
+    </div>
+  </div>
+  <form method="post" action="/lavoro/profilo" class="form-grid">
+    <div class="field">
+      <label for="graduation_date">Data laurea (conseguita o prevista)</label>
+      <input type="date" id="graduation_date" name="graduation_date"
+             value="{{ profile.graduation_date.isoformat() if profile.graduation_date else '' }}">
+    </div>
+    <div class="field">
+      <label for="target_job_date">Data target inizio lavoro</label>
+      <input type="date" id="target_job_date" name="target_job_date"
+             value="{{ profile.target_job_date.isoformat() if profile.target_job_date else '' }}">
+    </div>
+    <div class="field">
+      <label for="radius_km">Raggio da Bressanone</label>
+      <div class="range-row">
+        <input type="range" id="radius_km" name="radius_km" min="5" max="30" step="1"
+               value="{{ profile.radius_km|round|int }}">
+        <output class="range-value" id="job-radius-value">{{ profile.radius_km|round|int }} km</output>
+      </div>
+      <label class="check" style="margin-top:.45rem">
+        <input type="checkbox" name="all_alto_adige" {{ 'checked' if profile.all_alto_adige else '' }}>
+        <span>Tutto l'Alto Adige (ignora il raggio)</span>
+      </label>
+    </div>
+    <div class="field">
+      <span class="label">Lingue</span>
+      <div class="two-inputs">
+        <select name="italian_level" aria-label="Livello di italiano">
+          {% for level in ['madrelingua', 'C2', 'C1', 'B2', 'B1', 'A2', 'A1'] %}
+          <option value="{{ level }}" {{ 'selected' if profile.italian_level == level else '' }}>Italiano {{ level }}</option>
+          {% endfor %}
+        </select>
+        <select name="german_level" aria-label="Livello di tedesco">
+          {% for level in ['madrelingua', 'C2', 'C1', 'B2', 'B1', 'A2', 'A1'] %}
+          <option value="{{ level }}" {{ 'selected' if profile.german_level == level else '' }}>Tedesco {{ level }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="sector_preference">Preferenza settore</label>
+      <select id="sector_preference" name="sector_preference">
+        <option value="entrambi" {{ 'selected' if profile.sector_preference == 'entrambi' else '' }}>Pubblico e privato</option>
+        <option value="pubblico" {{ 'selected' if profile.sector_preference == 'pubblico' else '' }}>Solo pubblico</option>
+        <option value="privato" {{ 'selected' if profile.sector_preference == 'privato' else '' }}>Solo privato</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="plan_b_months">Piano B dopo (mesi senza lavoro)</label>
+      <input type="number" id="plan_b_months" name="plan_b_months" min="3" max="36"
+             value="{{ profile.plan_b_months }}" inputmode="numeric">
+    </div>
+    <div class="field span-2">
+      <label class="check">
+        <input type="checkbox" name="shifts_available" {{ 'checked' if profile.shifts_available else '' }}>
+        <span>Disponibile ai turni (weekend/festivi)</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="new_graduate" {{ 'checked' if profile.new_graduate else '' }}>
+        <span>Neolaureato/a o senza esperienza: evidenzia le offerte compatibili</span>
+      </label>
+    </div>
+    <div class="form-actions span-2">
+      <button class="btn" type="submit">Salva profilo</button>
+      <span class="tiny muted">I dati restano nel database locale.</span>
+    </div>
+  </form>
+</section>
+
+<section class="panel filters">
+  <div class="section-head">
+    <div>
+      <h2>Filtra le offerte</h2>
+      <p class="muted">Le scadenze entro 7 giorni e le offerte nuove sono evidenziate.</p>
+    </div>
+  </div>
+  <form method="get" action="/lavoro">
+    <input type="hidden" name="filtra" value="1">
+    <div class="filter-grid">
+      <div class="field span-4">
+        <label for="q">Cerca</label>
+        <input type="search" id="q" name="q" value="{{ filters.query }}" placeholder="es. fisioterapista, RSA, riabilitazione">
+      </div>
+      <div class="field span-2">
+        <label for="sector">Settore</label>
+        <select id="sector" name="sector">
+          <option value="any" {{ 'selected' if filters.sector == 'any' else '' }}>Tutti</option>
+          <option value="pubblico" {{ 'selected' if filters.sector == 'pubblico' else '' }}>Solo pubblico</option>
+          <option value="privato" {{ 'selected' if filters.sector == 'privato' else '' }}>Solo privato</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="contract_type">Contratto</label>
+        <select id="contract_type" name="contract_type">
+          <option value="any" {{ 'selected' if filters.contract_type == 'any' else '' }}>Tutti</option>
+          <option value="Tempo indeterminato" {{ 'selected' if filters.contract_type == 'Tempo indeterminato' else '' }}>Tempo indeterminato</option>
+          <option value="Tempo determinato" {{ 'selected' if filters.contract_type == 'Tempo determinato' else '' }}>Tempo determinato</option>
+          <option value="Libera professione" {{ 'selected' if filters.contract_type == 'Libera professione' else '' }}>Libera professione</option>
+          <option value="Tirocinio/apprendistato" {{ 'selected' if filters.contract_type == 'Tirocinio/apprendistato' else '' }}>Tirocinio/apprendistato</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="deadline_days">Scadenza</label>
+        <select id="deadline_days" name="deadline_days">
+          <option value="0" {{ 'selected' if not filters.deadline_days else '' }}>Tutte le attive</option>
+          <option value="3" {{ 'selected' if filters.deadline_days == 3 else '' }}>Entro 3 giorni</option>
+          <option value="7" {{ 'selected' if filters.deadline_days == 7 else '' }}>Entro 7 giorni</option>
+          <option value="30" {{ 'selected' if filters.deadline_days == 30 else '' }}>Entro 30 giorni</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="bilingual">Bilinguismo</label>
+        <select id="bilingual" name="bilingual">
+          <option value="any" {{ 'selected' if filters.bilingual == 'any' else '' }}>Indifferente</option>
+          <option value="si" {{ 'selected' if filters.bilingual == 'si' else '' }}>Richiesto</option>
+          <option value="no" {{ 'selected' if filters.bilingual == 'no' else '' }}>Non richiesto / non indicato</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="status">Stato</label>
+        <select id="status" name="status">
+          <option value="attivi" {{ 'selected' if filters.status == 'attivi' else '' }}>Attive (non scadute)</option>
+          <option value="tutti" {{ 'selected' if filters.status == 'tutti' else '' }}>Tutte</option>
+          <option value="da_vedere" {{ 'selected' if filters.status == 'da_vedere' else '' }}>Da vedere</option>
+          <option value="candidato" {{ 'selected' if filters.status == 'candidato' else '' }}>Candidato</option>
+          <option value="scartato" {{ 'selected' if filters.status == 'scartato' else '' }}>Scartato</option>
+          <option value="scaduti" {{ 'selected' if filters.status == 'scaduti' else '' }}>Scadute</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="job_radius_km">Distanza</label>
+        <input type="number" id="job_radius_km" name="radius_km" min="5" max="30" step="1"
+               value="{{ filters.radius_km|round|int }}" inputmode="numeric">
+        <span class="hint">km da Bressanone</span>
+      </div>
+      <div class="filter-actions span-8">
+        <label class="check">
+          <input type="checkbox" name="new_grad_only" {{ 'checked' if filters.new_grad_only else '' }}>
+          <span>Neolaureato / senza esperienza</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="only_new" {{ 'checked' if filters.only_new else '' }}>
+          <span>Solo nuove ({{ filters.new_days }} giorni)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="all_alto_adige" {{ 'checked' if filters.all_alto_adige else '' }}>
+          <span>Tutto l'Alto Adige</span>
+        </label>
+        <span style="flex:1"></span>
+        <button class="btn" type="submit">Applica filtri</button>
+        <a class="btn btn-ghost" href="/lavoro">Azzera</a>
+      </div>
+    </div>
+  </form>
+</section>
+
+<h2 class="sr-only">Offerte</h2>
+<div class="results-head">
+  <div>
+    <strong>{{ cards|length }}</strong>
+    <span class="muted">offerte compatibili su {{ result.total_active }} attive</span>
+  </div>
+  <div class="result-chips">
+    {% if result.skipped_radius %}<span class="chip">Fuori raggio: {{ result.skipped_radius }}</span>{% endif %}
+    {% if result.skipped_no_position %}<span class="chip chip-warn">Sede non geolocalizzata: {{ result.skipped_no_position }}</span>{% endif %}
+    {% if result.skipped_expired %}<span class="chip">Scadute nascoste: {{ result.skipped_expired }}</span>{% endif %}
+  </div>
+</div>
+
+{% if cards %}
+<div class="job-list">
+  {% for card in cards %}
+  {% set job = card.job %}
+  <article class="job-card">
+    <div class="job-card-main">
+      <div class="badges">
+        {% if card.is_new %}<span class="chip chip-new">Nuova</span>{% endif %}
+        {% if card.deadline_soon %}<span class="chip chip-warn">In scadenza</span>{% endif %}
+        {% if card.expired %}<span class="chip chip-expired">Scaduta</span>{% endif %}
+        <span class="chip">{{ card.sector_label }}</span>
+        {% if card.source_count > 1 %}<span class="chip">{{ card.source_count }} fonti</span>{% endif %}
+      </div>
+      <h3 class="card-title"><a href="/lavoro/{{ job.id }}">{{ job.title }}</a></h3>
+      <p class="card-meta">
+        <strong>{{ job.employer }}</strong>
+        {% if job.location_text %}<span>{{ job.location_text }}</span>{% endif %}
+        {% if card.distance_km is not none %}<span>{{ card.distance_km|replace('.', ',') }} km</span>{% endif %}
+        <span>{{ card.contract_label }}</span>
+        {% if job.hours %}<span>{{ job.hours }}</span>{% endif %}
+      </p>
+      <p class="job-excerpt">{{ job.description|striptags|truncate(220, True, '…') }}</p>
+      <div class="result-chips">
+        <span class="chip">{{ card.deadline_label }}</span>
+        <span class="chip">{{ card.bilingual_label }}</span>
+        <span class="chip">{{ card.experience_label }}</span>
+        {% if job.salary_min or job.salary_max %}
+        <span class="chip">Retribuzione: {{ job.salary_min|euro if job.salary_min else 'n.d.' }} – {{ job.salary_max|euro if job.salary_max else 'n.d.' }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="job-card-side">
+      <span class="status-pill status-{{ job.status }}">{{ card.status_label }}</span>
+      <a class="btn btn-sm" href="/lavoro/{{ job.id }}">Apri scheda</a>
+      {% if job.sources %}
+      <a class="source-link" href="{{ job.sources[0].url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Link originale</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h3>Nessuna offerta con questi criteri</h3>
+  <p>
+    Aggiorna le fonti, allarga il raggio o importa manualmente un'offerta da LinkedIn,
+    Indeed o dal sito di una struttura. Le pagine che bloccano la lettura automatica
+    non vengono forzate.
+  </p>
+  <div class="row-between" style="justify-content:center">
+    <a class="btn" href="/lavoro/importa">Importa un'offerta</a>
+    <a class="btn btn-ghost" href="/lavoro">Azzera i filtri</a>
+  </div>
+</div>
+{% endif %}
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Stato delle fonti lavoro</h2>
+      <p class="muted">Rispetto di robots.txt, rate limit e cache. Nessun accesso a LinkedIn/Indeed.</p>
+    </div>
+    <a class="btn btn-sm btn-ghost" href="/fonti">Fonti e dati da verificare</a>
+  </div>
+  {% if runs %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Fonte</th><th>Stato</th><th class="num">Lette</th><th class="num">Nuove</th><th class="num">Unite</th><th>Quando</th><th>Messaggio</th></tr></thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <td>{{ run.source }}</td>
+          <td><span class="status-pill status-run-{{ run.status }}">{{ run.status }}</span></td>
+          <td class="num">{{ run.fetched }}</td>
+          <td class="num">{{ run.created }}</td>
+          <td class="num">{{ run.merged }}</td>
+          <td>{{ run.started_at|date_it }}</td>
+          <td class="tiny">{{ run.message or 'n.d.' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Nessun aggiornamento ancora eseguito. Usa “Aggiorna offerte”.</p>
+  {% endif %}
+  <div class="result-chips" style="margin-top:.8rem">
+    {% for source in source_defs %}
+    <span class="chip">{{ source.nome }} · {{ source.tipo }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var range = document.getElementById("radius_km");
+    var output = document.getElementById("job-radius-value");
+    if (range && output) {
+      range.addEventListener("input", function () {
+        output.textContent = range.value + " km";
+      });
+    }
+  })();
+</script>
+{% endblock %}

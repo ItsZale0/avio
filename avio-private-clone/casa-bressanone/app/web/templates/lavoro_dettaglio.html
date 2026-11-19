@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+{% set status_labels = {'da_vedere': 'Da vedere', 'candidato': 'Candidato', 'scartato': 'Scartato'} %}
+<section class="detail-head">
+  <div>
+    <h1>{{ job.title }}</h1>
+    <p class="lede">
+      {{ job.employer }} · {% if job.location_text %}{{ job.location_text }}{% else %}{{ job.city }}{% endif %}
+      {% if job.hours %} · {{ job.hours }}{% endif %}
+      · {{ card.contract_label }}
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-ghost" href="/lavoro">Torna alle offerte</a>
+    {% if sources %}
+    <a class="btn" href="{{ sources[0].url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Apri originale</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="detail-layout">
+  <div>
+    <section class="panel">
+      <div class="badges">
+        {% if card.is_new %}<span class="chip chip-new">Nuova</span>{% endif %}
+        {% if card.deadline_soon %}<span class="chip chip-warn">In scadenza</span>{% endif %}
+        {% if card.expired %}<span class="chip chip-expired">Scaduta</span>{% endif %}
+        <span class="chip">{{ card.deadline_label }}</span>
+        <span class="chip">{{ card.bilingual_label }}</span>
+        <span class="chip">{{ card.experience_label }}</span>
+        {% if card.distance_km is not none %}<span class="chip">{{ card.distance_km|replace('.', ',') }} km da Bressanone</span>{% endif %}
+      </div>
+
+      <dl class="detail-facts">
+        <div><dt>Ente</dt><dd>{{ job.employer }}</dd></div>
+        <div><dt>Contratto</dt><dd>{{ card.contract_label }}</dd></div>
+        <div><dt>Ore</dt><dd>{{ job.hours or 'Da verificare' }}</dd></div>
+        <div><dt>Sede</dt><dd>{{ job.location_text or job.city }}</dd></div>
+        <div><dt>Scadenza</dt><dd>{{ job.deadline|short_date }}</dd></div>
+        <div><dt>Retribuzione</dt><dd>{% if job.salary_min or job.salary_max %}{{ job.salary_min|euro if job.salary_min else 'n.d.' }} – {{ job.salary_max|euro if job.salary_max else 'n.d.' }}{% else %}Non indicata{% endif %}</dd></div>
+        <div><dt>Bilinguismo</dt><dd>{{ card.bilingual_label }}</dd></div>
+        <div><dt>Esperienza</dt><dd>{{ card.experience_label }}</dd></div>
+      </dl>
+
+      {% if job.description %}
+      <h2>Descrizione</h2>
+      <div class="text-block">{{ job.description }}</div>
+      {% endif %}
+
+      {% if job.requirements %}
+      <h2>Requisiti</h2>
+      <div class="text-block">{{ job.requirements }}</div>
+      {% endif %}
+
+      {% if job.salary_note %}
+      <p class="tiny muted">Nota retribuzione: {{ job.salary_note }}</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Fonti e storico</h2>
+          <p class="muted">Deduplica per URL, ente, titolo e città. Lo storico registra gli aggiornamenti.</p>
+        </div>
+      </div>
+      <div class="source-links">
+        {% for source in sources %}
+        <a class="source-link" href="{{ source.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">
+          {{ source.source }} · {{ source.title|truncate(60, True, '…') }}
+        </a>
+        {% endfor %}
+      </div>
+      {% if history %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Quando</th><th>Evento</th><th>Fonte / valore</th><th>Scadenza</th><th>Stato</th></tr></thead>
+          <tbody>
+            {% for entry in history %}
+            <tr>
+              <td>{{ entry.changed_at|date_it }}</td>
+              <td>{{ entry.field }}</td>
+              <td>
+                {% if entry.old_value is not none %}
+                  {{ entry.old_value or 'n.d.' }} → {{ entry.new_value or 'n.d.' }}
+                {% else %}
+                  {{ entry.new_value or 'n.d.' }}
+                {% endif %}
+              </td>
+              <td>{{ (entry.snapshot or {}).get('deadline') or 'n.d.' }}</td>
+              <td>{{ (entry.snapshot or {}).get('status') or 'n.d.' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">Nessun cambiamento registrato dopo il primo salvataggio.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside>
+    <section class="panel sticky-panel">
+      <h2>La tua candidatura</h2>
+      <form method="post" action="/lavoro/{{ job.id }}/stato" class="stack-form">
+        <div class="field">
+          <label for="status">Stato</label>
+          <select id="status" name="status">
+            {% for key, label in status_labels.items() %}
+            <option value="{{ key }}" {{ 'selected' if job.status == key else '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Note personali</label>
+          <textarea id="notes" name="notes" rows="5" placeholder="Contatti, referral, cose da chiedere…">{{ job.notes or '' }}</textarea>
+        </div>
+        <div class="field">
+          <label for="documents_required">Documenti richiesti</label>
+          <textarea id="documents_required" name="documents_required" rows="5" placeholder="CV IT/DE, laurea, albo, bilinguismo, autocertificazioni…">{{ job.documents_required or '' }}</textarea>
+        </div>
+        <button class="btn" type="submit">Salva scheda</button>
+      </form>
+      <p class="tiny muted" style="margin-top:.8rem">
+        Dati e note restano nel database locale. Non vengono inviati a LinkedIn/Indeed.
+      </p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

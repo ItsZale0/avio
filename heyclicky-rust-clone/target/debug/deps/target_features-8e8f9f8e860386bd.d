@@ -1,0 +1,11 @@
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\debug\deps\target_features-8e8f9f8e860386bd.d: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\simd.rs C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.md C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.rs C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/docs.rs
+
+C:\Users\zampe\Documents\Progetto predefinito\heyclicky-rust-clone\target\debug\deps\libtarget_features-8e8f9f8e860386bd.rmeta: C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\lib.rs C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\simd.rs C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.md C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.rs C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/docs.rs
+
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\lib.rs:
+C:\Users\zampe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\target-features-0.1.6\src\simd.rs:
+C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.md:
+C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/generated.rs:
+C:\Users\zampe\Documents\Progetto\ predefinito\heyclicky-rust-clone\target\debug\build\target-features-e6f5f2b3b0816d0d\out/docs.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\zampe\\Documents\\Progetto predefinito\\heyclicky-rust-clone\\target\\debug\\build\\target-features-e6f5f2b3b0816d0d\\out

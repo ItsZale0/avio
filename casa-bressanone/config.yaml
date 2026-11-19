@@ -1,0 +1,121 @@
+# Configurazione non segreta di Casa Bressanone.
+# Le credenziali (Telegram, SMTP) stanno in .env, mai in questo file.
+
+app:
+  host: 127.0.0.1
+  port: 8765
+  timezone: Europe/Rome
+  brand: Casa Bressanone
+
+location:
+  name: Bressanone
+  lat: 46.71643
+  lon: 11.65750
+  default_radius_km: 10.0
+  min_radius_km: 2.0
+  max_radius_km: 10.0
+
+filters:
+  budget_max: 1100
+  rooms_min: 2
+  size_min: 45
+  furnished: any          # any | yes | no
+  expenses: any           # any | incluse | escluse
+  people: 2
+  include_tourist: false
+  include_short_term: false
+  new_days: 7
+
+sources:
+  # Questi tre portali non sono più tentati in automatico: i termini di Subito
+  # vietano robot/scraper e aggregatori non autorizzati; Immobiliare/Idealista
+  # rispondono con 403 o protezioni anti-bot. Restano disponibili come import
+  # manuale e tramite le email di alert.
+  subito:
+    enabled: true
+    mode: manual
+    min_delay_seconds: 7
+    max_pages: 1
+    note: "I termini vietano robot/scraper e aggregatori; robots.txt non leggibile (403). Usa import manuale o email di alert."
+  immobiliare:
+    enabled: true
+    mode: manual
+    min_delay_seconds: 8
+    max_pages: 1
+    note: "Risponde 403/protezioni anti-bot. Usa import manuale o email di alert."
+  idealista:
+    enabled: true
+    mode: manual
+    min_delay_seconds: 8
+    max_pages: 1
+    note: "Risponde 403/protezioni anti-bot. Usa import manuale o email di alert."
+  # Fonti automatiche alternative, pubbliche e consentite dai rispettivi robots.txt.
+  rentola:
+    enabled: true
+    mode: auto
+    min_delay_seconds: 7
+    max_pages: 1
+    note: "Pagina pubblica con dati JSON-LD; robots.txt consente la consultazione."
+  immoweb:
+    enabled: true
+    mode: auto
+    min_delay_seconds: 8
+    max_pages: 2
+    note: "Elenco pubblico di appartamenti in affitto; robots.txt consente la consultazione."
+
+scheduler:
+  enabled: true
+  refresh_hours: 6
+  monitor_hours: 24
+  job_refresh_hours: 12
+  jitter_seconds: 600
+
+notifications:
+  telegram_enabled: false
+  email_enabled: false
+  notify_price_drops: true
+  notify_jobs: true
+
+work:
+  profile:
+    # Modificabili anche dalla pagina Lavoro.
+    graduation_date: "2028-11-01"
+    target_job_date: "2029-01-15"
+    radius_km: 15
+    all_alto_adige: false
+    italian_level: "madrelingua"
+    german_level: "B1"
+    sector_preference: "entrambi"   # pubblico | privato | entrambi
+    shifts_available: true
+    new_graduate: true
+    plan_b_months: 12
+  filters:
+    # Valori iniziali della pagina Lavoro e del refresh automatico.
+    # La UI permette di modificarli senza toccare questo file.
+    # Il filtro neolaureati segue work.profile.new_graduate.
+    contract_type: "any"
+    deadline_days: 0
+    bilingual: "any"
+  sources:
+    asl:
+      enabled: true
+    provincia:
+      enabled: true
+    inpa:
+      enabled: true
+    vds:
+      enabled: true
+    ejob:
+      enabled: true
+    privati:
+      enabled: true
+  budget:
+    rent_default: 950
+    room_rent: 450
+    partner_income: 1500
+    # I parametri del lavoro autonomo partono da zero: vanno compilati dall'utente.
+    self_employment:
+      incasso_lordo_mensile: 0
+      contributi_percento: 0
+      tasse_percento: 0
+      spese_mensili: 0

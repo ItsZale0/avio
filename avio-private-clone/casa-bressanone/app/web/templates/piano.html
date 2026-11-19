@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block content %}
+{% set status_labels = {'da_fare': 'Da fare', 'in_corso': 'In corso', 'fatto': 'Fatto', 'bloccato': 'Bloccato'} %}
+<section class="hero hero-compact">
+  <div>
+    <h1>Piano operativo</h1>
+    <p class="lede">
+      Date calcolate dalla laurea e dalla data target, ma tutte modificabili.
+      Promemoria, Kanban, calendario ed export .ics.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <form method="post" action="/piano/genera">
+      <button class="btn btn-ghost" type="submit">Rigenera date dal profilo</button>
+    </form>
+    <a class="btn" href="/piano/calendario.ics">Esporta .ics</a>
+  </div>
+</section>
+
+{% set plan_total = views|length %}
+{% set plan_done = views|map(attribute='item.status')|select('equalto', 'fatto')|list|length %}
+<section class="panel plan-summary" aria-label="Stato del piano">
+  <div class="plan-summary-head">
+    <span>Stato del piano</span>
+    <strong>{{ plan_done }} di {{ plan_total }} completate</strong>
+  </div>
+  <div class="plan-status-bar" role="img" aria-label="Ripartizione delle azioni per stato">
+    {% for status, label in status_labels.items() %}
+    {% set count = views|map(attribute='item.status')|select('equalto', status)|list|length %}
+    {% if count %}<span class="seg-{{ status }}" style="width: {{ (count / plan_total * 100)|round(1) }}%"></span>{% endif %}
+    {% endfor %}
+  </div>
+  <div class="plan-status-legend">
+    {% for status, label in status_labels.items() %}
+    {% set count = views|map(attribute='item.status')|select('equalto', status)|list|length %}
+    {% if count %}<span><i class="dot-{{ status }}"></i>{{ label }} {{ count }}</span>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<div class="two-col plan-top">
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Prossimo passo consigliato</h2>
+        <p class="muted">Le 3 azioni più urgenti in base alle date.</p>
+      </div>
+    </div>
+    {% if next_steps %}
+    <div class="next-steps">
+      {% for view in next_steps %}
+      <a class="next-step urgency-{{ view.urgency|lower|replace(' ', '-') }}" href="#item-{{ view.item.id }}">
+        <span class="next-step-date">{{ view.item.due_date|short_date if view.item.due_date else 'Senza data' }}</span>
+        <strong>{{ view.item.title }}</strong>
+        <span class="tiny muted">{{ view.urgency }}{% if view.days_until is not none and view.days_until >= 0 %} · tra {{ view.days_until }} giorni{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">Nessuna voce aperta: hai completato il piano. Aggiungi una voce o rigenera le date.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>{{ plan_b.title }}</h2>
+        <p class="muted">Piano B dopo {{ plan_b.months }} mesi senza lavoro.</p>
+      </div>
+      <span class="chip {{ 'chip-warn' if plan_b.active else '' }}">{{ 'Attivo' if plan_b.active else 'Di riserva' }}</span>
+    </div>
+    <p>{{ plan_b.message }}</p>
+    {% if plan_b.suggestions %}
+    <ul class="compact-list">
+      {% for suggestion in plan_b.suggestions %}
+      <li>{{ suggestion }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="row-between" style="margin-top:.8rem">
+      <a class="btn btn-sm btn-ghost" href="/budget">Ricalcola budget</a>
+      <a class="btn btn-sm btn-ghost" href="/lavoro">Allarga la ricerca</a>
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Viste</h2>
+      <p class="muted">Timeline modificabile, Kanban per stato e calendario dei prossimi 24 mesi.</p>
+    </div>
+    <div class="view-toggle" role="group" aria-label="Vista del piano">
+      <button class="btn btn-sm is-active" type="button" data-plan-view="timeline">Timeline</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-plan-view="kanban">Kanban</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-plan-view="calendar">Calendario</button>
+    </div>
+  </div>
+
+  <div id="plan-timeline" class="plan-view">
+    {% if views %}
+    <div class="timeline">
+      {% for view in views %}
+      {% set item = view.item %}
+      <article class="timeline-item timeline-{{ item.status }}" id="item-{{ item.id }}">
+        <div class="timeline-date">
+          <span class="timeline-day">{{ item.due_date.strftime('%d') if item.due_date else 'n.d.' }}</span>
+          <span class="timeline-month">{{ item.due_date.strftime('%m/%Y') if item.due_date else 'n.d.' }}</span>
+          <span class="urgency-badge urgency-{{ view.urgency|lower|replace(' ', '-') }}">{{ view.urgency }}</span>
+        </div>
+        <div class="timeline-body">
+          <div class="badges">
+            <span class="chip">{{ item.category }}</span>
+            <span class="status-pill status-{{ item.status }}">{{ status_labels.get(item.status, item.status) }}</span>
+            {% if item.reminder_at %}<span class="chip">Promemoria {{ item.reminder_at|short_date }}</span>{% endif %}
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          {% if item.notes %}<p class="tiny muted">Note: {{ item.notes }}</p>{% endif %}
+          {% if item.link %}<a class="source-link" href="{{ item.link|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">Link utile</a>{% endif %}
+          <details class="inline-details">
+            <summary>Modifica voce</summary>
+            <form method="post" action="/piano/{{ item.id }}" class="stack-form">
+              <div class="field">
+                <label for="title_{{ item.id }}">Titolo</label>
+                <input type="text" id="title_{{ item.id }}" name="title" value="{{ item.title }}">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="due_{{ item.id }}">Data</label>
+                  <input type="date" id="due_{{ item.id }}" name="due_date"
+                         value="{{ item.due_date.isoformat() if item.due_date else '' }}">
+                </div>
+                <div class="field">
+                  <label for="reminder_{{ item.id }}">Promemoria</label>
+                  <input type="date" id="reminder_{{ item.id }}" name="reminder_at"
+                         value="{{ item.reminder_at.isoformat() if item.reminder_at else '' }}">
+                </div>
+                <div class="field">
+                  <label for="status_{{ item.id }}">Stato</label>
+                  <select id="status_{{ item.id }}" name="status">
+                    {% for key, label in status_labels.items() %}
+                    <option value="{{ key }}" {{ 'selected' if item.status == key else '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="category_{{ item.id }}">Categoria</label>
+                <input type="text" id="category_{{ item.id }}" name="category" value="{{ item.category }}">
+              </div>
+              <div class="field">
+                <label for="description_{{ item.id }}">Descrizione</label>
+                <textarea id="description_{{ item.id }}" name="description" rows="3">{{ item.description }}</textarea>
+              </div>
+              <div class="field">
+                <label for="notes_{{ item.id }}">Note</label>
+                <textarea id="notes_{{ item.id }}" name="notes" rows="2">{{ item.notes or '' }}</textarea>
+              </div>
+              <div class="field">
+                <label for="link_{{ item.id }}">Link</label>
+                <input type="url" id="link_{{ item.id }}" name="link" value="{{ item.link or '' }}">
+              </div>
+              <button class="btn btn-sm" type="submit">Salva voce</button>
+            </form>
+          </details>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">Nessuna voce. Rigenera il piano dal profilo Lavoro.</p>
+    {% endif %}
+  </div>
+
+  <div id="plan-kanban" class="plan-view" hidden>
+    <div class="kanban">
+      {% for status, label in status_labels.items() %}
+      <section class="kanban-column">
+        <h3>{{ label }} <span class="muted tiny">{{ kanban.get(status, [])|length }}</span></h3>
+        {% for view in kanban.get(status, []) %}
+        <a class="kanban-card" href="#item-{{ view.item.id }}" data-switch-timeline>
+          <span class="tiny muted">{{ view.item.due_date|short_date if view.item.due_date else 'Senza data' }}</span>
+          <strong>{{ view.item.title }}</strong>
+          <span class="chip">{{ view.item.category }}</span>
+        </a>
+        {% else %}
+        <p class="tiny muted">Nessuna voce.</p>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div id="plan-calendar" class="plan-view" hidden>
+    <div class="calendar-grid">
+      {% for month in calendar %}
+      <section class="calendar-month">
+        <h3>{{ month.label }}</h3>
+        {% if month["items"] %}
+        <ul class="compact-list">
+          {% for view in month["items"] %}
+          <li>
+            <a href="#item-{{ view.item.id }}" data-switch-timeline>{{ view.item.due_date.strftime('%d') }} · {{ view.item.title }}</a>
+            <span class="tiny muted">{{ view.urgency }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="tiny muted">n.d.</p>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <h2>Aggiungi una voce personale</h2>
+      <p class="muted">Le voci automatiche restano modificabili; questa è solo tua.</p>
+    </div>
+  </div>
+  <form method="post" action="/piano/nuovo" class="form-grid">
+    <div class="field span-4">
+      <label for="new_title">Titolo *</label>
+      <input type="text" id="new_title" name="title" required>
+    </div>
+    <div class="field span-2">
+      <label for="new_category">Categoria</label>
+      <input type="text" id="new_category" name="category" value="Personale">
+    </div>
+    <div class="field span-2">
+      <label for="new_due">Data</label>
+      <input type="date" id="new_due" name="due_date">
+    </div>
+    <div class="field span-2">
+      <label for="new_reminder">Promemoria</label>
+      <input type="date" id="new_reminder" name="reminder_at">
+    </div>
+    <div class="field span-2">
+      <label for="new_status">Stato</label>
+      <select id="new_status" name="status">
+        {% for key, label in status_labels.items() %}
+        <option value="{{ key }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field span-8">
+      <label for="new_description">Descrizione</label>
+      <textarea id="new_description" name="description" rows="2"></textarea>
+    </div>
+    <div class="field span-8">
+      <label for="new_link">Link</label>
+      <input type="url" id="new_link" name="link">
+    </div>
+    <div class="form-actions span-8">
+      <button class="btn" type="submit">Aggiungi al piano</button>
+    </div>
+  </form>
+</section>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll("[data-plan-view]");
+    var views = {
+      timeline: document.getElementById("plan-timeline"),
+      kanban: document.getElementById("plan-kanban"),
+      calendar: document.getElementById("plan-calendar")
+    };
+    function show(name) {
+      Object.keys(views).forEach(function (key) {
+        if (views[key]) views[key].hidden = key !== name;
+      });
+      buttons.forEach(function (button) {
+        var active = button.getAttribute("data-plan-view") === name;
+        button.classList.toggle("is-active", active);
+        button.classList.toggle("btn-ghost", !active);
+      });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        show(button.getAttribute("data-plan-view"));
+      });
+    });
+    document.querySelectorAll("[data-switch-timeline]").forEach(function (link) {
+      link.addEventListener("click", function () { show("timeline"); });
+    });
+  })();
+</script>
+{% endblock %}

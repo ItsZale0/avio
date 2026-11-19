@@ -1,0 +1,89 @@
+package defpackage;
+
+import com.qonversion.android.sdk.internal.redemption.RedemptionManager;
+
+/* JADX INFO: compiled from: r8-map-id-18751f34bf56a04cbc8a83c2b8bece2b1eaad3d7c3c15af1e48512b4016ee7a1 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class h17 extends rdb implements ni4 {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public final /* synthetic */ ew c;
+    public final /* synthetic */ boolean d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h17(ew ewVar, boolean z, xc2 xc2Var) {
+        super(2, xc2Var);
+        this.c = ewVar;
+        this.d = z;
+    }
+
+    @Override // defpackage.or0
+    public final xc2 create(Object obj, xc2 xc2Var) {
+        switch (this.a) {
+            case 0:
+                return new h17(this.d, this.c, xc2Var);
+            default:
+                return new h17(this.c, this.d, xc2Var);
+        }
+    }
+
+    @Override // defpackage.ni4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        he2 he2Var = (he2) obj;
+        xc2 xc2Var = (xc2) obj2;
+        switch (b) {
+            case 0:
+                break;
+        }
+        return ((h17) create(he2Var, xc2Var)).invokeSuspend(u8cVar);
+    }
+
+    @Override // defpackage.or0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        u8c u8cVar = u8c.a;
+        boolean z = this.d;
+        ie2 ie2Var = ie2.a;
+        switch (b) {
+            case 0:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        cdc.y0(obj);
+                        return u8cVar;
+                    }
+                    js.o("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                cdc.y0(obj);
+                Float f = new Float(z ? 0.35f : 1.0f);
+                g4c g4cVarJ = qri.J(800, 0, vl3.a, 2);
+                this.b = true;
+                return ew.a(this.c, f, g4cVarJ, null, this, 12) == ie2Var ? ie2Var : u8cVar;
+            default:
+                boolean z3 = this.b;
+                if (z3) {
+                    if (z3) {
+                        cdc.y0(obj);
+                        return u8cVar;
+                    }
+                    js.o("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                cdc.y0(obj);
+                Float f2 = new Float(z ? 0.35f : 1.0f);
+                g4c g4cVarJ2 = qri.J(RedemptionManager.HTTP_BAD_REQUEST, 0, vl3.a, 2);
+                this.b = true;
+                return ew.a(this.c, f2, g4cVarJ2, null, this, 12) == ie2Var ? ie2Var : u8cVar;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h17(boolean z, ew ewVar, xc2 xc2Var) {
+        super(2, xc2Var);
+        this.d = z;
+        this.c = ewVar;
+    }
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_screen_calculator_tips">
+        <item>"Scorri verso l'alto per le funzioni scientifiche"</item>
+    </string-array>
+    <string-array name="app_screen_calendar_tips">
+        <item>Concedi il permesso al calendario per vedere i tuoi eventi</item>
+    </string-array>
+    <string-array name="app_screen_command_center_tips">
+        <item>Tocca un piccolo riquadro per renderlo il focus principale</item>
+        <item>La tua scelta del focus viene ricordata</item>
+    </string-array>
+    <string-array name="app_screen_photo_stack_tips">
+        <item>Tocca lo schermo per aggiungere nuove foto</item>
+        <item>Regola la frequenza di comparsa nella scheda Animazione</item>
+    </string-array>
+    <string-array name="app_screen_player_duo_tips">
+        <item>Compatibile con Spotify, YouTube Music e oltre 200 app</item>
+    </string-array>
+    <string-array name="app_screen_player_fullscreen_tips">
+        <item>Compatibile con Spotify, YouTube Music e oltre 200 app</item>
+    </string-array>
+    <string-array name="app_screen_pomodoro_tips">
+        <item>Tocca il timer per mettere in pausa o riprendere</item>
+        <item>Lavora in blocchi da 25 minuti per restare concentrato</item>
+    </string-array>
+    <string-array name="app_screen_protocols_duo_tips">
+        <item>Aggiungi una regola e assegnale una fascia oraria</item>
+        <item>Passa a Rotazione per mettere in risalto una regola alla volta</item>
+        <item>Scegli un look nella scheda Tema — Classico, Minimal, Insegna o Terminale</item>
+    </string-array>
+    <string-array name="app_screen_quickapplaunch_tips">
+        <item>Aggiungi le tue app preferite per un accesso rapido</item>
+    </string-array>
+    <string-array name="app_screen_quotes_duo_tips">
+        <item>Scorri per vedere la citazione successiva</item>
+    </string-array>
+    <string-array name="app_screen_quotes_fullscreen_tips">
+        <item>Scorri per vedere la citazione successiva</item>
+    </string-array>
+    <string-array name="app_screen_schedule_mini_tips">
+        <item>Concedi il permesso al calendario per vedere i tuoi eventi</item>
+    </string-array>
+    <string-array name="app_screen_schedule_tips">
+        <item>Concedi il permesso al calendario per vedere i tuoi eventi</item>
+    </string-array>
+    <string-array name="app_screen_sober_counter_tips">
+        <item>Imposta la data di inizio nelle impostazioni, poi scegli uno stile</item>
+        <item>Attiva la modalità discreta per nascondere cosa stai monitorando</item>
+    </string-array>
+    <string-array name="app_screen_startrek_tips">
+        <item>Tocca i pannelli accesi per cambiare la lettura principale</item>
+        <item>Attiva o disattiva i singoli pannelli nelle impostazioni</item>
+    </string-array>
+    <string-array name="app_screen_stopwatch_fullscreen_tips">
+        <item>Tocca per avviare, tocca di nuovo per mettere in pausa</item>
+    </string-array>
+    <string-array name="app_screen_stopwatch_tips">
+        <item>Tocca per avviare, tocca di nuovo per mettere in pausa</item>
+    </string-array>
+    <string-array name="app_screen_system_dashboard_tips">
+        <item>"Mostra batteria, archiviazione e memoria a colpo d'occhio"</item>
+    </string-array>
+    <string-array name="app_screen_tally_counters_tips">
+        <item>Tocca un contatore per aumentare</item>
+        <item>Tieni premuto per sottrarre</item>
+    </string-array>
+    <string-array name="app_screen_timer_fullscreen_tips">
+        <item>Tocca il timer per mettere in pausa o riprendere</item>
+    </string-array>
+    <string-array name="app_screen_todo_list_tips">
+        <item>"Tocca una casella per segnare un'attività come completata"</item>
+        <item>Crea e passa tra più liste nelle impostazioni</item>
+    </string-array>
+    <string-array name="app_screen_user_photo_slide_tips">
+        <item>Tocca lo schermo per aggiungere nuove foto</item>
+        <item>Scorri per sfogliare le tue foto</item>
+    </string-array>
+    <string-array name="app_screen_weather_and_clock_fullscreen_tips">
+        <item>Concedi il permesso di posizione per il meteo locale</item>
+    </string-array>
+    <string-array name="app_screen_weather_fullscreen_tips">
+        <item>Concedi il permesso di posizione per il meteo locale</item>
+    </string-array>
+    <string-array name="app_screen_widget_rotator_tips">
+        <item>Tocca il bordo sinistro per cambiare manualmente</item>
+        <item>Ogni posizione del duo mantiene la propria selezione</item>
+    </string-array>
+    <string-array name="app_screen_world_clock_fullscreen_tips">
+        <item>Aggiungi città dal pannello delle impostazioni</item>
+    </string-array>
+</resources>

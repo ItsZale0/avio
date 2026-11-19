@@ -1,0 +1,43 @@
+# Stime indicative di stipendio netto mensile, modificabili dall'app.
+# NON sono specifiche per l'Alto Adige né per un singolo datore di lavoro.
+versione: 1
+aggiornato_il: "2026-10-24"
+disclaimer: >-
+  Dato indicativo, non specifico per l'Alto Adige e non sostituisce una busta
+  paga, un contratto collettivo o un consulente del lavoro. Modifica i valori
+  con le informazioni reali che raccogli.
+
+stime:
+  - scenario: pubblico
+    label: "Dipendente pubblico (SSN/PA)"
+    min_net: 1450
+    typical_net: 1650
+    max_net: 1900
+    fonte: >-
+      Ordine di grandezza da fonti generiche sull'inizio carriera in ospedale
+      in Italia; il trattamento economico dipende dal CCNL e dalla qualifica.
+    data_fonte: "2026-10-24"
+    nota: "Dato indicativo, non specifico per l'Alto Adige."
+
+  - scenario: privato
+    label: "Dipendente privato (RSA, studio, cooperativa)"
+    min_net: 1300
+    typical_net: 1550
+    max_net: 2100
+    fonte: >-
+      Ordine di grandezza da fonti generiche; il privato è molto variabile per
+      dimensione della struttura, contratto, turni e superminimi.
+    data_fonte: "2026-10-24"
+    nota: "Dato indicativo, non specifico per l'Alto Adige."
+
+  - scenario: autonomo
+    label: "Libero professionista / partita IVA"
+    min_net:
+    typical_net:
+    max_net:
+    fonte: "Parametri da inserire nel Budget: incasso lordo, contributi, tasse e spese."
+    data_fonte: "2026-10-24"
+    nota: >-
+      Non viene inventata una stima. Inserisci i tuoi parametri (ENPAP/INPS,
+      aliquota fiscale e spese) per ottenere il netto; il risultato è una
+      simulazione, non una consulenza fiscale.

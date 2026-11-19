@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Importa email</h1>
+    <p class="lede">
+      Attiva gli avvisi su Immobiliare, Idealista o Subito e lascia che l'app legga
+      la tua casella IMAP. In alternativa salva l'email come file <code>.eml</code>
+      e caricala qui: i link agli annunci diventano schede locali.
+    </p>
+  </div>
+</section>
+
+<section class="panel" style="margin-bottom:1rem">
+  <div class="panel-head">
+    <div>
+      <h2>Lettura automatica IMAP</h2>
+      <p class="small muted">
+        L'app legge solo le email di alert che i portali inviano a te. Non apre
+        Subito, Immobiliare o Idealista e non aggira robots.txt o protezioni anti-bot.
+      </p>
+    </div>
+    {% if imap_configured %}
+    <form method="post" action="/email/imap">
+      <button class="btn" type="submit">Controlla ora</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if imap_configured %}
+  <p class="small">
+    Casella <strong>{{ imap_host }}</strong>, cartella <code>{{ imap_folder }}</code>.
+    Controllo automatico ogni <strong>{{ imap_check_minutes }} minuti</strong>.
+  </p>
+  {% if imap_state.get('last_check') %}
+  <p class="tiny muted" style="margin:.35rem 0 0">
+    Ultimo controllo (UTC): {{ imap_state.get('last_check') }} ·
+    {{ imap_state.get('checked', 0) }} email nell'intervallo ·
+    {{ imap_state.get('fetched', 0) }} nuove ·
+    {{ imap_state.get('created', 0) }} annunci importati.
+  </p>
+  {% else %}
+  <p class="tiny muted" style="margin:.35rem 0 0">Nessun controllo ancora eseguito.</p>
+  {% endif %}
+  <p class="tiny muted" style="margin:.35rem 0 0">
+    La casella è aperta in sola lettura: i messaggi non vengono segnati come letti.
+    L'app conserva solo gli ID già elaborati.
+  </p>
+  {% if imap_state.get('errors') %}
+  <div class="flash flash-warn" style="margin-top:.75rem">
+    {{ imap_state.get('errors')|join('; ') }}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="flash flash-info" style="margin-bottom:.75rem">
+    IMAP non configurata. Puoi comunque usare il caricamento file o incollare il testo qui sotto.
+  </div>
+  <div class="two-col">
+    <div>
+      <h3>Come attivarla</h3>
+      <ol class="help-list">
+        <li>Crea una casella o una cartella dedicata agli avvisi casa.</li>
+        <li>Su Subito, Immobiliare e Idealista salva la ricerca e attiva le email di alert.</li>
+        <li>Compila le variabili <code>IMAP_*</code> in <code>.env</code> e riavvia l'app.</li>
+        <li>Usa una password per app, non la password principale dell'account.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Esempio <code>.env</code></h3>
+      <pre class="path">IMAP_HOST=imap.gmail.com
+IMAP_PORT=993
+IMAP_USER=avvisi-casa@example.it
+IMAP_PASSWORD=password-per-app
+IMAP_FOLDER=INBOX
+IMAP_SSL=1
+IMAP_CHECK_MINUTES=15</pre>
+      <p class="tiny muted" style="margin:.35rem 0 0">
+        Prova manuale: <code>uv run casa-bressanone import-email-imap</code>.
+      </p>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <div>
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Carica un file</h2>
+          <p class="small muted">Formati accettati: .eml, .txt e .html, massimo 5 MB.</p>
+        </div>
+      </div>
+      <form method="post" action="/email/carica" enctype="multipart/form-data" class="stack">
+        <label class="field">
+          <span class="label">File dell'email</span>
+          <input type="file" name="file" accept=".eml,.txt,.html" required>
+        </label>
+        <button class="btn" type="submit">Carica ed elabora</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Incolla il testo</h2>
+          <p class="small muted">Utile se hai solo il corpo dell'email o un frammento HTML.</p>
+        </div>
+      </div>
+      <form method="post" action="/email/incolla" class="stack">
+        <label class="field">
+          <span class="label">Oggetto (facoltativo)</span>
+          <input type="text" name="oggetto" placeholder="Es. Nuovi annunci per la tua ricerca">
+        </label>
+        <label class="field">
+          <span class="label">Testo o HTML dell'email</span>
+          <textarea name="testo" rows="8" placeholder="Incolla qui il contenuto dell'email…"></textarea>
+        </label>
+        <button class="btn" type="submit">Riconosci i link</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Cartella locale</h2>
+          <p class="small muted">Puoi anche copiare i file direttamente in questa cartella e poi elaborarli.</p>
+        </div>
+      </div>
+      <p class="path">{{ inbox_path }}</p>
+      {% if files %}
+      <ul class="file-list">
+        {% for file in files %}
+        <li><span>{{ file.name }}</span><span class="tiny muted">pronto</span></li>
+        {% endfor %}
+      </ul>
+      <form method="post" action="/email/cartella" style="margin-top:.75rem">
+        <button class="btn" type="submit">Elabora {{ files|length }} file</button>
+      </form>
+      {% else %}
+      <p class="small muted" style="margin:0">Nessun file in attesa.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside>
+    <section class="panel">
+      <h3>Come salvare un'email</h3>
+      <ul class="help-list">
+        <li>In Gmail: apri l'email → menu ⋮ → «Scarica messaggio».</li>
+        <li>In Outlook: trascina l'email sul desktop oppure «Salva con nome» in formato .eml.</li>
+        <li>Su macOS Mail: «Archivia come» → formato raw.</li>
+        <li>Se il file non è disponibile, copia il testo nel riquadro qui accanto.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h3>Cosa viene riconosciuto</h3>
+      <ul class="help-list">
+        <li>Link a Immobiliare.it, Idealista.it e Subito.it.</li>
+        <li>Prezzo, locali e m² se compaiono nel testo del link o nelle vicinanze.</li>
+        <li>I link di servizio (disiscrizione, privacy, app) vengono ignorati.</li>
+        <li>Lo stesso annuncio ricevuto più volte non viene duplicato.</li>
+      </ul>
+      <p class="tiny muted" style="margin:.6rem 0 0">
+        I file elaborati vengono spostati in <code>data/email_inbox/importati/</code>.
+      </p>
+    </section>
+  </aside>
+</div>
+
+{% if offers %}
+<section class="panel" style="margin-top:1.25rem">
+  <div class="panel-head">
+    <div>
+      <h2>Ultimi annunci da email</h2>
+      <p class="small muted">Apri la scheda per vedere le fonti e i dettagli.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Annuncio</th><th>Canone</th><th>Importato</th><th></th></tr></thead>
+      <tbody>
+        {% for offer in offers %}
+        <tr>
+          <td>{{ offer.listing.title }}</td>
+          <td>{{ offer.listing.total_monthly|euro }}</td>
+          <td>{{ offer.first_seen_at|date_it }}</td>
+          <td><a class="btn btn-sm btn-ghost" href="/annunci/{{ offer.listing_id }}">Apri</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Importa annuncio</h1>
+    <p class="lede">
+      Quando un portale blocca la raccolta automatica, incolla qui il link e i dati che vedi.
+      L'annuncio entra nella ricerca locale, nella mappa e nel confronto prezzi.
+      Per Subito, Immobiliare e Idealista puoi anche usare le
+      <a href="/email">email di alert</a>, lette automaticamente via IMAP se configurata.
+    </p>
+  </div>
+</section>
+
+{% if error %}
+<div class="flash flash-errore" style="width:100%; margin:0 0 1rem">{{ error }}</div>
+{% endif %}
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Dati dell'annuncio</h2>
+        <p class="small muted">Solo il link è obbligatorio; gli altri campi migliorano filtri e mappa.</p>
+      </div>
+    </div>
+
+    <form method="post" action="/importa" class="stack">
+      <div class="form-grid">
+        <label class="field full">
+          <span class="label">Link dell'annuncio *</span>
+          <input type="url" name="url" required placeholder="https://www.immobiliare.it/annunci/…"
+                 value="{{ form_values.get('url', '') if form_values else '' }}">
+          <span class="hint">Copia l'indirizzo dalla barra del browser.</span>
+        </label>
+
+        <label class="field full">
+          <span class="label">Titolo</span>
+          <input type="text" name="title" maxlength="300" placeholder="Es. Trilocale luminoso in centro"
+                 value="{{ form_values.get('title', '') if form_values else '' }}">
+          <span class="hint">Se vuoto, proviamo a ricavarlo dal link.</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Canone mensile</span>
+          <input type="number" name="price_month" min="0" step="10" placeholder="900"
+                 value="{{ form_values.get('price_month', '') if form_values else '' }}" inputmode="numeric">
+          <span class="hint">Solo affitto, senza spese.</span>
+        </label>
+        <label class="field">
+          <span class="label">Locali</span>
+          <input type="number" name="rooms" min="1" max="20" placeholder="3"
+                 value="{{ form_values.get('rooms', '') if form_values else '' }}" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="label">Superficie</span>
+          <input type="number" name="size_m2" min="0" step="1" placeholder="75"
+                 value="{{ form_values.get('size_m2', '') if form_values else '' }}" inputmode="numeric">
+          <span class="hint">m²</span>
+        </label>
+        <label class="field">
+          <span class="label">Arredamento</span>
+          <select name="furnished">
+            <option value="">Non so</option>
+            <option value="si">Arredato</option>
+            <option value="no">Non arredato</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="label">Spese</span>
+          <select name="expenses_included">
+            <option value="">Non so</option>
+            <option value="si">Incluse nel canone</option>
+            <option value="no">Escluse</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="label">Importo spese</span>
+          <input type="number" name="expenses_amount" min="0" step="10" placeholder="80"
+                 value="{{ form_values.get('expenses_amount', '') if form_values else '' }}" inputmode="numeric">
+          <span class="hint">€/mese, se indicate.</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Indirizzo o zona</span>
+          <input type="text" name="address" placeholder="Via Bastioni Minori"
+                 value="{{ form_values.get('address', '') if form_values else '' }}">
+        </label>
+        <label class="field">
+          <span class="label">Comune</span>
+          <input type="text" name="city" value="{{ form_values.get('city', 'Bressanone') if form_values else 'Bressanone' }}">
+        </label>
+
+        <label class="field">
+          <span class="label">Contatto</span>
+          <input type="text" name="contact" placeholder="Nome, telefono o email"
+                 value="{{ form_values.get('contact', '') if form_values else '' }}">
+        </label>
+        <label class="field">
+          <span class="label">Immagine (URL)</span>
+          <input type="url" name="image_url" placeholder="https://…"
+                 value="{{ form_values.get('image_url', '') if form_values else '' }}">
+        </label>
+
+        <label class="field full">
+          <span class="label">Descrizione o testo dell'annuncio</span>
+          <textarea name="description" placeholder="Incolla qui il testo: prezzo, m², locali e spese vengono riconosciuti automaticamente se lasci i campi vuoti.">{{ form_values.get('description', '') if form_values else '' }}</textarea>
+        </label>
+      </div>
+
+      <div class="row-between">
+        <button class="btn" type="submit">Importa nella ricerca</button>
+        <span class="tiny muted">Salvataggio locale, nessun invio al portale.</span>
+      </div>
+    </form>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h3>Come funziona</h3>
+      <ul class="help-list">
+        <li>Il link viene normalizzato e usato come identificatore: reimportarlo aggiorna la stessa scheda.</li>
+        <li>Se lo stesso immobile è già presente da Subito o da un'email, viene unito alla scheda esistente.</li>
+        <li>La posizione usa le coordinate note di Bressanone e frazioni; l'indirizzo esatto non viene inventato.</li>
+        <li>Non aggiriamo CAPTCHA, login o blocchi: questo è il canale manuale previsto.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h3>Rispetta i portali</h3>
+      <p class="small muted">
+        Usa questa funzione per i tuoi trasferimenti personali, senza rivendere o ripubblicare
+        i dati. Le condizioni d'uso dei portali restano valide.
+      </p>
+    </section>
+  </aside>
+</div>
+
+{% if offers %}
+<section class="panel" style="margin-top:1.25rem">
+  <div class="panel-head">
+    <div>
+      <h2>Ultimi import manuali</h2>
+      <p class="small muted">Le schede restano attive finché non le rimuovi dal database.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Annuncio</th><th>Canone</th><th>Importato</th><th></th></tr></thead>
+      <tbody>
+        {% for offer in offers %}
+        <tr>
+          <td>{{ offer.listing.title }}</td>
+          <td>{{ offer.listing.total_monthly|euro }}</td>
+          <td>{{ offer.first_seen_at|date_it }}</td>
+          <td><a class="btn btn-sm btn-ghost" href="/annunci/{{ offer.listing_id }}">Apri</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Monitoraggio</h1>
+    <p class="lede">
+      L'app controlla le pagine di IPES, Provincia e Comune e mostra cosa è cambiato.
+      Le regole dei sussidi restano scritte a mano: il monitoraggio non le modifica.
+    </p>
+  </div>
+  <form method="post" action="/monitoraggio/controlla">
+    <button class="btn" type="submit">Controlla ora</button>
+    <p class="tiny muted" style="margin:.35rem 0 0; max-width:26ch">
+      Il controllo può richiedere qualche secondo per pagina.
+    </p>
+  </form>
+</section>
+
+<div class="disclaimer" style="margin-bottom:1.25rem">
+  <strong>Nota.</strong> Un cambiamento di pagina non significa automaticamente che i requisiti
+  siano cambiati. Apri la fonte, leggi il testo e aggiorna <code>app/rules/benefits.yaml</code>
+  solo dopo aver verificato. La data di ultima verifica va aggiornata a mano.
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Pagine monitorate</h2>
+      <p class="small muted">Elenco definito in <code>app/rules/official_pages.yaml</code>.</p>
+    </div>
+  </div>
+
+  {% if pages %}
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Pagina</th>
+          <th>Stato</th>
+          <th>Ultimo controllo</th>
+          <th>Ultima modifica</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for page in pages %}
+        <tr>
+          <td>
+            <strong>{{ page.name }}</strong><br>
+            <a class="tiny" href="{{ page.url|safe_url }}" target="_blank" rel="noopener noreferrer">{{ page.url }}</a>
+          </td>
+          <td><span class="status status-{{ page.last_status }}">{{ page.last_status }}</span></td>
+          <td>{{ page.last_checked_at|date_it }}</td>
+          <td>{{ page.last_changed_at|date_it }}</td>
+          <td>
+            {% if page.diff_excerpt %}
+            <details class="diff">
+              <summary>Vedi differenze</summary>
+              <pre class="diff">{{ page.diff_excerpt }}</pre>
+            </details>
+            {% endif %}
+            {% if page.last_error %}
+            <div class="tiny" style="color:var(--danger); max-width:28ch">{{ page.last_error }}</div>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Nessuna pagina configurata.</p>
+  {% endif %}
+</section>
+{% endblock %}
