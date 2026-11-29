@@ -179,7 +179,14 @@ class GroqClient:
         return [model["id"] for model in await self.list_models_detailed()]
 
     async def list_models_detailed(self) -> list[dict]:
-        """Modelli disponibili con contesto e stato, gia' filtrati."""
+        """Modelli disponibili con contesto e stato, gia' filtrati.
+
+        Robusto: accetta `data` o `models`; `id` o `name`; contesto sotto
+        `context_length`/`context_window`/`context`/`max_context`/`max_tokens`.
+        NON restituisce una lista vecchia: su errore rete/HTTP/auth o payload
+        inespettato restituisce `[]` (lista vuota). Il chiamante puo' poi
+        mostrare `model_smart` + messaggio.
+        """
         if not self.available:
             return []
         try:
@@ -192,22 +199,54 @@ class GroqClient:
         except Exception:
             return []
 
+        raw: list = []
+        if isinstance(payload, list):
+            raw = payload
+        elif isinstance(payload, dict):
+            for key in ("data", "models", "result", "items"):
+                value = payload.get(key)
+                if isinstance(value, list):
+                    raw = value
+                    break
+
         models: list[dict] = []
-        for item in payload.get("data", []) if isinstance(payload, dict) else []:
-            name = str(item.get("id") or "")
-            lowered = name.lower()
-            if any(bad in lowered for bad in ("whisper", "tts", "guard", "embed", "safeguard")):
+        for item in raw:
+            if isinstance(item, str):
+                name = item.strip()
+                item = {"id": name}
+            elif isinstance(item, dict):
+                name = str(item.get("id") or item.get("name") or item.get("model") or "").strip()
+            else:
                 continue
+            lowered = name.lower()
             if not name:
                 continue
+            if any(bad in lowered for bad in ("whisper", "tts", "guard", "embed", "safeguard", "rerank", "moderation")):
+                continue
+            context = (
+                item.get("context_length")
+                or item.get("context_window")
+                or item.get("context")
+                or item.get("max_context")
+                or item.get("max_input_tokens")
+                or item.get("max_tokens")
+            )
             models.append(
                 {
                     "id": name,
-                    "context_length": item.get("context_length") or item.get("context_window"),
+                    "context_length": context,
                     "active": bool(item.get("active", True)),
                 }
             )
-        return sorted(models, key=lambda m: m["id"])
+        # dedup + ordina
+        seen: set[str] = set()
+        out: list[dict] = []
+        for m in sorted(models, key=lambda m: m["id"].lower()):
+            if m["id"] in seen:
+                continue
+            seen.add(m["id"])
+            out.append(m)
+        return out
 
     async def chat(
         self,
