@@ -1977,14 +1977,7 @@ async function toggleWatch() {
 async function deleteWatch() {
   if (!state.watch) return;
   const w = state.watch;
-  const ok = await chiediConferma({
-    titolo: "Eliminare la ricerca?",
-    testo: `La ricerca <b>${esc(w.from_place)} → ${esc(w.to_place)}</b> e le sue offerte vengono cancellate. Non si può annullare.`,
-    conferma: "Elimina",
-    danger: true,
-    digita: `${w.from_place} → ${w.to_place}`,
-  });
-  if (!ok) return;
+  // Nessuna conferma: la cancellazione e' immediata (richiesto dall'utente).
   try {
     await api(`/api/watches/${w.id}`, { method: "DELETE" });
     state.selectedId = null;
