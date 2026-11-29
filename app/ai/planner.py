@@ -233,6 +233,8 @@ def _access_cost(offer: Offer, ctx: SearchContext) -> float:
     fuori citta' invece richiede un mezzo, e quello si stima. Con il punto
     esatto si usa il percorso a piedi reale (mappe), se c'e'.
     """
+    if (offer.details or {}).get("partenza_alternativa"):
+        return 0.0
     esatto = ctx.from_point_lat is not None and ctx.from_point_lon is not None
     percorso = (offer.details or {}).get("piedi_pickup")
     if esatto and isinstance(percorso, dict):

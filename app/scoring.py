@@ -121,7 +121,9 @@ def _time_score(offer: Offer, ctx: SearchContext) -> float:
 
 
 def _proximity_score(offer: Offer, ctx: SearchContext) -> float:
-    distances = [d for d in (offer.pickup_distance_km(ctx), offer.dropoff_distance_km(ctx)) if d is not None]
+    partenza_alternativa = bool((offer.details or {}).get("partenza_alternativa"))
+    pickup = None if partenza_alternativa else offer.pickup_distance_km(ctx)
+    distances = [d for d in (pickup, offer.dropoff_distance_km(ctx)) if d is not None]
     if not distances:
         return 62.0
     worst = max(distances)
@@ -143,6 +145,8 @@ def _access_cost(offer: Offer, ctx: SearchContext) -> float:
     fuori citta' invece richiede un mezzo, e quello si stima. Con il punto
     esatto si usa il percorso a piedi reale (mappe), se c'e'.
     """
+    if (offer.details or {}).get("partenza_alternativa"):
+        return 0.0
     esatto = ctx.from_point_lat is not None and ctx.from_point_lon is not None
     percorso = (offer.details or {}).get("piedi_pickup")
     if esatto and isinstance(percorso, dict):

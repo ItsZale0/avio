@@ -289,23 +289,67 @@ async def execute_run(watch_id: int, trigger: str = "schedule") -> dict[str, Any
             )
             run_id = int(cursor.lastrowid)
 
-        ctx = build_context(watch)
+        # Origini flessibili: "Thiene/Schio -> Bressanone" cerca da tutti i
+        # punti di partenza in parallelo e confronta tutto insieme.
+        from .flexible_origins import split_origins
+        from .. import geo as geo_service
+
+        origins = split_origins(watch.get("from_place")) or [watch.get("from_place") or ""]
+        base_watch = {**watch, "from_place": origins[0]}
+
         # I punti di ritrovo indicati a parole possono non avere le
         # coordinate: si risolvono qui (una volta sola) per calcolare il
         # tempo a piedi reale.
-        await _resolve_points(watch)
-        ctx = build_context(watch)
+        await _resolve_points(base_watch)
+        ctx = build_context(base_watch)
         adapters = get_adapters(watch["sources"])
-        results = await asyncio.gather(*(_run_adapter(adapter, ctx) for adapter in adapters))
+
+        # Contesti per ogni origine (la prima e' quella "ufficiale").
+        contexts: list[tuple[str, SearchContext]] = [(origins[0], ctx)]
+        for origin in origins[1:]:
+            sub = {
+                **watch,
+                "from_place": origin,
+                "from_lat": None,
+                "from_lon": None,
+                "from_point": None,
+                "from_point_lat": None,
+                "from_point_lon": None,
+            }
+            try:
+                lat, lon, _ = await geo_service.resolve_place(origin)
+            except Exception:  # noqa: BLE001
+                lat = lon = None
+            sub["from_lat"] = lat
+            sub["from_lon"] = lon
+            contexts.append((origin, build_context(sub)))
+
+        results = await asyncio.gather(
+            *(
+                _run_adapter(adapter, origin_ctx)
+                for _origin, origin_ctx in contexts
+                for adapter in adapters
+            )
+        )
 
         offers: list[Offer] = []
         errors: list[str] = []
         hints: list[str] = []
-        for result, error in results:
+        n_adapters = len(adapters)
+        for idx, (result, error) in enumerate(results):
+            origin_index = idx // n_adapters if n_adapters else 0
+            origin_name = contexts[origin_index][0] if contexts else origins[0]
             offers.extend(result.offers)
             hints.extend(result.hints)
             if error:
                 errors.append(error)
+            # Partenza da un'origine secondaria: marcata, senza costo di accesso.
+            if origin_index > 0:
+                for offer in result.offers:
+                    details = dict(offer.details or {})
+                    details.setdefault("partenza_alternativa", True)
+                    details.setdefault("origine_alternativa", origin_name)
+                    offer.details = details
 
         prefs = _prefs_of(watch)
         gathered = _dedupe(offers)
@@ -383,6 +427,8 @@ async def execute_run(watch_id: int, trigger: str = "schedule") -> dict[str, Any
                 str(c.get("via") or "").strip().lower()
                 for c in (confronti or [])
             }
+            # Origini gia' scelte esplicitamente dall'utente: non risuggerirle.
+            escludi |= {o.strip().lower() for o in origins if o and o.strip()}
             nearby = await nearby_origins.analyze_nearby_origins(
                 gathered,
                 ctx,

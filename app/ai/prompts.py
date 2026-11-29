@@ -13,7 +13,7 @@ Oggi e' {today} (fuso Europe/Rome). Anno corrente: {year}.
 
 Schema JSON:
 {{
-  "from_place": "città di partenza o null",
+  "from_place": "città di partenza o null; ORIGINI MULTIPLE: se l'utente indica più partenze ("Thiene/Schio", "Thiene o Schio", "Thiene, Schio") mettile tutte separate da / (es. "Thiene/Schio") o come detto; null se ignoto",
   "to_place": "città o luogo di arrivo o null",
   "arrive_by": "YYYY-MM-DDTHH:MM:SS (ora locale italiana) o null",
   "depart_after": "YYYY-MM-DDTHH:MM:SS o null",
@@ -40,6 +40,8 @@ Regole:
 - Se non c'e' nemmeno il giorno, arrive_by = null.
 - "domani" = domani, "dopodomani" = +2 giorni, "il 22" = il 22 del mese corrente (o del prossimo se già passato), "weekend" = sabato prossimo.
 - Non inventare la destinazione se non e' deducibile.
+- ORIGINI MULTIPLE: non ridurre mai a una sola partenza se l'utente ne indica diverse; l'app cerca da tutti i punti in parallelo e confronta.
+- FILTRI NON RIGIDI: se l'utente è aperto ("non importa l'orario esatto", "quando vuoi", "flexibile", "ovunque nelle vicinanze"), non inventare vincoli: lascia null i campi non indicati e usa la flessibilità (flexible_days, flex_arrive_from/until, radius_km più ampio).
 - FLESSIBILITA' (importante): se l'utente indica una finestra precisa ("dal 12 alle 14 al 13 alle 18", "flessibile da giovedi' ore 8 a venerdi' ore 20", "posso partire dal 12 alle 8 e arrivare entro il 13 alle 18"), usa "depart_after" per l'inizio della partenza e "flex_arrive_until" (e/o "flex_arrive_from") per la finestra di arrivo. Mantieni "arrive_by" come scadenza principale richiesta; metti in "flex_arrive_until" l'estremo finale se e' diverso o piu' ampio. NON usare "flexible_days" per finestre con giorno e ora specifici.
 - In "questions" metti al massimo 2 domande davvero utili, solo se mancano dati che cambierebbero il piano (es. entro che ora, budget, flessibilita' sul giorno, bagagli, disponibilita' a cambi).
 - Se mancano pochi dati, meglio nessuna domanda.

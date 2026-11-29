@@ -1031,6 +1031,27 @@ async def parse_trip_text(text: str) -> dict[str, Any]:
 
     data = chat.json()
     if not data:
+        # Riprova una volta con un'istruzione più severa: il modello ha
+        # risposto ma senza JSON valido.
+        retry = await client.chat(
+            [
+                {"role": "system", "content": system},
+                {"role": "user", "content": clean},
+                {
+                    "role": "user",
+                    "content": "Il tuo output precedente non era JSON valido. Rispondi SOLO con un oggetto JSON valido, senza testo attorno.",
+                },
+            ],
+            json_mode=True,
+            max_tokens=1800,
+            temperature=0.0,
+            timeout=30,
+        )
+        log_call("parse", watch_id=None, run_id=None, result=retry)
+        data = retry.json() if retry.ok else None
+        if data:
+            chat = retry
+    if not data:
         return {"ok": False, "error": "Risposta AI non leggibile"}
 
     parsed = {
