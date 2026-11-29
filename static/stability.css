@@ -1,0 +1,61 @@
+/* AVIO — stabilità layout + menù fluidi (additive, non tocca app.js).
+ * Previene overflow orizzontale, scroll/overscroll caotici, testo che sfora,
+ * griglie che "esplodono", tocchi troppo piccoli, e movimento non richiesto.
+ */
+
+/* niente scroll orizzontale / elementi che sforano */
+html, body { max-width: 100%; overflow-x: clip; }
+* { min-width: 0; }
+img, svg, video, canvas, table { max-width: 100%; height: auto; }
+
+/* parole lunghe / URL non spezzano il layout */
+p, li, h1, h2, h3, h4, small, .watch-route, .plan-title, .noplan-motivo,
+.conf-via, .conf-tratte, .ps-main, .field-hint { overflow-wrap: anywhere; word-break: break-word; }
+
+/* figli di griglia/flex non sforano */
+.rail, .sidebar, .content, .layout, .tab-panel, .tab-pane, .detail,
+.stat-grid, .grid-2, .field, .inline-field { min-width: 0; }
+
+/* scorrimento stabile e contenuto che non "scappa" */
+.content, .sidebar, .tab-panel, .tab-pane, .plan-steps, .watch-list,
+.scroll, .scrollable { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-gutter: stable; }
+
+/* niente doppio tocco zoom accidentale su controlli */
+button, .btn, .icon-btn, .tab, .chip, label, summary, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* tap target minimo M3 (48px) su touch */
+@media (hover: none) and (pointer: coarse) {
+  button, .btn, .btn.tiny, .btn.small, .icon-btn, .tab, .chip, summary, .rail-btn,
+  input[type="checkbox"], input[type="radio"], select { min-height: 44px; }
+  .icon-btn { min-width: 44px; }
+}
+
+/* ================= menù più snelli e fluidi ================= */
+/* menù/popover non sfociano fuori viewport; scroll interno se serve */
+.group-menu .menu, .menu, [role="menu"], details > .menu {
+  max-height: min(70vh, 420px); overflow: auto; overscroll-behavior: contain;
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  box-shadow: var(--md-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.2));
+  z-index: 50;
+}
+/* schede/pannelli impilati con gap costante, niente margini caotici */
+.tab-pane { display: block; }
+.tab-pane:not(.active) { display: none; }
+.field + .field, .section-title + .field { margin-top: var(--space-sm, 12px); }
+.section-title { margin: var(--space-lg, 24px) 0 var(--space-xs, 8px); }
+/* impostazioni: colonne che si adattano senza sbandare */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md, 16px); }
+/* righe di azione a capo invece di overflow */
+.inline-field, .field.inline-field, .detail-actions, .empty-tab-actions, .noplan-actions {
+  display: flex; flex-wrap: wrap; gap: var(--space-xs, 8px); align-items: center;
+}
+
+/* accessibilità movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* safe-area su mobile (notch) */
+@supports (padding: max(0px)) {
+  body { padding-left: max(0px, env(safe-area-inset-left)); padding-right: max(0px, env(safe-area-inset-right)); }
+}

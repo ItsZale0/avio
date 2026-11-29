@@ -2921,36 +2921,67 @@ async function pushOnWatches(opzioni = {}) {
 async function enablePush(opzioni = {}) {
   const alsoWatches = opzioni.alsoWatches === true;
   const hint = $("#pushStatus");
+  const safeHint = (msg, cls) => { if (hint) { hint.textContent = msg; hint.className = cls || "field-hint"; } };
+
+  // Guardie preliminari con messaggi chiari (non si blocca in silenzio).
+  if (!pushSupported()) {
+    const msg = "servono una connessione HTTPS e un browser con supporto alle notifiche";
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
+  }
+  if (pushInAppBrowser()) {
+    const msg = "apri AVIO in Chrome o nell'app installata: dai browser dentro un'altra app le notifiche non si attivano";
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
+  }
+  if (pushIsIos() && !pushIsStandalone()) {
+    const msg = "aggiungi prima AVIO alla schermata Home e riapri l'app da li'";
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
+  }
+
+  // Permesso: se gia' negato, non si puo' ri-chiedere; serve il reset dalle impostazioni.
+  if (typeof Notification !== "undefined" && Notification.permission === "denied") {
+    const msg = "permesso notifiche negato: riattivalo dalle impostazioni del sito (Chrome: Notifiche), poi riprova";
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
+  }
+
+  let permission;
   try {
-    if (!pushSupported()) {
-      throw new Error("servono una connessione https e un browser con supporto alle notifiche");
+    permission = await Notification.requestPermission();
+  } catch (_) {
+    permission = Notification.permission;
+  }
+  if (permission !== "granted") {
+    const msg = permission === "denied"
+      ? "permesso negato: riattivalo dalle impostazioni del sito in Chrome"
+      : "permesso non concesso: tocca di nuovo e accetta";
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
+  }
+
+  // Parte 1: server + service worker + sottoscrizione + registrazione.
+  try {
+    let data;
+    try {
+      data = await api("/api/push/status");
+    } catch (e) {
+      throw new Error("non riesco a leggere lo stato push dal server: " + (e && e.message ? e.message : e));
     }
-    if (pushInAppBrowser()) {
-      throw new Error("apri AVIO in Chrome: nel browser di un'altra app le notifiche non si attivano");
-    }
-    if (pushIsIos() && !pushIsStandalone()) {
-      throw new Error("aggiungi prima AVIO alla schermata Home e riapri l'app da li'");
-    }
-    const permission = await Notification.requestPermission();
-    if (permission !== "granted") {
-      throw new Error("permesso negato: riattivalo dalle impostazioni del sito in Chrome");
-    }
-    const data = await api("/api/push/status");
-    if (!data.available) throw new Error("il server non ha la libreria push installata");
+    if (!data || !data.available) throw new Error("il server non ha la libreria push installata (pywebpush)");
+
     const registration = await pushRegistration();
     if (!registration) throw new Error("service worker non disponibile: ricarica la pagina");
     let subscription = await registration.pushManager.getSubscription();
-    // Chiave del server cambiata: l'iscrizione vecchia va rifatta, altrimenti
-    // il telefono resta collegato ma non riceve nulla.
     if (subscription && !pushSameServerKey(subscription, data.public_key)) {
-      await subscription.unsubscribe();
+      try { await subscription.unsubscribe(); } catch (_) {}
       subscription = null;
     }
     if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(data.public_key),
-      });
+      try {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(data.public_key),
+        });
+      } catch (e) {
+        throw new Error("il browser non ha potuto creare l'iscrizione push: " + (e && e.message ? e.message : e));
+      }
     }
     const json = subscription.toJSON();
     await api("/api/push/subscribe", {
@@ -2961,18 +2992,18 @@ async function enablePush(opzioni = {}) {
         label: pushDeviceLabel(),
       }),
     });
-    if (alsoWatches) await pushOnWatches({ silenzioso: true });
-    await renderPushStatus();
-    await aggiornaBannerPush();
-    return true;
   } catch (error) {
-    if (hint) {
-      hint.textContent = "Errore: " + error.message;
-      hint.className = "field-hint err";
-    }
-    toast("Notifiche non attivate: " + error.message, "error");
-    return false;
+    const msg = error && error.message ? error.message : String(error);
+    safeHint("Errore: " + msg, "field-hint err"); toast("Notifiche non attivate: " + msg, "error"); return false;
   }
+
+  // Sottoscrizione riuscita: ora gli aggiornamenti di UI NON possono
+  // trasformare il successo in un errore. Ogni step e' protetto.
+  if (alsoWatches) { try { await pushOnWatches({ silenzioso: true }); } catch (_) {} }
+  try { await renderPushStatus(); } catch (_) {}
+  try { await aggiornaBannerPush(); } catch (_) {}
+  toast("Notifiche attivate su questo dispositivo", "ok");
+  return true;
 }
 
 async function disablePush() {
