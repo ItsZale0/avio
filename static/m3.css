@@ -72,7 +72,7 @@ h3 { font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-
 /* ---------- M3 TEXT FIELDS ---------- */
 input[type="text"], input[type="search"], input[type="number"], input[type="email"],
 input[type="password"], input[type="datetime-local"], input[type="date"], input[type="time"],
-select, textarea, .field, .input {
+select, textarea, .input {
   background: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
   border: 1px solid var(--md-sys-color-outline);
@@ -86,7 +86,7 @@ input::placeholder, textarea::placeholder { color: var(--md-sys-color-on-surface
 label, .field-hint, .side-label { color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-small-size); }
 
 /* ---------- M3 CHIPS / PILLS ---------- */
-.pill, .chip, .badge, .tabcount, .crit, .alt-profile, .conf-delta .pill {
+.pill, .badge, .tabcount, .crit, .alt-profile, .conf-delta .pill {
   border-radius: var(--md-sys-shape-corner-small);
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface-variant);
