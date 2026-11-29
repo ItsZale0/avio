@@ -188,6 +188,16 @@ class SettingsIn(BaseModel):
     ai_model_smart: str | None = None
     ai_model_fast: str | None = None
     gtfs_enabled: str | None = None
+    # Provider LLM compatibile OpenAI + chiavi aggiuntive
+    ai_provider: str | None = None
+    ai_base_url: str | None = None
+    ai_api_key: str | None = None
+    ai_api_keys: str | None = None
+    ai_api_key_2: str | None = None
+    ai_api_key_3: str | None = None
+    groq_api_key_2: str | None = None
+    groq_api_key_3: str | None = None
+    groq_api_keys: str | None = None
     # Lista JSON degli abbonamenti in corso (globali per l'utente).
     passes: str | None = None
     # Agevolazione X-GO: "giovane" / "senior" / "".

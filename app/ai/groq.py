@@ -1,7 +1,21 @@
-"""Client minimale per Groq (endpoint compatibile OpenAI chat/completions).
+"""Client minimale per LLM **compatibili OpenAI** (chat/completions).
 
 Nessuna dipendenza extra: usa httpx come il resto del progetto. Se manca la
 chiave API o il provider risponde male, il chiamante degrada con grazia.
+
+Provider supportati (qualsiasi endpoint OpenAI-compatible):
+- **Groq** (default, gratis, bassa latenza): https://api.groq.com/openai/v1
+- **OpenRouter** (centinaia di modelli, `:free`, grande contesto): https://openrouter.ai/api/v1
+- **Cerebras** (velocissimo, gratis, contesto ampio): https://api.cerebras.ai/v1
+- **SambaNova** (gratis, contesto ampio): https://api.sambanova.ai/v1
+- **Google AI Studio / Gemini** (OpenAI-compatible): https://generativelanguage.googleapis.com/v1beta/openai
+- **Mistral** (gratis tier): https://api.mistral.ai/v1
+- **Together**, **Fireworks**, **NVIDIA NIM**, **Cloudflare Workers AI**,
+  **GitHub Models**, **OpenAI**, e **locali** (Ollama http://localhost:11434/v1,
+  LM Studio http://localhost:1234/v1, vLLM...).
+
+Scegli provider + base URL + chiave + modelli dalle impostazioni. Sono
+supportate **più chiavi API** (rotazione automatica su 401/403/429).
 """
 
 from __future__ import annotations
@@ -9,15 +23,16 @@ from __future__ import annotations
 import asyncio
 import json
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
 
 from ..services import settings as app_settings
 
-API_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODELS_URL = "https://api.groq.com/openai/v1/models"
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+API_URL = GROQ_BASE_URL + "/chat/completions"
+MODELS_URL = GROQ_BASE_URL + "/models"
 
 # Modelli gratuiti Groq usati di default. Sovrascrivibili dalle impostazioni.
 # Nota: il free tier cambia nel tempo; la lista di fallback include i modelli
@@ -75,40 +90,85 @@ class GroqError(RuntimeError):
     pass
 
 
+def _split_keys(*values: Any) -> list[str]:
+    out: list[str] = []
+    for value in values:
+        if not value:
+            continue
+        if isinstance(value, (list, tuple)):
+            parts = [str(v) for v in value]
+        else:
+            parts = str(value).replace(";", "\n").splitlines()
+        for piece in parts:
+            for sub in piece.split(","):
+                key = sub.strip()
+                if key and key not in out:
+                    out.append(key)
+    return out
+
+
 class GroqClient:
-    def __init__(self, api_key: str, model_smart: str | None = None, model_fast: str | None = None):
-        self.api_key = (api_key or "").strip()
+    def __init__(
+        self,
+        api_key: str,
+        model_smart: str | None = None,
+        model_fast: str | None = None,
+        *,
+        base_url: str | None = None,
+        provider: str | None = None,
+        extra_keys: list[str] | None = None,
+    ):
+        keys = _split_keys(api_key, extra_keys)
+        self.api_keys: list[str] = keys
+        self.api_key = keys[0] if keys else ""
         self.model_smart = (model_smart or DEFAULT_SMART).strip() or DEFAULT_SMART
         self.model_fast = (model_fast or DEFAULT_FAST).strip() or DEFAULT_FAST
+        self.provider = (provider or "groq").strip().lower() or "groq"
+        base = (base_url or "").strip().rstrip("/")
+        if not base:
+            base = GROQ_BASE_URL
+        # Accetta sia la root ".../v1" sia un URL completo .../chat/completions
+        if base.endswith("/chat/completions"):
+            self.api_url = base
+            self.models_url = base.rsplit("/chat/completions", 1)[0] + "/models"
+        else:
+            self.api_url = base + "/chat/completions"
+            self.models_url = base + "/models"
         self.last_model: str | None = None
         self.total_tokens = 0
 
     @property
     def available(self) -> bool:
-        return bool(self.api_key)
+        return bool(self.api_keys)
+
+    @property
+    def is_groq(self) -> bool:
+        return self.provider == "groq" and self.api_url.startswith(GROQ_BASE_URL)
 
     def _model_order(self, requested: str | None) -> list[str]:
         order = [requested or self.model_smart]
-        for candidate in (self.model_smart, self.model_fast, *FALLBACK_MODELS):
+        for candidate in (self.model_smart, self.model_fast):
             if candidate and candidate not in order:
                 order.append(candidate)
+        # I fallback sono id di modello GROQ: solo su Groq. Su provider esterni
+        # (OpenRouter/Ollama/...) un id sconosciuto darebbe 404.
+        if self.is_groq:
+            for candidate in FALLBACK_MODELS:
+                if candidate and candidate not in order:
+                    order.append(candidate)
         return order
 
     async def list_models(self) -> list[str]:
         return [model["id"] for model in await self.list_models_detailed()]
 
     async def list_models_detailed(self) -> list[dict]:
-        """Modelli disponibili con contesto e stato, gia' filtrati.
-
-        Si escludono i modelli che non servono a chattare: audio (whisper,
-        tts), embedding e filtri (guard, safeguard).
-        """
+        """Modelli disponibili con contesto e stato, gia' filtrati."""
         if not self.available:
             return []
         try:
             async with httpx.AsyncClient(timeout=15) as client:
                 response = await client.get(
-                    MODELS_URL, headers={"Authorization": f"Bearer {self.api_key}"}
+                    self.models_url, headers={"Authorization": f"Bearer {self.api_key}"}
                 )
                 response.raise_for_status()
                 payload = response.json()
@@ -126,7 +186,7 @@ class GroqClient:
             models.append(
                 {
                     "id": name,
-                    "context_length": item.get("context_length"),
+                    "context_length": item.get("context_length") or item.get("context_window"),
                     "active": bool(item.get("active", True)),
                 }
             )
@@ -143,32 +203,39 @@ class GroqClient:
         timeout: float = 40.0,
     ) -> ChatResult:
         if not self.available:
-            return ChatResult(ok=False, error="Chiave Groq non configurata")
+            return ChatResult(ok=False, error="Chiave API non configurata")
 
         errors: list[str] = []
         fatal = False
+        keys = self.api_keys or [""]
         for candidate in self._model_order(model):
-            result = await self._once(
-                messages, candidate, json_mode, max_tokens, temperature, timeout
-            )
-            if result.ok and not result.text.strip():
-                # Il modello ha esaurito i token nel ragionamento e non ha
-                # scritto niente: si considera un fallimento e si prova il
-                # modello successivo.
-                result = ChatResult(
-                    ok=False,
-                    error="risposta vuota (token esauriti nel ragionamento)",
-                    model=result.model,
-                    latency_ms=result.latency_ms,
+            for key in keys:
+                # rotazione multi-chiave
+                self.api_key = key
+                result = await self._once(
+                    messages, candidate, json_mode, max_tokens, temperature, timeout
                 )
-            if result.ok:
-                self.last_model = result.model
-                self.total_tokens += result.tokens
-                return result
-            errors.append(f"{candidate}: {result.error}")
+                if result.ok and not result.text.strip():
+                    result = ChatResult(
+                        ok=False,
+                        error="risposta vuota (token esauriti nel ragionamento)",
+                        model=result.model,
+                        latency_ms=result.latency_ms,
+                    )
+                if result.ok:
+                    self.last_model = result.model
+                    self.total_tokens += result.tokens
+                    return result
+                errors.append(f"{candidate}: {result.error}")
+                # Chiave sbagliata/limitata: prova la chiave successiva, poi il modello successivo.
+                key_limited = result.error and any(
+                    token in result.error for token in ("401", "403", "429")
+                )
+                if not key_limited:
+                    break
             if result.error and any(
                 token in result.error for token in ("401", "403", "non configurata")
-            ):
+            ) and len(keys) <= 1:
                 fatal = True
                 break
         detail = "; ".join(errors[:3])
@@ -197,7 +264,7 @@ class GroqClient:
         try:
             async with httpx.AsyncClient(timeout=timeout) as client:
                 response = await client.post(
-                    API_URL,
+                    self.api_url,
                     headers={
                         "Authorization": f"Bearer {self.api_key}",
                         "Content-Type": "application/json",
@@ -221,7 +288,6 @@ class GroqClient:
             )
 
         if response.status_code == 400 and json_mode:
-            # Alcuni modelli rifiutano response_format: riprovo in testo libero.
             return await self._once(
                 messages, model, False, max_tokens, temperature, timeout, attempt + 1
             )
@@ -249,10 +315,30 @@ class GroqClient:
 
 def client_from_settings() -> GroqClient:
     values = app_settings.get_all()
+    base_url = (values.get("ai_base_url") or values.get("AI_BASE_URL") or "").strip()
+    provider = (values.get("ai_provider") or "").strip().lower()
+    if not provider:
+        provider = "groq" if not base_url or base_url.startswith(GROQ_BASE_URL) else "openai_compatible"
+    api_key = (
+        values.get("ai_api_key")
+        or values.get("groq_api_key")
+        or ""
+    )
+    extra_keys = _split_keys(
+        values.get("ai_api_keys"),
+        values.get("ai_api_key_2"),
+        values.get("ai_api_key_3"),
+        values.get("groq_api_key_2"),
+        values.get("groq_api_key_3"),
+        values.get("groq_api_keys"),
+    )
     return GroqClient(
-        values.get("groq_api_key", ""),
+        api_key,
         model_smart=values.get("ai_model_smart"),
         model_fast=values.get("ai_model_fast"),
+        base_url=base_url or None,
+        provider=provider,
+        extra_keys=extra_keys,
     )
 
 

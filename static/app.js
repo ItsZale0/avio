@@ -2301,6 +2301,10 @@ async function openSettings() {
     impostaValore("#sQuietFrom", s.quiet_from);
     impostaValore("#sQuietTo", s.quiet_to);
     impostaValore("#sGroqKey", s.groq_api_key);
+    impostaValore("#sAiProvider", s.ai_provider);
+    impostaValore("#sAiBaseUrl", s.ai_base_url);
+    impostaValore("#sAiKey2", s.groq_api_key_2);
+    impostaValore("#sAiKeys", s.groq_api_keys);
     impostaChecked("#sAiEnabled", s.ai_enabled, "1");
     impostaChecked("#sGtfsEnabled", s.gtfs_enabled, "1");
     impostaTesto("#aiTestResult", "");
@@ -2419,6 +2423,10 @@ function settingsPayload() {
   return {
     ...personal,
     groq_api_key: val("#sGroqKey"),
+    ai_provider: val("#sAiProvider"),
+    ai_base_url: val("#sAiBaseUrl"),
+    groq_api_key_2: val("#sAiKey2"),
+    groq_api_keys: val("#sAiKeys"),
     xgo: val("#sXgo"),
     // Gli abbonamenti globali: una lista JSON di {tipo}.
     passes: JSON.stringify(
