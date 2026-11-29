@@ -2969,19 +2969,46 @@ async function enablePush(opzioni = {}) {
 
     const registration = await pushRegistration();
     if (!registration) throw new Error("service worker non disponibile: ricarica la pagina");
+    // Assicurati che il service worker sia ATTIVO e aggiornato.
+    try { await registration.update(); } catch (_) {}
+    try { await navigator.serviceWorker.ready; } catch (_) {}
+
+    // Chiave VAPID valida: base64url, 65 byte, punto non compresso (0x04).
+    const applicationServerKey = urlBase64ToUint8Array(data.public_key || "");
+    if (applicationServerKey.length !== 65 || applicationServerKey[0] !== 4) {
+      throw new Error("chiave VAPID del server non valida (servono 65 byte base64url, 0x04). Ricarica o ricrea le chiavi push.");
+    }
+
     let subscription = await registration.pushManager.getSubscription();
     if (subscription && !pushSameServerKey(subscription, data.public_key)) {
       try { await subscription.unsubscribe(); } catch (_) {}
       subscription = null;
     }
     if (!subscription) {
+      const trySubscribe = () => registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey });
       try {
-        subscription = await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(data.public_key),
-        });
+        subscription = await trySubscribe();
       } catch (e) {
-        throw new Error("il browser non ha potuto creare l'iscrizione push: " + (e && e.message ? e.message : e));
+        const detail = String((e && e.message) || e || "");
+        const pushServiceError = /push service error|registration failed|abort/i.test(detail);
+        if (pushServiceError) {
+          // Svuota l'eventuale iscrizione parziale e riprova una volta.
+          try { const old = await registration.pushManager.getSubscription(); if (old) await old.unsubscribe(); } catch (_) {}
+          await new Promise((r) => setTimeout(r, 500));
+          try {
+            subscription = await trySubscribe();
+          } catch (e2) {
+            throw new Error(
+              "il browser non ha potuto creare l'iscrizione push (" + detail + "). " +
+              "Cause tipiche: connessione al servizio push del browser bloccata (rete/firewall/VPN/Brave shields), " +
+              "service worker non attivo (ricarica pagina, togli i dati del sito), permesso notifiche negato, " +
+              "o non sei su HTTPS. Prova Chrome/Edge, togli blocchi, 'disattiva' e riprova. " +
+              ((e2 && e2.message) ? ("[" + e2.message + "]") : "")
+            );
+          }
+        } else {
+          throw new Error("il browser non ha potuto creare l'iscrizione push: " + detail);
+        }
       }
     }
     const json = subscription.toJSON();
