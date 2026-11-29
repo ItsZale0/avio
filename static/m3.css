@@ -1,0 +1,130 @@
+/* AVIO — Material Design 3 component layer.
+ * Loaded AFTER tokens.css + styles.css: restyles existing components to M3
+ * (filled/tonal/outlined/text buttons, M3 cards, text fields, chips, tabs,
+ * navigation, dialogs, state layers, 48dp targets) without touching app.js.
+ */
+
+/* ---------- base ---------- */
+html, body { background: var(--md-sys-color-background); color: var(--md-sys-color-on-background); }
+h1, h2, h3, h4, h5 { font-weight: var(--md-sys-typescale-title-large-weight); letter-spacing: 0; }
+h1 { font-size: var(--md-sys-typescale-headline-medium-size); line-height: var(--md-sys-typescale-headline-medium-line); }
+h2 { font-size: var(--md-sys-typescale-headline-small-size); line-height: var(--md-sys-typescale-headline-small-line); }
+h3 { font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line); }
+
+:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; border-radius: var(--md-sys-shape-corner-extra-small); }
+
+/* ---------- M3 BUTTONS ---------- */
+.btn,
+.btn.small, .btn.tiny, .btn.big,
+.icon-btn, .rail-btn, .tab, .pill, .group-add, .group-menu > summary {
+  border-radius: var(--md-sys-shape-corner-full);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: 0.1px;
+  transition:
+    background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  min-height: var(--ctl-form);
+}
+
+.btn { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); border: 1px solid transparent; }
+.btn:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high)); }
+
+/* Filled (primary) */
+.btn.primary, .btn.big.primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-color: transparent;
+  box-shadow: var(--md-sys-elevation-level0);
+}
+.btn.primary:hover { background: color-mix(in oklch, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary)); box-shadow: var(--md-sys-elevation-level1); }
+.btn.primary:active { background: color-mix(in oklch, var(--md-sys-color-on-primary) 12%, var(--md-sys-color-primary)); }
+
+/* Outlined */
+.btn.ghost {
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+}
+.btn.ghost:hover { background: color-mix(in oklch, var(--md-sys-color-primary) 8%, transparent); }
+
+/* Text / danger */
+.btn.danger-ghost { background: transparent; color: var(--md-sys-color-error); border: 1px solid transparent; }
+.btn.danger-ghost:hover { background: color-mix(in oklch, var(--md-sys-color-error) 8%, transparent); }
+.btn.danger { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); border-color: transparent; }
+.btn.danger:hover { background: color-mix(in oklch, var(--md-sys-color-on-error) 8%, var(--md-sys-color-error)); }
+
+.btn:disabled { opacity: var(--md-sys-state-disabled-content-opacity); box-shadow: none; }
+
+.icon-btn { border-radius: var(--md-sys-shape-corner-full); background: transparent; color: var(--md-sys-color-on-surface-variant); min-width: var(--ctl-form); min-height: var(--ctl-form); }
+.icon-btn:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent); }
+.icon-btn.danger { color: var(--md-sys-color-error); }
+
+/* ---------- M3 CARDS / SURFACES ---------- */
+.plan-card, .noplan-card, .questions-card, .card, .panel, .stat, .empty, .empty-tab {
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level0);
+}
+.plan-card { background: var(--md-sys-color-surface-container-high); box-shadow: var(--md-sys-elevation-level1); }
+
+/* ---------- M3 TEXT FIELDS ---------- */
+input[type="text"], input[type="search"], input[type="number"], input[type="email"],
+input[type="password"], input[type="datetime-local"], input[type="date"], input[type="time"],
+select, textarea, .field, .input {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  min-height: var(--ctl-form);
+  padding: 0 var(--space-md);
+  font-size: var(--md-sys-typescale-body-large-size);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--md-sys-color-primary); outline: none; box-shadow: inset 0 0 0 1px var(--md-sys-color-primary); }
+input::placeholder, textarea::placeholder { color: var(--md-sys-color-on-surface-variant); }
+label, .field-hint, .side-label { color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-small-size); }
+
+/* ---------- M3 CHIPS / PILLS ---------- */
+.pill, .chip, .badge, .tabcount, .crit, .alt-profile, .conf-delta .pill {
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.pill.good, .conf-delta .pill.good { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: transparent; }
+.pill.bad, .conf-delta .pill.bad { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border-color: transparent; }
+.pill.pending, .pill.disabled { background: var(--md-sys-color-surface-container-highest); }
+
+/* ---------- M3 TABS ---------- */
+.tabs { border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.tab { color: var(--md-sys-color-on-surface-variant); background: transparent; border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0; }
+.tab:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
+.tab.active { color: var(--md-sys-color-primary); }
+.tab.active::after { background: var(--md-sys-color-primary); height: 3px; border-radius: 3px 3px 0 0; }
+
+/* ---------- M3 NAVIGATION RAIL / SIDEBAR ---------- */
+.rail { background: var(--md-sys-color-surface-container-low); border-right: 1px solid var(--md-sys-color-outline-variant); }
+.sidebar { background: var(--md-sys-color-surface-container-low); border-right: 1px solid var(--md-sys-color-outline-variant); }
+.rail-btn { border-radius: var(--md-sys-shape-corner-large); color: var(--md-sys-color-on-surface-variant); min-height: var(--ctl-form); }
+.rail-btn:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent); }
+.watch-item { border-radius: var(--md-sys-shape-corner-large); }
+.watch-item:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent); }
+.watch-item.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+
+/* ---------- M3 ELEVATION ---------- */
+.shadow-1 { box-shadow: var(--md-sys-elevation-level1); }
+.shadow-2 { box-shadow: var(--md-sys-elevation-level2); }
+.shadow-3 { box-shadow: var(--md-sys-elevation-level3); }
+
+/* ---------- M3 typography helpers ---------- */
+.md-title-large { font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line); font-weight: var(--md-sys-typescale-title-large-weight); }
+.md-body-medium { font-size: var(--md-sys-typescale-body-medium-size); line-height: var(--md-sys-typescale-body-medium-line); }
+.md-label-large { font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line); font-weight: var(--md-sys-typescale-label-large-weight); }
+
+/* ---------- responsive + touch ---------- */
+@media (max-width: 600px) {
+  .btn, .btn.small, .btn.tiny, .icon-btn, .rail-btn, .tab { min-height: 48px; }
+}
