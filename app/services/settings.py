@@ -12,6 +12,7 @@ SECRET_KEYS = {
     "telegram_token",
     "smtp_password",
     "groq_api_key",
+    "cerebras_api_key",
     "ai_api_key",
     "ai_api_key_2",
     "ai_api_key_3",
@@ -30,6 +31,7 @@ MASK = "••••••••"
 # `user_settings` e sono per-utente.
 GLOBAL_KEYS = {
     "groq_api_key",
+    "cerebras_api_key",
     "ai_provider",
     "ai_base_url",
     "ai_api_key",
@@ -83,6 +85,7 @@ DEFAULTS: dict[str, str] = {
     "quiet_to": "",
     "notify_enabled": "1",
     "groq_api_key": "",
+    "cerebras_api_key": "",
     "ai_provider": "",
     "ai_base_url": "",
     "ai_api_key": "",
@@ -124,6 +127,7 @@ def _env_defaults() -> dict[str, str]:
         "quiet_from": "QUIET_FROM",
         "quiet_to": "QUIET_TO",
         "groq_api_key": "GROQ_API_KEY",
+        "cerebras_api_key": "CEREBRAS_API_KEY",
         "ai_provider": "AI_PROVIDER",
         "ai_base_url": "AI_BASE_URL",
         "ai_api_key": "AI_API_KEY",

@@ -34,11 +34,10 @@ HUB_B = (46.01, 11.41)
 
 # Modelli Groq pubblicati al momento (free tier). Se il piano cambia, la
 # lista si aggiorna: serve a verificare che i default esistano davvero.
-GROQ_CHAT_MODELS = {
-    "openai/gpt-oss-120b",
-    "openai/gpt-oss-20b",
-    "qwen/qwen3.8-27b",
-    "allam-2-7b",
+# Modelli REALI Cerebras verificati via GET https://api.cerebras.ai/v1/models
+CEREBRAS_CHAT_MODELS = {
+    "gpt-oss-120b",
+    "qwen-3.8-27b",
 }
 
 
@@ -337,7 +336,7 @@ class IntelligenceFallbackTests(unittest.IsolatedAsyncioTestCase):
     async def test_parse_without_key_is_graceful(self):
         result = await intelligence.parse_trip_text("Milano -> Roma domani")
         self.assertFalse(result.get("ok"))
-        self.assertIn("Groq", result.get("error", ""))
+        self.assertIn("Cerebras", result.get("error", ""))
 
 
 class CostoConPassTests(unittest.TestCase):
@@ -508,8 +507,8 @@ class GroqModelTests(unittest.IsolatedAsyncioTestCase):
 
         # I modelli salvati in precedenza non esistono piu' nel free tier:
         # i default devono essere fra quelli pubblicati.
-        self.assertIn(DEFAULT_SMART, GROQ_CHAT_MODELS)
-        self.assertIn(DEFAULT_FAST, GROQ_CHAT_MODELS)
+        self.assertIn(DEFAULT_SMART, CEREBRAS_CHAT_MODELS)
+        self.assertIn(DEFAULT_FAST, CEREBRAS_CHAT_MODELS)
 
     def test_empty_model_falls_back_to_default(self):
         from app.ai.groq import DEFAULT_FAST, DEFAULT_SMART, GroqClient

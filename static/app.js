@@ -2301,10 +2301,6 @@ async function openSettings() {
     impostaValore("#sQuietFrom", s.quiet_from);
     impostaValore("#sQuietTo", s.quiet_to);
     impostaValore("#sGroqKey", s.groq_api_key);
-    impostaValore("#sAiProvider", s.ai_provider);
-    impostaValore("#sAiBaseUrl", s.ai_base_url);
-    impostaValore("#sAiKey2", s.groq_api_key_2);
-    impostaValore("#sAiKeys", s.groq_api_keys);
     impostaChecked("#sAiEnabled", s.ai_enabled, "1");
     impostaChecked("#sGtfsEnabled", s.gtfs_enabled, "1");
     impostaTesto("#aiTestResult", "");
@@ -2327,27 +2323,18 @@ async function openSettings() {
      selezionabile (con un avviso): il free tier cambia spesso; */
 let _modelDetails = [];
 
-function fillModelSelect(select, selected) {
-  const options = [`<option value="">— modello predefinito —</option>`];
-  for (const model of _modelDetails) {
-    const ctx = model.context_length
-      ? ` · ${Math.round(model.context_length / 1000)}k ctx`
-      : "";
-    const mark = model.id === selected ? " (attivo)" : "";
-    options.push(
-      `<option value="${esc(model.id)}"${model.id === selected ? " selected" : ""}>` +
-        `${esc(model.id)}${esc(ctx)}${mark}</option>`
-    );
+function fillModelSelect(input, selected) {
+  const list = $("#aiModelOptions");
+  if (list) {
+    const opts = _modelDetails.map((m) => {
+      const ctx = m.context_length ? ` · ${Math.round(m.context_length / 1000)}k ctx` : "";
+      return `<option value="${esc(m.id)}" label="${esc(m.id + ctx)}"></option>`;
+    });
+    list.innerHTML = opts.join("");
   }
-  select.innerHTML = options.join("");
-  if (selected && !_modelDetails.some((m) => m.id === selected)) {
-    // Il modello salvato non e' fra quelli disponibili: resta selezionabile
-    // (il free tier di Groq cambia spesso), ma con un avviso.
-    const extra = document.createElement("option");
-    extra.value = selected;
-    extra.textContent = `${selected} (non disponibile ora)`;
-    select.prepend(extra);
-  }
+  // Tutti i modelli dell'elenco restano digitabili; se il salvato non c'e'
+  // resta comunque nel campo (non viene inventato nulla).
+  input.value = selected || "";
 }
 
 async function loadModelOptions(smart, fast) {
@@ -2365,14 +2352,13 @@ async function loadModelOptions(smart, fast) {
     fastSelect.disabled = false;
     const count = _modelDetails.length;
     hint.textContent = count
-      ? `${count} modelli disponibili.`
-      : "Nessun modello leggibile: controlla chiave API del provider, base URL, permessi e connessione (vedi Console/Network `GET /api/ai/models`).";
+      ? `${count} modelli disponibili (elenco Cerebras in tempo reale). Puoi anche scrivere un altro id a mano.`
+      : "Nessun modello leggibile: controlla la chiave Cerebras (Console/Network: GET /api/ai/models). Puoi comunque scrivere un id a mano.";
     hint.className = "field-hint";
   } catch (error) {
-    // Senza elenco i select restano con il solo default: si puo' comunque
-    // scrivere un id a mano.
-    smartSelect.innerHTML = `<option value="">— modello predefinito —</option>`;
-    fastSelect.innerHTML = `<option value="">— modello predefinito —</option>`;
+    // Senza elenco i campi restano vuoti: si puo' scrivere un id a mano.
+    smartSelect.value = "";
+    fastSelect.value = "";
     smartSelect.disabled = false;
     fastSelect.disabled = false;
     hint.textContent = "Errore: " + error.message;
@@ -2422,11 +2408,7 @@ function settingsPayload() {
   if (!state.user?.is_admin) return personal;
   return {
     ...personal,
-    groq_api_key: val("#sGroqKey"),
-    ai_provider: val("#sAiProvider"),
-    ai_base_url: val("#sAiBaseUrl"),
-    groq_api_key_2: val("#sAiKey2"),
-    groq_api_keys: val("#sAiKeys"),
+    cerebras_api_key: val("#sGroqKey"),
     xgo: val("#sXgo"),
     // Gli abbonamenti globali: una lista JSON di {tipo}.
     passes: JSON.stringify(

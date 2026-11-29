@@ -184,6 +184,7 @@ class SettingsIn(BaseModel):
     quiet_to: str | None = None
     notify_enabled: str | None = None
     groq_api_key: str | None = None
+    cerebras_api_key: str | None = None
     ai_enabled: str | None = None
     ai_model_smart: str | None = None
     ai_model_fast: str | None = None

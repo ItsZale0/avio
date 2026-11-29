@@ -450,57 +450,26 @@
 
         <!-- ============ INTELLIGENZA ============ -->
         <div class="tab-pane" data-pane="intelligenza">
-          <div class="section-title">Agente (LLM / Groq)</div>
+          <div class="section-title">Agente (Cerebras)</div>
           <div class="field">
-            <label for="sGroqKey">Chiave API (Groq gratuita su console.groq.com, o di un altro provider)</label>
-            <input id="sGroqKey" name="groq_api_key" type="password" autocomplete="off" />
-            <small class="field-hint">Senza chiave restano attivi ricerca, avvisi e piani automatici (motore a punteggi), ma niente spiegazioni né domande intelligenti.</small>
+            <label for="sGroqKey">Chiave API Cerebras</label>
+            <input id="sGroqKey" name="cerebras_api_key" type="password" autocomplete="off" placeholder="csk-..." />
+            <small class="field-hint">Una sola chiave: è richiesta solo per spiegare i piani e rispondere alle domande. La ricerca, i prezzi e gli avvisi funzionano anche senza.</small>
+            <small class="field-hint">Prendi la chiave gratis su cloud.cerebras.ai. Salvataggio: serve essere amministratore.</small>
           </div>
-          <details class="field advanced-ai">
-            <summary>Provider LLM e chiavi aggiuntive (opzionale)</summary>
-            <div class="field" style="margin-top:10px">
-              <label for="sAiProvider">Provider</label>
-              <select id="sAiProvider" name="ai_provider">
-                <option value="">Groq (default)</option>
-                <option value="openrouter">OpenRouter (molti modelli, :free)</option>
-                <option value="cerebras">Cerebras (veloce, gratis, contesto ampio)</option>
-                <option value="sambanova">SambaNova (gratis, contesto ampio)</option>
-                <option value="gemini">Google AI Studio / Gemini (OpenAI-compatible)</option>
-                <option value="mistral">Mistral (gratis tier)</option>
-                <option value="together">Together</option>
-                <option value="openai">OpenAI</option>
-                <option value="ollama">Ollama locale</option>
-                <option value="openai_compatible">OpenAI-compatible custom</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="sAiBaseUrl">Base URL (OpenAI-compatible, es. https://openrouter.ai/api/v1)</label>
-              <input id="sAiBaseUrl" name="ai_base_url" type="text" autocomplete="off" placeholder="vuoto = default del provider" />
-            </div>
-            <div class="field">
-              <label for="sAiKey2">Chiave API aggiuntiva</label>
-              <input id="sAiKey2" name="groq_api_key_2" type="password" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="sAiKeys">Altre chiavi (separate da virgola/newline) — rotazione su 429/401/403</label>
-              <textarea id="sAiKeys" name="groq_api_keys" rows="2" autocomplete="off"></textarea>
-            </div>
-            <small class="field-hint">Qualsiasi endpoint OpenAI-compatible. Modelli non-Groq: imposta "Modello ragionamento/veloce". Fallback Groq disattivato sui provider esterni.</small>
-          </details>
+          <datalist id="aiModelOptions"></datalist>
           <div class="grid-2">
             <div class="field">
               <label for="sAiSmart">Modello ragionamento</label>
-              <select id="sAiSmart" name="ai_model_smart">
-                <option value="">— carica i modelli —</option>
-              </select>
-              <small class="field-hint">Sceglie il piano e scrive la spiegazione.</small>
+              <input id="sAiSmart" name="ai_model_smart" type="text" list="aiModelOptions"
+                     autocomplete="off" placeholder="carica elenco o scrivi un id" />
+              <small class="field-hint">Sceglie il piano e scrive la spiegazione. Puoi scrivere qualsiasi id modello.</small>
             </div>
             <div class="field">
               <label for="sAiFast">Modello veloce</label>
-              <select id="sAiFast" name="ai_model_fast">
-                <option value="">— carica i modelli —</option>
-              </select>
-              <small class="field-hint">Interpreta le richieste e le risposte.</small>
+              <input id="sAiFast" name="ai_model_fast" type="text" list="aiModelOptions"
+                     autocomplete="off" placeholder="carica elenco o scrivi un id" />
+              <small class="field-hint">Interpreta le richieste e le risposte. Tutti i modelli disponibili nel datalist.</small>
             </div>
           </div>
           <div class="field inline-field">

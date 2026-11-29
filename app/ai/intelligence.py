@@ -1010,7 +1010,7 @@ async def parse_trip_text(text: str) -> dict[str, Any]:
     if not (ai_enabled() and client.available):
         return {
             "ok": False,
-            "error": "AI non configurata: inserisci la chiave Groq nelle impostazioni.",
+            "error": "AI non configurata: inserisci la chiave API Cerebras nelle impostazioni.",
         }
 
     local = now_rome()
