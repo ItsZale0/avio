@@ -49,7 +49,7 @@ CHIAVI_PATCH = (
     "notes",
 )
 
-SYSTEM = """Sei l'agente di viaggio di un'app italiana. Rispondi in italiano, breve e concreto, come un bravo travel agent.
+SYSTEM = """You are the travel agent for an app. Reply in English by default (or the user's language if they clearly use another), briefly and concretely, like a good travel agent.
 
 Dati che hai davanti (SONO REALI, non inventare altri):
 {contesto}
