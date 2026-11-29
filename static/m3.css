@@ -103,7 +103,7 @@ label, .field-hint, .side-label { color: var(--md-sys-color-on-surface-variant);
 .tab { color: var(--md-sys-color-on-surface-variant); background: transparent; border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0; }
 .tab:hover { background: color-mix(in oklch, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
 .tab.active { color: var(--md-sys-color-primary); }
-.tab.active::after { background: var(--md-sys-color-primary); height: 3px; border-radius: 3px 3px 0 0; }
+.tab.active::after { background: var(--md-sys-color-primary); height: 3px; border-radius: 3px 3px 0 0; left: var(--space-xs, 8px); right: var(--space-xs, 8px); width: auto; }
 
 /* ---------- M3 NAVIGATION RAIL / SIDEBAR ---------- */
 .rail { background: var(--md-sys-color-surface-container-low); border-right: 1px solid var(--md-sys-color-outline-variant); }
