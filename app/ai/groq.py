@@ -31,6 +31,23 @@ import httpx
 from ..services import settings as app_settings
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+
+# Base URL di default per provider noti (OpenAI-compatible). Se l'utente non
+# specifica ai_base_url, si usa quella del provider scelto: scegliere
+# Cerebras/OpenRouter/... NON deve interrogare Groq.
+PROVIDER_DEFAULTS = {
+    "groq": GROQ_BASE_URL,
+    "openrouter": "https://openrouter.ai/api/v1",
+    "cerebras": "https://api.cerebras.ai/v1",
+    "sambanova": "https://api.sambanova.ai/v1",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "google": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mistral": "https://api.mistral.ai/v1",
+    "together": "https://api.together.xyz/v1",
+    "openai": "https://api.openai.com/v1",
+    "ollama": "http://localhost:11434/v1",
+    "nvidia": "https://integrate.api.nvidia.com/v1",
+}
 API_URL = GROQ_BASE_URL + "/chat/completions"
 MODELS_URL = GROQ_BASE_URL + "/models"
 
@@ -319,6 +336,12 @@ def client_from_settings() -> GroqClient:
     provider = (values.get("ai_provider") or "").strip().lower()
     if not provider:
         provider = "groq" if not base_url or base_url.startswith(GROQ_BASE_URL) else "openai_compatible"
+    # Provider noto + base URL vuoto -> default corretto del provider.
+    # (Senza questo, scegliendo Cerebras/OpenRouter/... si interrogava Groq.)
+    if not base_url and provider in PROVIDER_DEFAULTS:
+        base_url = PROVIDER_DEFAULTS[provider]
+    if provider == "groq" and not base_url:
+        base_url = GROQ_BASE_URL
     api_key = (
         values.get("ai_api_key")
         or values.get("groq_api_key")
