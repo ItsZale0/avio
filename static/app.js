@@ -2749,14 +2749,20 @@ function pushWithTimeout(attesa, ms, messaggio) {
 
 async function pushRegistration() {
   if (!("serviceWorker" in navigator)) return null;
-  const pronta = await navigator.serviceWorker.getRegistration();
-  if (pronta) return pronta;
   try {
-    return await pushWithTimeout(
+    // navigator.serviceWorker.ready risolve SOLO quando il SW e' ATTIVO
+    // (registration.active != null). Restituire una registration 'installing'
+    // o 'waiting' fa fallire pushManager.subscribe con 'Push service error'.
+    const ready = await pushWithTimeout(
       navigator.serviceWorker.ready,
       8000,
       "il service worker non si e' avviato: ricarica la pagina"
     );
+    if (ready) return ready;
+  } catch (_) { /* ricadiamo sotto */ }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    return reg || null;
   } catch (_) {
     return null;
   }
