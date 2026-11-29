@@ -2366,7 +2366,7 @@ async function loadModelOptions(smart, fast) {
     const count = _modelDetails.length;
     hint.textContent = count
       ? `${count} modelli disponibili.`
-      : "Nessun modello leggibile (controlla la chiave Groq).";
+      : "Nessun modello leggibile: controlla chiave API del provider, base URL, permessi e connessione (vedi Console/Network `GET /api/ai/models`).";
     hint.className = "field-hint";
   } catch (error) {
     // Senza elenco i select restano con il solo default: si puo' comunque

@@ -899,7 +899,7 @@ async def ai_status(request: Request):
 async def ai_models():
     client = client_from_settings()
     if not client.available:
-        raise HTTPException(status_code=400, detail="Chiave Groq non configurata")
+        raise HTTPException(status_code=400, detail="Chiave API non configurata (provider + chiave; controlla anche base URL)")
     detailed = await client.list_models_detailed()
     return {
         "models": [model["id"] for model in detailed],
@@ -962,7 +962,7 @@ async def ask_agent(watch_id: int, payload: AskIn, request: Request):
 async def ai_test():
     client = client_from_settings()
     if not client.available:
-        raise HTTPException(status_code=400, detail="Chiave Groq non configurata")
+        raise HTTPException(status_code=400, detail="Chiave API non configurata (provider + chiave; controlla anche base URL)")
     chat = await client.chat(
         [
             {"role": "system", "content": "Rispondi in una riga, in italiano."},
